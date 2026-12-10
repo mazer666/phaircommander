@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
 // The tests of the dialog of the multiple rename.
 //
 // WHY: the tests live in a file of their own, so that the dialog itself stays

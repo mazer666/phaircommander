@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
 //! The metrics of the platform.
 //!
 //! WHAT: the platform the program runs on ([`Platform`]) and the metrics

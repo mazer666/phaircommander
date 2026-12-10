@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
 //! The temporary file of the atomic copy.
 //!
 //! WHAT: the name of a temporary file ([{temporary_path}]) and the guard that

@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
 //! The reading of the directories of the desktop build.
 //!
 //! WHAT: the adapter that reads a directory and hands the entries to the

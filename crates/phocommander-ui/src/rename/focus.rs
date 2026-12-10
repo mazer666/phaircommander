@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
 //! The parts of the dialog of the multiple rename that have the focus.
 //!
 //! WHAT: the part of the dialog that has the focus ([`RenameFocus`]).

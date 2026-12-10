@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
 //! The resolution of an input event to an action.
 //!
 //! WHAT: the keys of the keyboard ([`Key`]), a key with its modifiers

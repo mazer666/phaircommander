@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
 //! The build helpers of Phocommander.
 //!
 //! WHAT: the task runner of the workspace. `cargo xtask check` runs

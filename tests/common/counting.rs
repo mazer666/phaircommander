@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
 //! The file system that counts the bytes it reads.
 //!
 //! WHAT: a file system that wraps another one and counts the bytes that

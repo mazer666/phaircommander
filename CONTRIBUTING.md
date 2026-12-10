@@ -180,15 +180,19 @@ command, or with "not measured, here is how".
 
 ## 8. Licensing
 
-Phocommander is dual-licensed under `MIT OR Apache-2.0` — see [`LICENSE-MIT`](LICENSE-MIT)
-and [`LICENSE-APACHE`](LICENSE-APACHE). By opening a pull request you agree that your
-contribution is distributed under those same terms. You keep the copyright of your
-work.
+Phocommander is licensed under `AGPL-3.0-or-later` — see [`LICENSE`](LICENSE) — with the additional
+permission for the Apple App Store, see
+[`LICENSE-APP-STORE-EXCEPTION.md`](LICENSE-APP-STORE-EXCEPTION.md). A contribution is only
+accepted if it comes under that licence **including** that permission: the permission of
+section 7 of the AGPL needs the consent of every holder of the rights, and your signature
+covers it. By opening a pull request you agree that your contribution is distributed under
+those same terms. You keep the copyright of your work.
 
 The `cargo-deny` allow list in `deny.toml` contains no copyleft licence. A dependency
-under GPL or AGPL cannot be added — not because of a technical problem, but because it
-would pull the whole product into a licence that contradicts the promise made to
-every user.
+under GPL or AGPL cannot be added — not because of a technical problem, but because its
+own conditions would travel with it into every product that carries it, and the
+conditions of a dependency are not ours to give. The licence of the project itself is
+the AGPL; the licences of the code we *use* stay free of copyleft (ADR-0007).
 
 ---
 

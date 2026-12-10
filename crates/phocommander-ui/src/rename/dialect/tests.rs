@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
 //! The tests of the two dialects of the placeholders.
 //!
 //! WHAT: the test proves that the dialect of the dialog and the dialect of

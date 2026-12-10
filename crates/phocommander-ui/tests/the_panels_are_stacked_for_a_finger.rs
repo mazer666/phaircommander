@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
 //! The panels stand below each other when a finger works on them.
 //!
 //! WHAT: the test draws the surface in the touch context and in the

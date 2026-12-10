@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
 //! The build script of the desktop application.
 //!
 //! WHAT: it writes the manifest of the application into the executable of

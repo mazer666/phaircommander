@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
 //! The atomic multiple rename.
 //!
 //! WHAT: one pair of the rename ([{RenamePair}]), the conflicts of a rename

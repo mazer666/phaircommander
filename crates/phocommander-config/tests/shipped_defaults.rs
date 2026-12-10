@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
 //! Integration test: the configuration file that ships with the repository and
 //! the schema of the configuration crate.
 //!

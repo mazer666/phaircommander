@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
 //! The viewer opens in an area of the surface.
 //!
 //! WHAT: the test opens a file in the viewer and reads the area of the

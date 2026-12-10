@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
 //! The shared vocabulary of Phocommander.
 //!
 //! WHAT: the model of the file system — the entries of a directory

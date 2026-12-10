@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
 //! The limit that a platform puts on the length of a path.
 //!
 //! WHAT: the unit in which the length of a path is counted ([{LengthUnit}]),

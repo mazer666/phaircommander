@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
 //! The work surface: the two panels and the operations that span them.
 //!
 //! WHAT: the pair of panels ([`WorkSurface`]), the two panels as an

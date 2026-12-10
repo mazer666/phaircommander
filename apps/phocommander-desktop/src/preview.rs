@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
 //! The quick view and the viewer of the desktop build.
 //!
 //! WHAT: the source that produces the content of a file

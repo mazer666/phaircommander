@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
 //! The determinism of the rename rule, proved as a property (FR-33).
 //!
 //! WHAT: the test draws many rules and many selections at random and proves

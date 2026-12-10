@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
 //! The data of a copy: the mode, the request, the outcome and the items of
 //! a tree.
 //!

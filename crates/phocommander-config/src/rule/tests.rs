@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
 //! The tests of the security rules.
 //!
 //! WHAT: the tests of the rule identifier, of the rule state and of the

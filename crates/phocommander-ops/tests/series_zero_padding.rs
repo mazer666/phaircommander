@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
 //! The zero padding of the season and the episode number (FR-39).
 //!
 //! WHAT: the test names the files of a series episode and reads the width of

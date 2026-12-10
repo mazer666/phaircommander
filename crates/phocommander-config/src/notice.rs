@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
 //! The messages about a setting of the configuration file that had no effect.
 //!
 //! WHAT: the severity of a message ([`NoticeSeverity`]) and the message

@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
 //! Reading and validating the configuration file of Phocommander.
 //!
 //! WHAT: the typed shape of {config/defaults.toml} ([{schema}]), the

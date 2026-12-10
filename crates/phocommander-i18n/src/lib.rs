@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
 //! The localisation layer of Phocommander.
 //!
 //! WHAT: the locales of the interface ([{Locale}]), the embedded Fluent

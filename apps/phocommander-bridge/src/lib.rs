@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
 //! The bridge between the Rust core and the shells of the mobile systems.
 //!
 //! WHAT: the C interface that the shell of Android and the shell of

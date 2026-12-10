@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
 //! The list of the jobs.
 //!
 //! WHAT: the state of a job as the list shows it ([`JobState`]), the work a

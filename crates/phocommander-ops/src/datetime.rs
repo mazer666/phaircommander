@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
 //! The formatting of a point in time.
 //!
 //! WHAT: the date of a file ([{format_date}]) and the time of a file

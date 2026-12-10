@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
 //! The filter can be limited to a kind of the entries.
 //!
 //! WHAT: the test filters one list with one case per kind: the files, the

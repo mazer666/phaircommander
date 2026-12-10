@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
 //! The layout profile of the work surface.
 //!
 //! WHAT: the structure of the surface ([`PanelStructure`]), the areas that

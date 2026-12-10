@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
 //! The browsing of the archives of the desktop build.
 //!
 //! WHAT: the adapter that lists the entries of an archive

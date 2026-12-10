@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
 //! The action catalogue of the user interface.
 //!
 //! WHAT: the commands the work surface can carry out ([{Action}]) and the

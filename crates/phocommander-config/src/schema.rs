@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
 //! The typed shape of the configuration file.
 //!
 //! WHAT: one struct per section of {config/defaults.toml}, exactly as the

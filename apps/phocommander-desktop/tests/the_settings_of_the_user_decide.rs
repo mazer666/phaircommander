@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
 //! The settings of the user decide what the panel shows.
 //!
 //! WHAT: the test reads a directory that carries a hidden file and a file

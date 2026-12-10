@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
 //! Reading the configuration file of Phocommander.
 //!
 //! WHAT: the functions that turn a TOML document into a [{Config}] and the

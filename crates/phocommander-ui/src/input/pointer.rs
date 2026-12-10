@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
 //! The translation of the events of the framework into the events of the
 //! catalogue.
 //!

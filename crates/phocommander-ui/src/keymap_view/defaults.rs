@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
 //! The default bindings of the contexts.
 //!
 //! WHAT: the binding of every action of the catalogue in every

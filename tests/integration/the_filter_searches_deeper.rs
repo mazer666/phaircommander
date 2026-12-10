@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
 //! The filter of a panel reaches deeper than the current directory.
 //!
 //! WHAT: the test builds a directory tree of three levels, reads the tree

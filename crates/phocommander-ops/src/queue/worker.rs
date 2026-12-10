@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
 //! The workers of the queue.
 //!
 //! WHAT: the loop of a worker ([`worker_loop`]), the choice of the job that

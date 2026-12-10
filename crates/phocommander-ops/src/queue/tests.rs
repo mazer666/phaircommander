@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
 // The tests of the queue.
 //
 // WHAT: the tests of the waiting room of the jobs — the order of the jobs,

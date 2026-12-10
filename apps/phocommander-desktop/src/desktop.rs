@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
 //! The application of the desktop build.
 //!
 //! WHAT: the application that holds the shell of the interface and the

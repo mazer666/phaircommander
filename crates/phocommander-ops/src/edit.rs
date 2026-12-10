@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
 //! The changes a user may make to a job that has not finished.
 //!
 //! WHAT: the changes themselves ([{Edit}]), the conflict policy they can

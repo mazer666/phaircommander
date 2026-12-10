@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
 //! The filter of a directory panel.
 //!
 //! WHAT: the pattern language over the names of the entries

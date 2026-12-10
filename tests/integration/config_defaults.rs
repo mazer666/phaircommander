@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
 //! Integration test: the shipped configuration file and the configuration reader.
 //!
 //! WHAT: the file `config/defaults.toml` that ships with the repository is

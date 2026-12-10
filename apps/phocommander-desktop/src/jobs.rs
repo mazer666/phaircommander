@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
 //! The source of the list of the jobs.
 //!
 //! WHAT: the adapter that reads the waiting room of the operations and hands

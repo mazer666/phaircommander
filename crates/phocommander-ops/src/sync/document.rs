@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
 //! The document of a synchronisation plan.
 //!
 //! WHAT: the document of the plan ([{write_document}]) and the fingerprint

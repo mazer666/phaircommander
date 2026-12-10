@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
 //! The undo takes the last copy back.
 //!
 //! WHAT: the test copies a file, takes the copy back and reads the state

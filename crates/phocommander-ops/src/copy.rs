@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
 //! The copy: the modes of the specification.
 //!
 //! WHAT: the execution of a copy ([{execute_copy}]) and the copy of a single

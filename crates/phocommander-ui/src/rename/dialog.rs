@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
 //! The state of the dialog of the multiple rename.
 //!
 //! WHAT: the state of the dialog ([`RenameDialog`]) and the parts of it that

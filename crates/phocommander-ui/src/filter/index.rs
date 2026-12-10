@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
 //! The index of the entries that pass the filter.
 //!
 //! WHAT: the positions of the entries that pass the filter, in the order

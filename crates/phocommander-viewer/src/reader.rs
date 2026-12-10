@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
 //! The reader of the viewer.
 //!
 //! WHAT: the reader that opens the files the viewer shows ([`ViewerReader`])

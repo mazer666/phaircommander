@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
 //! The rules of the Android application, in the Rust core.
 //!
 //! WHAT: the functions that the Java or Kotlin shell calls, and the rules

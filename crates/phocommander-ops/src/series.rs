@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
 //! The detection of a season and an episode number in an existing name.
 //!
 //! WHAT: the numbers of a series episode ([{SeriesNumbers}]), the pattern of a

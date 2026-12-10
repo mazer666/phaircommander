@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
 //! One entry of a directory listing.
 //!
 //! WHAT: the two types that describe what a directory contains — [{Entry}]

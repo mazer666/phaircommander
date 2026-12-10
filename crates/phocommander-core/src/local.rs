@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
 //! The local file system as a source of directory content.
 //!
 //! WHAT: [{LocalSource}], the implementation of [{Source}] and

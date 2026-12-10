@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
 //! The C interface that the Kotlin shell of Android calls.
 //!
 //! WHAT: the entry points of the library: the shell hands over the

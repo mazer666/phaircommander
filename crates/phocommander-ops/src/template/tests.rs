@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
 //! The tests of the formation of the new names.
 //!
 //! WHY: a test may fail loudly when its arrangement is wrong. The rule that

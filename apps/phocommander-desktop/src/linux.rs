@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
 //! The Linux port of Phocommander.
 //!
 //! WHAT: the decision which display server the window of the program uses —

@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
 //! The hex dump of a file.
 //!
 //! WHAT: the hex dump of bytes ([`HexDump`]) — the offset, the bytes in

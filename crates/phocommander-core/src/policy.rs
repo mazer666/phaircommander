@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
 //! What the user may do with a document of a source that holds permissions.
 //!
 //! WHAT: [{DocumentPolicy}] — the rules that say which operation a document

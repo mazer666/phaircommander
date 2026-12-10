@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
 //! The counter of a rename rule.
 //!
 //! WHAT: the rule of the counter ([{CounterRule}]) and the order in which the

@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
 //! The rule that decides whether a directory is read again before it is shown.
 //!
 //! WHAT: the rule of the security section of the specification that decides

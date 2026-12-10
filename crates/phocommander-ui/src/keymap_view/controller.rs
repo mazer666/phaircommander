@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
 //! The buttons of a gamepad and of a controller of the virtual reality.
 //!
 //! WHAT: the buttons that a gamepad and a VR controller have ([`ControllerButton`]).

@@ -148,6 +148,12 @@ nothing about the defence.
 | Header overflow in the parsers | `fuzz_archive_header`, `fuzz_image_header`, `fuzz_charset_detection` | **NOT RUN** — the fuzz targets and the parsers arrive in M1; the nightly CI job that would run them exists in `.github/workflows/ci.yml`. | `.github/workflows/ci.yml`, job `nightly` |
 | No telemetry, no analytics, no tracking | `./scripts/check-no-telemetry.sh` — 15 manifests, 51 dependency names, 0 violations; the negative run proves that the gate turns red on a forbidden crate | pass | `logs/check-no-telemetry.log`, `logs/check-gates-negative.log` gate 1 |
 | Only permissive licences | `cargo deny check` — `licenses ok` | pass | `logs/cargo-deny-check.log` |
+
+> **The licence of the project has changed since this measurement.** It stood under
+> `MIT OR Apache-2.0` on the tree of the commit `514ca0b`, and it stands under
+> `AGPL-3.0-or-later` with the additional permission for the Apple App Store today
+> (ADR-0007). The rules of the dependencies have not changed: they are still free of
+> copyleft, and `cargo deny check` says so.
 | No known vulnerability in the dependency graph | `cargo audit` — 214 dependencies, 0 vulnerabilities | pass | `logs/cargo-audit.log` |
 | The process opens no network connection at the start | `process_start` | **NOT RUN** — the application does not exist yet; the test belongs to the desktop app of M1. | `docs/ACCEPTANCE-CRITERIA.md`, AC-M0-02 / FR-02, NFR-25 |
 

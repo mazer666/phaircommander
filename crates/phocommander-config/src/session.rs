@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
 //! The state of the last session.
 //!
 //! WHAT: the state of the two panels at the end of a session

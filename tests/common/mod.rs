@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
 //! Shared helpers of the integration tests of Phocommander.
 //!
 //! WHAT: the helpers every integration test of the project needs — a temporary

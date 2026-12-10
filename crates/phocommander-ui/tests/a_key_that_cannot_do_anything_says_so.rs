@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
 //! A key that cannot do anything says so.
 //!
 //! WHAT: the test presses a key of an action that belongs to a later

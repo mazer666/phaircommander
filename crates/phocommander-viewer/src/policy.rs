@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
 //! The rules that decide what the viewer may read.
 //!
 //! WHAT: the trigger of a read ([`ReadTrigger`]) and the policy that decides

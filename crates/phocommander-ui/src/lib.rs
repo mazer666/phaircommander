@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
 //! The user interface of Phocommander.
 //!
 //! WHAT: the crate that draws the two panels, the theme and the dialogs.

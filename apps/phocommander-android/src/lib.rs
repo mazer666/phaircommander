@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
 //! The Android library of Phocommander.
 //!
 //! WHAT: the Rust library that the Gradle project of the Android application

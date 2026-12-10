@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
 //! The filter of a panel survives a change of the directory.
 //!
 //! WHAT: the test filters a panel, changes its directory and reads the

@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
 //! What the user wants to see of a directory.
 //!
 //! WHAT: the options that decide whether the hidden files and the files of

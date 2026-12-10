@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
 //! The values a setting can take.
 //!
 //! WHAT: one enum per value that the configuration file restricts to a fixed

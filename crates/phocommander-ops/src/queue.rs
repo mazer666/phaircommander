@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
 //! The queue of the background jobs.
 //!
 //! WHAT: the queue itself ([{JobQueue}]), the state it keeps ([{JobState}]

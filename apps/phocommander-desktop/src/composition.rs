@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
 //! The composition of the desktop build.
 //!
 //! WHAT: the functions that build the application out of the configuration

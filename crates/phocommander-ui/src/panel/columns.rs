@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
 //! The shape of the file list of a panel.
 //!
 //! WHAT: the columns of the list ([`Column`]) and the way the panel shows

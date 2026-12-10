@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
 //! The resource file that carries the application manifest into the program.
 //!
 //! WHAT: a function that writes the manifest of the application into a

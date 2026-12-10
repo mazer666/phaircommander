@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
 //! The filter of the panel filters the list while the user types.
 //!
 //! WHAT: the test types the pattern `*.txt` into the filter field of a

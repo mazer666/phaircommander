@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
 //! The action catalogue and the key bindings of Phocommander.
 //!
 //! WHAT: the stable identifiers of the commands of the application

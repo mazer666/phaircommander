@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
 //! The interface the operations use to reach a file system.
 //!
 //! WHAT: the trait [{FileSystem}] and the three types it speaks —

@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
 //! The tests of the events of the pointer and of the finger.
 //!
 //! WHAT: the test proves that the pointer and the finger bind to the same

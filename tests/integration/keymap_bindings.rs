@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
 //! Integration test: the shipped key binding file and the keymap crate.
 //!
 //! WHAT: the file `config/keymap.toml` that ships with the repository is read,

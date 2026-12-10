@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
 //! The job: what it does, how far it is and how it is named.
 //!
 //! WHAT: the identity of a job ([{JobId}]), the work it does ([{JobKind}]),

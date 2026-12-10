@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
 //! The error type of the core layer and the stable codes of its failures.
 //!
 //! WHAT: the failures that the core layer reports ([{Error}]), the reason a

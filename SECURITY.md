@@ -135,7 +135,7 @@ proves nothing about a defence.
 - Every dependency is checked with **`cargo-deny` 0.20.2** (licences and advisories) and
   **`cargo-audit` 0.22.2** (known vulnerabilities) on every change. Both tools are pinned:
   the same configuration file is read differently by different tool versions.
-- The licence allow-list contains **no GPL and no AGPL**, so that the `MIT OR Apache-2.0`
+- The licence allow-list contains **no GPL and no AGPL** — the rule is about the code we use, not about the licence of the project itself, which is the `AGPL-3.0-or-later` with the additional permission for the Apple App Store (ADR-0007).
   promise of the project is never broken by a dependency.
 - The `zip` crate is pinned to `9.0.5`, the newest published release, which is above every
   RustSec advisory floor for the `zip` crate.

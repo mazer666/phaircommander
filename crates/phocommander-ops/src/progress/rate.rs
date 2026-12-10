@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
 //! The rate of a running job.
 //!
 //! WHAT: the clock of a job ([`Clock`]), the rate that the clock measures

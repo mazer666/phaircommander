@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
 //! The language of the interface of the desktop build.
 //!
 //! WHAT: the language of the interface ([`InterfaceLanguage`]), the locale of

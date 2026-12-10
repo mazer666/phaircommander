@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
 //! The seam to the engine that forms the new names.
 //!
 //! WHAT: the trait that the interface asks for the new names

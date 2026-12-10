@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
 //! A file system that lives in the memory, for the tests of the crate.
 //!
 //! WHAT: [{FakeFileSystem}], an implementation of

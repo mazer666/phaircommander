@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
 //! The file system of the host machine.
 //!
 //! WHAT: the file system that the operations work on ([`HostFileSystem`]).

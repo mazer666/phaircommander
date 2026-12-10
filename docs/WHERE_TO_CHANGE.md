@@ -43,6 +43,8 @@ the meantime. Files that already exist are linked.
 | The commands of the surface | `scripts/check-commands.py` | — | The gate that proves that no command of the surface leads nowhere, and that every action of the catalogue is either carried out or named as a later milestone. |
 | The names of the public interface | `scripts/check-api-names.py` | — | The gate of NFR-17b: a name says what a thing is and not what it is made of. |
 | The functions that nobody calls | `scripts/check-dead-code.py` | — | The gate that asks every public function of the workspace: who calls it? A function without a caller is a promise that the project does not keep. |
+| The licence of the project | `scripts/check-licence.py`, `docs/adr/ADR-0007-agpl-and-the-apple-app-store.md` | — | The gate that watches that every manifest, every source file and the readme carry the licence of ADR-0007. |
+| The pipeline of the project | `scripts/check-workflow.py`, `.github/workflows/ci.yml` | — | The gate that knows the three rules that GitHub holds a workflow file to. |
 | The settings of the user | `scripts/check-config-used.py` | — | The gate that asks every setting of the configuration file: who reads it? A setting that nobody reads is worse than no setting. |
 | The file of the named templates | `apps/phocommander-desktop/src/rename.rs` | `phocommander-desktop` | The store that reads and writes the file. It holds the dialect of the templates, and the dialog holds the other one. |
 | Copy, move, delete, job queue | `crates/phocommander-ops/src/` | `phocommander-ops` | The long-running operations. Every operation runs asynchronously, reports progress with a rate and is cancellable. Symlinks are copied as symlinks and unlinked, never dereferenced or recursively deleted. |

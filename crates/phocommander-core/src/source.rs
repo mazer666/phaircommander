@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
 //! The two interfaces a source of directory content implements.
 //!
 //! WHAT: [{Source}] — the read side, a directory listing — and

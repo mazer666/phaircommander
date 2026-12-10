@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
 //! The state of one panel.
 //!
 //! WHAT: the side of a panel ([`PanelSide`]), the columns of a file list

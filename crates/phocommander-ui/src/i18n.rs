@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
 //! The translation layer of the work surface.
 //!
 //! WHAT: the translation keys the work surface uses ([`TextKey`]), the

@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
 // The tests of the seam to the engine that forms the new names.
 //
 // WHY: the tests live in a file of their own, so that the seam itself stays

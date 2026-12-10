@@ -1,7 +1,7 @@
 # Phocommander — Requirements and Technical Specification
 
 **Version:** 2.0 · **Status:** Draft for owner review · **Supersedes:** 1.1 · **Date:** 24 October 2026
-**Repository:** `github.com/mazer666/phocommander` (public) · **Licence:** `MIT OR Apache-2.0`
+**Repository:** `github.com/mazer666/phocommander` (public) · **Licence:** `AGPL-3.0-or-later` with the additional permission for the Apple App Store (ADR-0007)
 **Language of this document:** English. The user interface ships in English and German first.
 
 ---
@@ -150,7 +150,7 @@ The three products are compared along the capabilities that decide daily work.
 | Multiple rename | Placeholders, conflict jump F3 | Filters, parameters, presets | Placeholders, regex, preview, conflict jump |
 | Remote access | FTP, FTPS, SFTP | FTP, SFTP, SMB, WebDAV, cloud | SFTP, FTP, SMB, WebDAV, S3-compatible |
 | Operation | Purely keyboard-driven | Keyboard and pointer | Purely keyboard-driven, pointer optional |
-| Licence | Shareware | Commercial | MIT OR Apache-2.0 |
+| Licence | Shareware | Commercial | AGPL-3.0-or-later, with the additional permission for the Apple App Store |
 
 The gap the comparison shows is the one the project intends to close.: the operating idea and
 keyboard orientation of one product, the integration quality of the other, plus a free licence
@@ -190,7 +190,7 @@ unless a documented reason exists), **Could** (nice to have, may be deferred wit
 | FR-03 | No telemetry, analytics, advertising or crash reporting is collected | M0 | Must | Dependency check plus code review |
 | FR-04 | The start view contains no banner, no promotional area and no onboarding overlay | M0 | Must | Screenshot review in the acceptance document |
 | FR-05 | Every user-visible string is externalised and translatable | M2b | Must | Gate that fails on a literal string in the UI layer |
-| FR-06 | The product ships under `MIT OR Apache-2.0` with no proprietary component | M0 | Must | `cargo deny` plus licence review |
+| FR-06 | The product ships under `AGPL-3.0-or-later` with the additional permission of section 7 for the Apple App Store, and with no proprietary component. The decision stands in ADR-0007 | M0 | Must | `cargo deny` plus licence review plus the gate of the licence |
 
 ### 4.2 Dual-pane work surface
 
@@ -394,6 +394,8 @@ unless a documented reason exists), **Could** (nice to have, may be deferred wit
 | NFR-30 | The configuration carries a `corporate` profile that enables every rule of section 9.7 at once | M2 | Must | Configuration test |
 | NFR-31 | A rule that is switched off is never executed, and the switch is visible in the settings | M2 | Must | Unit test plus manual test |
 | NFR-32 | Three guarantees cannot be switched off: the absence of telemetry, the absence of an elevation request and the absence of a background index | M2 | Must | Test that the attempt to configure them has no effect |
+| NFR-33 | Opening a directory with 100,000 files takes less than 1 s | M2 | Must | Benchmark (`benches/bulk_operations.rs`) |
+| NFR-34 | Deleting 20,000 files takes less than 2 s | M2 | Must | Benchmark (`benches/bulk_operations.rs`) |
 
 The non-functional requirements are the acceptance conditions of the milestones above. Every one
 of them is measured rather than estimated, and a value that was not measured is reported as not

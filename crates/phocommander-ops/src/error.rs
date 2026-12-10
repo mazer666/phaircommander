@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
 //! The failures of the operations and the stable codes of the jobs.
 //!
 //! WHAT: the failure of a single file operation ([{OpError}]), the failure a

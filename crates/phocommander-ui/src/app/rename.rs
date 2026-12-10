@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
 //! The dialog of the multiple rename in the shell.
 //!
 //! WHAT: the shell with an engine and with a store

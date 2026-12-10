@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
 //! The drawing of the work surface.
 //!
 //! WHAT: the drawing of the two panels, of their file lists, of the areas

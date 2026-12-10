@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
 //! The quick view of the marked file.
 //!
 //! WHAT: the content of a file as the quick view shows it ([`Preview`]), the

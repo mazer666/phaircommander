@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
 // The formats of a locale: numbers, sizes, dates and times.
 //
 // WHAT: the formatter of a locale ([`LocaleFormat`]) and the reasons why it

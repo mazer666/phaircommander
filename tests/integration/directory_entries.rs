@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
 //! The entries of a listed directory.
 //!
 //! WHAT: the test of the listing of a directory — that it holds every entry,

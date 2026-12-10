@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
 //! The series template of a rename rule.
 //!
 //! WHAT: the rule of a series ([{SeriesRule}]), the values of a series for

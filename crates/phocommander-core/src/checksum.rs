@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
 //! The checksum that the verified copy compares.
 //!
 //! WHAT: a CRC-32 checksum ([{Crc32}]) that is computed over a stream of

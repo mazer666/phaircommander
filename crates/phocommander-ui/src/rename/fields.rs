@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
 //! The fields of the dialog of the multiple rename.
 //!
 //! WHAT: the buffers of the dialog ([`Fields`]).

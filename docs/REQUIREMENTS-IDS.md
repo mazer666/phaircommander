@@ -36,7 +36,7 @@ Every row names the section **and the line** of the specification it was taken f
 | FR-03 | No telemetry, analytics, advertising or crash reporting is collected | §4.1 Product and principles, line 190 | M0 | Must | mixed — Dependency check plus code review | AC-M0-03 |
 | FR-04 | The start view carries no banner, no promotional area and no onboarding overlay | §4.1 Product and principles, line 191 | M0 | Must | manual — Screenshot review in the acceptance document | AC-M0-04 |
 | FR-05 | Every user-visible string is externalised and translatable | §4.1 Product and principles, line 192 | M2b | Must | automated — Gate that fails on a literal string in the UI layer | AC-M2b-01 |
-| FR-06 | The product ships under MIT OR Apache-2.0 without a proprietary component | §4.1 Product and principles, line 193 | M0 | Must | mixed — `cargo deny` plus licence review | AC-M0-05 |
+| FR-06 | The product ships under AGPL-3.0-or-later with the additional permission of section 7 for the Apple App Store, without a proprietary component | §4.1 Product and principles, line 193 | M0 | Must | mixed — `cargo deny` plus licence review plus the gate of the licence | AC-M0-05 |
 
 ## 4.2 Dual-pane work surface
 
@@ -240,6 +240,8 @@ Every row names the section **and the line** of the specification it was taken f
 | NFR-30 | The configuration carries a corporate profile that enables every rule | §4.12 Non-functional requirements, line 394 | M2 | Must | automated — Configuration test | AC-M2-43 |
 | NFR-31 | A rule that is switched off is never executed | §4.12 Non-functional requirements, line 395 | M2 | Must | mixed — Unit test plus manual test | AC-M2-44 |
 | NFR-32 | Three guarantees cannot be switched off | §4.12 Non-functional requirements, line 396 | M2 | Must | automated — Test that the attempt to configure them has no effect | AC-M2-45 |
+| NFR-33 | Opening a directory with 100,000 files takes less than 1 s | §4.12 Non-functional requirements, line 397 | M2 | Must | automated — Benchmark (`benches/bulk_operations.rs`) | AC-M2-46 |
+| NFR-34 | Deleting 20,000 files takes less than 2 s | §4.12 Non-functional requirements, line 398 | M2 | Must | automated — Benchmark (`benches/bulk_operations.rs`) | AC-M2-47 |
 
 
 ---

@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
 //! The state of the session comes back when the user asked for it.
 //!
 //! WHAT: the test writes a state of the session, builds the application out

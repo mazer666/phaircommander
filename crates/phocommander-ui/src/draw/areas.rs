@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
 //! The areas around the panels.
 //!
 //! WHAT: the menu bar, the toolbar, the tree of the directories, the quick

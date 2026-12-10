@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
 //! The conflict jump list of the rename dialog is reachable with F3.
 //!
 //! WHAT: the test opens the dialog of the multiple rename with three marked

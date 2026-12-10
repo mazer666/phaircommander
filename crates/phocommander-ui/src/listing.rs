@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
 //! The content of a directory, held outside of the egui context.
 //!
 //! WHAT: the entries of a directory ([`Entry`]), the order in which they

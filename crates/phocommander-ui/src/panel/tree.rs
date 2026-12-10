@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
 //! The directory tree of a panel.
 //!
 //! WHAT: one node of the tree ([`TreeNode`]), the kind of a node

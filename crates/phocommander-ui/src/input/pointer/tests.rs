@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
 //! The tests of the translation of the events of the framework.
 //!
 //! WHAT: the test proves that the raw events of the framework become the

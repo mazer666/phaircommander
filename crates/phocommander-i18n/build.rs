@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
 //! Tell cargo that the catalogues are part of the build.
 //!
 

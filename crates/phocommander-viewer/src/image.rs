@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
 //! The image formats that the viewer knows.
 //!
 //! WHAT: the formats of the images that the viewer shows ([`ImageFormat`])

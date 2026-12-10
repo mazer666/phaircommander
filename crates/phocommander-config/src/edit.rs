@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
 //! The editor of the configuration file.
 //!
 //! WHAT: the writing of one setting into the text of the configuration file

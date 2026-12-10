@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
 //! The tests of the resolution of the security rules.
 //!
 //! WHAT: the tests of the three profiles, of the guarantees that no switch

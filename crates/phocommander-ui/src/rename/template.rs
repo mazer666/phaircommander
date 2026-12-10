@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
 //! The named templates of the multiple rename.
 //!
 //! WHAT: a template with a name ([`NamedTemplate`]), the seam that stores the

@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
 //! The input of the frame in the form of the interface.
 //!
 //! WHAT: the key that carries the primary meaning on the platform

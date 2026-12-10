@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
 //! The place in an archive that a tab shows.
 //!
 //! WHAT: the view of a tab that shows the inside of an archive

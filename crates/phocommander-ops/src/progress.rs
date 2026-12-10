@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
 //! The progress of a running job and the channel it reports through.
 //!
 //! WHAT: the report a running job produces ([{ProgressUpdate}]), the place

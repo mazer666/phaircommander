@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
 //! The state of the input line of the filter.
 //!
 //! WHAT: the text of the field, the position of the caret and the two

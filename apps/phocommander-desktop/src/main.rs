@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
 //! The desktop application of Phocommander.
 //!
 //! WHAT: the entry point of the macOS, the Windows, the Linux and the BSD

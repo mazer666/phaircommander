@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
 //! The documents of a source that hands out handles instead of paths.
 //!
 //! WHAT: [{Document}] — one entry of a tree of documents that a source

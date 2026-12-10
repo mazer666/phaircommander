@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
 //! The rules for a name that is valid on every target platform.
 //!
 //! WHAT: the characters that Windows forbids

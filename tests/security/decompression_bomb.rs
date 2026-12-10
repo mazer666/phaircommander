@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
 //! Negative test: the decompression bomb.
 //!
 //! WHAT: three hostile archives are built **at run time** in a temporary

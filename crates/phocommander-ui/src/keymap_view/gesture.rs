@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
 //! The events of the pointer and of the finger.
 //!
 //! WHAT: the event of a mouse or a trackpad ([`PointerEvent`]), the gesture

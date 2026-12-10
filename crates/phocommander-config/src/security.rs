@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
 //! The security rules that are really in force.
 //!
 //! WHAT: the resolution of the {[security]} section of the configuration file

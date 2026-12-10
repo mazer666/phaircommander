@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
 //! The plan of a synchronisation and the confirmation of the user.
 //!
 //! WHAT: the state of an entry in the comparison ([{SyncState}]), what the

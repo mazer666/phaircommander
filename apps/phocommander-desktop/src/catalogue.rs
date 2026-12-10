@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
 //! The catalogue of the interface of the desktop build.
 //!
 //! WHAT: the adapter that connects the catalogue of the crate

@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
 //! The placeholders of the rename rule (FR-30).
 //!
 //! WHAT: the test names one file and reads every placeholder out of the name

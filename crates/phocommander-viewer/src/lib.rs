@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
 //! The file viewer of Phocommander.
 //!
 //! WHAT: the crate that shows the content of a file inside the application —

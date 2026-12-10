@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
 //! The formats of the values that the interface writes.
 //!
 //! WHAT: the seam that carries the formats of a locale ([`Formats`]) and the

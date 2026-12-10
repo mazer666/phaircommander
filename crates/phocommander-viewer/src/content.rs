@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
 //! The content of a file the viewer opened.
 //!
 //! WHAT: the file the user opened and the bytes that were read from it

@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
 //! The pattern language of the filter.
 //!
 //! WHAT: the test matches names against one case per form of the pattern

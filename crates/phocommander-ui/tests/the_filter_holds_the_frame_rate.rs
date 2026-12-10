@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
 //! The filter and the drawing of a panel stay inside their budget.
 //!
 //! WHAT: the test builds a panel with 10,000 and with 100,000 entries and

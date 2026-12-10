@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
 //! The search and the replacement of a rename rule.
 //!
 //! WHAT: the rule that searches a text and replaces it ([{ReplaceRule}]) and

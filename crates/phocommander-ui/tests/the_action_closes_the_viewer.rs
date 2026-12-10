@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
 //! The action closes the viewer again.
 //!
 //! WHAT: the test opens a file in the viewer and closes it with the

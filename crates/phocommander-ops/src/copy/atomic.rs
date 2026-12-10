@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
 //! The atomic copy: write into a temporary file, check it, rename it into place.
 //!
 //! WHAT: the copy that never shows a half-written file ([{copy_atomically}]).

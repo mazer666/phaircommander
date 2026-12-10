@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
 //! The iPadOS library of Phocommander.
 //!
 //! WHAT: the Rust library that the Xcode project of the iPadOS application

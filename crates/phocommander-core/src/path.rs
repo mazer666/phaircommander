@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
 //! The resolution of a target path against the directory it belongs to.
 //!
 //! WHAT: the functions that decide where a file may be written inside a

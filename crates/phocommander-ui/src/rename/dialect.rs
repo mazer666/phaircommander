@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
 //! The two dialects of the placeholders.
 //!
 //! WHAT: the dialect of a text ([`Dialect`]) and the conversion from one

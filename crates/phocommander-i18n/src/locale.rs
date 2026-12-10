@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
 //! The locales of the interface.
 //!
 //! WHAT: a language of the interface ([`Locale`]) and the chain of the lookup

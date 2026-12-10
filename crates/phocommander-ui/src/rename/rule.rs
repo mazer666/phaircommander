@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
 //! The rule of a rename as the dialog edits it.
 //!
 //! WHAT: the rule of a rename ([`RenameRule`]), the search and the

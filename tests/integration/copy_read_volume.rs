@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
 //! The read volume of a verified copy.
 //!
 //! WHAT: the test proves that the verification of a copy raises the read

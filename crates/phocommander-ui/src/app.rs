@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
 //! The application shell of the work surface.
 //!
 //! WHAT: the shell that draws the panels, resolves the input of the frame

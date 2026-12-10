@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
 //! The host platform and the places it uses.
 //!
 //! WHAT: the operating system the program runs on, the directory of the

@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
 //! The Windows port of Phocommander.
 //!
 //! WHAT: the facts of the Windows build — the manifest that declares the

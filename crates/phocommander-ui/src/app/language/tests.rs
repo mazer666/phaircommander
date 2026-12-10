@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
 // The tests of the language of the interface.
 //
 // WHAT: the tests of the ways in which the shell takes a new language, and

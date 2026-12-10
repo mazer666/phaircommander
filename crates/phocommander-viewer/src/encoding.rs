@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
 //! The character set of a text.
 //!
 //! WHAT: the character set of a text ([`Encoding`]) and the detection of it

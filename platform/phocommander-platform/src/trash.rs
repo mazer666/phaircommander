@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
 //! The trash of the operating system.
 //!
 //! WHAT: the function that moves a file into the trash of the system

@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
 //! The platform adapters of Phocommander.
 //!
 //! WHAT: the differences between the six target systems — the host platform,

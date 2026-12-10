@@ -2,17 +2,21 @@
 #
 # WHAT: the licence, advisory, duplicate-version and source rules that every
 #       dependency of this project has to pass.
-# WHY: Phocommander is distributed under "MIT OR Apache-2.0" and must stay
-#      buildable and redistributable. The tool version is pinned because
+# WHY: Phocommander is distributed under "AGPL-3.0-or-later" with the
+#      additional permission of section 7 for the Apple App Store, and must
+#      stay buildable and redistributable (ADR-0007). The tool version is pinned because
 #      cargo-deny interprets the very same file differently depending on its
 #      version — a floating tool version turned a licence check into a false
 #      alarm in the sibling project Vocument. Pinned version: cargo-deny
 #      0.20.2, cargo-audit 0.22.2.
 #
-# The allow list contains NO GPL and NO AGPL on purpose. A copyleft dependency
-# would pull the complete product — binary, sources and documentation — into a
-# copyleft licence and would break the "MIT OR Apache-2.0" promise made to
-# every user. The same argument rules out Slint in GPL mode and mupdf (AGPL).
+# The allow list contains NO GPL and NO AGPL on purpose — and that has nothing
+# to do with the licence of the project itself, which IS the AGPL. The rule is
+# about the code we USE: a dependency under a strong copyleft would drag its
+# own conditions into every product that carries it, and the project would
+# have to keep a list of exceptions that grows with every dependency. The
+# dependency tree stays free of copyleft, and the project carries its own
+# licence. The same argument rules out Slint in GPL mode and mupdf (AGPL).
 # MPL-2.0 stays allowed because it is a weak, file-level copyleft: it obliges
 # only the files that come from the dependency itself, not the combined work.
 

@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
 //! The name of the series comes from the parent directory (FR-38).
 //!
 //! WHAT: the test names the file "episode.avi" in the directory

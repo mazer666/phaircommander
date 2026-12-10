@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
 //! Integration test: the security rules of the configuration file and their
 //! effect on the file system.
 //!

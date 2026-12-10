@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
 //! A tab of a panel.
 //!
 //! WHAT: the state of a tab — its path, its order, its columns, its view,

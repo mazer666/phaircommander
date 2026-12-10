@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
 //! The primary key of the platform triggers the actions.
 //!
 //! WHAT: the test presses the filter key with the control key and with the

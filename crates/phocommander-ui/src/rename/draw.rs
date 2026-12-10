@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
 //! The drawing of the dialog of the multiple rename.
 //!
 //! WHAT: the window of the dialog ([`draw_dialog`]), the fields of the rule

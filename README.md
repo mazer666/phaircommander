@@ -1,6 +1,6 @@
 # Phocommander
 
-[![License: MIT OR Apache-2.0](https://img.shields.io/badge/license-MIT%20OR%20Apache--2.0-blue.svg)](LICENSE-MIT)
+[![License: AGPL-3.0-or-later](https://img.shields.io/badge/license-AGPL--3.0--or--later-blue.svg)](LICENSE)
 [![Rust 1.95+](https://img.shields.io/badge/rust-1.95%2B-orange.svg)](https://www.rust-lang.org/tools/install)
 [![Platforms](https://img.shields.io/badge/platforms-macOS%20%7C%20Windows%20%7C%20Linux%20%7C%20BSD%20%7C%20Android%20%7C%20iPadOS-lightgrey.svg)](docs/REQUIREMENTS.md)
 [![User guide](https://img.shields.io/badge/docs-user%20guide-informational.svg)](docs/user-guide/)
@@ -151,14 +151,35 @@ The bindings of all five contexts stand in [`config/keymap.toml`](config/keymap.
 
 - **No telemetry.** No analytics, no usage counters, no crash reports sent anywhere, no advertising, no cloud service, no usage profiles. The only data Phocommander stores is what you configure yourself — settings, key bindings, favourites, recently opened directories. See [`PRIVACY.md`](PRIVACY.md).
 - **No cloud requirement.** Nothing is uploaded, no account is needed for local functions. If you connect to SFTP or FTP, that connection is yours and it was started by you; its credentials live in your operating system's keychain, not in the configuration file.
-- **Licence: `MIT OR Apache-2.0`.** You choose. See [`LICENSE-MIT`](LICENSE-MIT) and [`LICENSE-APACHE`](LICENSE-APACHE).
-- **Clean-room implementation.** Phocommander is an independent implementation. Only the *idea* of two-pane file management, an embedded viewer and a placeholder-based multiple rename is shared with the classic tools it takes inspiration from — no code, artwork, text or layout is reproduced.
+- **Licence: `AGPL-3.0-or-later`** with the additional permission for the Apple App Store
+  ([`LICENSE-APP-STORE-EXCEPTION.md`](LICENSE-APP-STORE-EXCEPTION.md)). The source code stays
+  available, and the app points at this repository. The decision is written down in
+  [ADR-0007](docs/adr/ADR-0007-agpl-and-the-apple-app-store.md).
+- **Clean-room implementation.** Phocommander is an independent implementation. Only the *idea* of two-pane file management, an embedded viewer and a placeholder-based multiple rename is shared with the classic tools it takes inspiration from — no code, artwork, text or layout is reproduced. The thanks to the projects we took from stand in the section below.
+
+## Thanks
+
+**Arke**, by [Koimsurai](https://github.com/Koimsurai/Arke) — the file explorer that renders on
+the GPU and is much faster than the file explorer of Windows. It is licensed under the AGPL-3.0,
+like this project now is, and it showed us two things worth taking:
+
+- **The measurement.** Its scenarios are ours now: twenty thousand files into the bin, a folder
+  with a hundred thousand files, and the memory at rest. We measure them ourselves and compare
+  the numbers with its numbers — see the performance goals in
+  [`docs/REQUIREMENTS.md`](docs/REQUIREMENTS.md).
+- **The licence.** Its decision to stand under the AGPL made the decision of this project
+  possible, and its README names the additional permission for the Apple App Store that we
+  follow. See [ADR-0007](docs/adr/ADR-0007-agpl-and-the-apple-app-store.md).
+
+What we take from it is named here, openly: the method of the measurement, and the reading of
+the licence. Its interface is built with another framework than ours, and the parts that make it
+fast on Windows — the index of the master file table and the integration of the shell — are not
+things this product wants: it does not index in the background, and it never will.
 
 ## License
 
-Licensed under either of
-
-- Apache License, Version 2.0 — [`LICENSE-APACHE`](LICENSE-APACHE)
-- MIT License — [`LICENSE-MIT`](LICENSE-MIT)
+Licensed under the GNU Affero General Public License, version 3 or later —
+[`LICENSE`](LICENSE) — with the additional permission for the Apple App Store:
+[`LICENSE-APP-STORE-EXCEPTION.md`](LICENSE-APP-STORE-EXCEPTION.md).
 
 at your option.

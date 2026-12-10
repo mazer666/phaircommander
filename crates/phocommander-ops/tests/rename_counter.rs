@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
 //! The counter of the rename rule (FR-32).
 //!
 //! WHAT: the test numbers the files of a selection and reads the numbers out

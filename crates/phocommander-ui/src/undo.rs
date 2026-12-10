@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
 //! The undo area of the work surface.
 //!
 //! WHAT: what the undo of the product can do ([`UndoScope`]) and whether the

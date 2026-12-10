@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
 // The catalogues and the lookup chain of Phocommander.
 // The files under `locales/` are the shipped translations.
 //

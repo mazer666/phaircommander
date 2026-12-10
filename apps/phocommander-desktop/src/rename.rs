@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
 //! The adapters of the dialog of the multiple rename.
 //!
 //! WHAT: the engine that forms the new names ([`OpsRenameEngine`]) and the

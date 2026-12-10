@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
 //! The determinism of the rename rule (FR-33).
 //!
 //! WHAT: the test runs the same rule twice over the same files and compares

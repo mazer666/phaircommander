@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
 //! The translation of the configuration into the rules of the subsystems.
 //!
 //! WHAT: the plan that carries the rules of the configuration into the

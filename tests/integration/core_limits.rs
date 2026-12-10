@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
 //! Integration test: the canonical limits of the core crate and the shipped
 //! configuration file.
 //!

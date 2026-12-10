@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
 //! The resolution of the input of a frame.
 //!
 //! WHAT: the reading of the events of the frame, the handling of the keys

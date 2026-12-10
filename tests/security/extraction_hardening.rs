@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
 //! Negative tests: the hardening rules H-02 to H-06 of the extraction.
 //!
 //! WHAT: every hostile archive of this file is **built at run time** in a

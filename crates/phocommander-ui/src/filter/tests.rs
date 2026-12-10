@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
 // The unit tests of the filter.
 //
 // WHY: the tests live in a file of their own, so that the model itself

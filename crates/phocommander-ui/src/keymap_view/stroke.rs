@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
 //! The keys, the modifiers and the strokes of the input.
 //!
 //! WHAT: a key of the keyboard ([`Key`]), the modifiers of a key

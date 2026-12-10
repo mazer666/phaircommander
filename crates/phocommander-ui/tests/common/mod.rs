@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
 //! The helpers of the tests of the user interface.
 //!
 //! WHAT: the shell with a catalogue and a binding table ([`app_with`]), the

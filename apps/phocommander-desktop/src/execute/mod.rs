@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
 //! The translation of the commands of the surface into the jobs of the adapter.queue.
 //!
 //! WHAT: the adapter that takes the commands the surface produced and

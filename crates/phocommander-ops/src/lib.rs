@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
 //! The file operations of Phocommander.
 //!
 //! WHAT: the crate that owns copying, moving, renaming and deleting files

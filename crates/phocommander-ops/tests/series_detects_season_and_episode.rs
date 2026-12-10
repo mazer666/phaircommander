@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
 //! The detection of the season and the episode in an existing name (FR-37).
 //!
 //! WHAT: the test names three files — "The.Expanse.S01E03.avi",

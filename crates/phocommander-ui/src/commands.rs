@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
 //! The commands the work surface asks the application to carry out.
 //!
 //! WHAT: the requests of the interface ([`Command`]).

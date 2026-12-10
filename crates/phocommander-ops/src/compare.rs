@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
 //! The comparison of two directory trees.
 //!
 //! WHAT: the depth of a comparison ([{ComparisonDepth}]), the comparison

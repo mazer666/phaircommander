@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
 //! The characters that the target platform forbids (FR-40).
 //!
 //! WHAT: the test forms the name "A:B<C" and reads the characters that the

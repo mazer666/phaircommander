@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
 //! The desktop application of Phocommander.
 //!
 //! WHAT: the crate of the desktop build — the translation of the

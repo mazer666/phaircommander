@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
 //! The file list of a panel.
 //!
 //! WHAT: the places of the columns ([`ColumnLayout`]), the headers of the

@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
 // The tests of the content of a directory.
 //
 // WHY: the tests live in a file of their own, so that the state itself stays

@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
 // The property tests of the filter.
 //
 // WHY: the filter is evaluated on every key stroke, on every entry of a

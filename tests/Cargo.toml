@@ -123,5 +123,10 @@ name = "copy_verification_read_volume"
 path = "../benches/copy_verification_read_volume.rs"
 harness = false
 
+[[bench]]
+name = "bulk_operations"
+path = "../benches/bulk_operations.rs"
+harness = false
+
 [lints]
 workspace = true

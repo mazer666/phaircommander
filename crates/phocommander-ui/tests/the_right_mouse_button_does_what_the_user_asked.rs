@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
 //! The right mouse button does what the user asked for.
 //!
 //! WHAT: the test presses the right mouse button once with the setting

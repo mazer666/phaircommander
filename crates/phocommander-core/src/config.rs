@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
 //! Canonical configuration defaults of Phocommander.
 //!
 //! WHAT: every limit that more than one crate has to agree on, each exactly

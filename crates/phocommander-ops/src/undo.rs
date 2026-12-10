@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
 //! The undo of a copy.
 //!
 //! WHAT: what the undo can do ([{UndoScope}]), one entry of the ledger

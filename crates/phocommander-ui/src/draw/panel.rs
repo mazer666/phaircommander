@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
 //! The drawing of one panel.
 //!
 //! WHAT: the frame of a panel, its title, its path, its tabs, its filter

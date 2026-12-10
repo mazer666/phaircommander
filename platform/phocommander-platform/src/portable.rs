@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
 //! The decision about where Phocommander keeps its configuration.
 //!
 //! WHAT: the two modes of the application — installed and portable — and the

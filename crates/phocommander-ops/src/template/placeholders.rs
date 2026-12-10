@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
 //! The placeholders of a rename format.
 //!
 //! WHAT: the placeholder ([{Placeholder}]), the values that the placeholders

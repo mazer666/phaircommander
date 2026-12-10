@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
 //! The rules that decide how a copy treats the files it copies.
 //!
 //! WHAT: the policy of a copy ([`CopyPolicy`]).

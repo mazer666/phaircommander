@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
 //! The tests of the module above.
 //!
 // WHY: the file-size rule of the project keeps every source file below

@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
 //! The interaction contexts of the user interface.
 //!
 //! WHAT: the context in which the user operates the program ([{Context}]).

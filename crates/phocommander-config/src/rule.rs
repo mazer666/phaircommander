@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
 //! The security rules of the product.
 //!
 //! WHAT: the identifier of a rule ([`SecurityRuleId`]), the state of a rule

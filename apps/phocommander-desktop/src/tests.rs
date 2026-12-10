@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
 // The tests of the composition root of the desktop build.
 //
 // WHAT: the tests of the pieces that put the application together — the

@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
 //! The formation of the new names of a multiple rename.
 //!
 //! WHAT: the rule of a rename ([{RenameRule}]), the facts of the files of a

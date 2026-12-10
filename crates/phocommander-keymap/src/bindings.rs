@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
 //! The key bindings of one input context.
 //!
 //! WHAT: the bindings of one input context ([{Bindings}]), the conflict

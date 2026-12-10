@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
 //! The theme of Phocommander.
 //!
 //! WHAT: the colour scheme the user chose ([`Theme`]), the colours of that

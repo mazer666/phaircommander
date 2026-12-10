@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
 //! The execution of a job: what a job kind means in terms of file operations.
 //!
 //! WHAT: the result of an execution ([{JobResult}]) and the function that
