@@ -41,6 +41,11 @@ use std::path::{Path, PathBuf};
 
 #[cfg(unix)]
 use rustix::fs::{AtFlags, Mode, OFlags, mkdirat, open, openat, statat};
+// WHY: the descriptor of the extraction is a Unix thing, and the import
+//       of it is only needed there. Without the guard the crate does not
+//       compile on Windows — and the Windows job of the CI never ran, so
+//       nobody saw it.
+#[cfg(unix)]
 use std::os::fd::{AsFd, OwnedFd};
 
 use crate::entry::{ArchiveEntry, EntryKind};

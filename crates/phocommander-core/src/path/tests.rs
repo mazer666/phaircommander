@@ -41,6 +41,12 @@ fn a_relative_name_stays_inside_the_destination() {
         Ok(target) => target,
         Err(error) => panic!("the name should be accepted: {error}"),
     };
+    // WHY: the comparison runs over the canonical path. On macOS the
+    //       temporary directory is a link into "/private/var", and the
+    //       resolved path names the real place while the base names the
+    //       link. The two are the same place and two different names.
+    let base = fs::canonicalize(&base).unwrap_or(base);
+    let target = fs::canonicalize(&target).unwrap_or(target);
     assert!(target.starts_with(&base), "{target:?}");
     assert_eq!(
         target.file_name().and_then(OsStr::to_str),

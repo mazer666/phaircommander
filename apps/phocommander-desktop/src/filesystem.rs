@@ -298,8 +298,16 @@ mod tests {
     #[test]
     fn a_path_that_fits_is_written() {
         // arrange
+        // WHY: the target lies in the temporary directory of the machine and
+        //       not in a fixed place of the file system. The test wrote
+        //       into "/photos" — a directory that does not exist on the
+        //       machine of the CI, and that no user may write into. The
+        //       test failed there, and it had never run there.
         let fs = HostFileSystem::new();
-        let target = PathBuf::from("/photos/a-name-that-is-short.txt");
+        let target = std::env::temp_dir()
+            .join(format!("phocommander-fs-{}", std::process::id()))
+            .join("a-name-that-is-short.txt");
+        let _ = std::fs::remove_dir_all(target.parent().unwrap_or(&target));
 
         // act
         let result = fs.create_dir_all(&target);
@@ -308,5 +316,6 @@ mod tests {
         // WHY: the check must not refuse a path that fits. A rule that
         //       refuses everything is not a rule.
         assert!(result.is_ok(), "{result:?}");
+        let _ = std::fs::remove_dir_all(target.parent().unwrap_or(&target));
     }
 }

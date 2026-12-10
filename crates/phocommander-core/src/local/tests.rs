@@ -247,7 +247,13 @@ fn a_rooted_source_resolves_a_path_inside_the_root() {
         Ok(path) => path,
         Err(error) => panic!("the path should be accepted: {error}"),
     };
-    assert!(path.starts_with(&directory), "{path:?}");
+    // WHY: the comparison runs over the canonical path. On macOS the
+    //       temporary directory is a link into "/private/var", and the
+    //       resolved path names the real place while the root names the
+    //       link. The two are the same place and two different names.
+    let root = fs::canonicalize(&directory).unwrap_or(directory);
+    let path = fs::canonicalize(&path).unwrap_or(path);
+    assert!(path.starts_with(&root), "{path:?}");
 }
 
 #[test]

@@ -309,6 +309,12 @@ jobs:
   # Die Quellen des Images:
   #   https://github.com/cross-rs/cross/blob/main/docker/Dockerfile.x86_64-unknown-freebsd
   #   https://github.com/cross-rs/cross/blob/main/docker/Dockerfile.x86_64-unknown-netbsd
+#
+  # Stand des 15.12.2026: der Container fuer FreeBSD baut das Projekt, der
+  # Container fuer NetBSD nicht — ihm fehlt die Bibliothek "libexecinfo", und
+  # die Linkzeile von "sevenz-rust2" verlangt sie. Das ist ein rotes Tor des
+  # Meilensteins M3 und kein Fehler des Projekts: die Bibliothek gehoert zum
+  # Container, nicht zu unserem Code.
   # ---------------------------------------------------------------------------
   bsd:
     name: BSD (${{ matrix.label }})
@@ -426,7 +432,10 @@ jobs:
         run: ./scripts/check-consistency.sh
 
       - name: Messungen
-        run: cargo bench --workspace -- --output-format bencher
+        # WHY: only the benchmarks take the arguments of the framework. The
+        #       unit tests of the crates do not know them, and the
+        #       command failed with "Unrecognized option: 'output-format'".
+        run: cargo bench --workspace --benches -- --output-format bencher
 
       - name: Ergebnisse ausgeben
         run: |
