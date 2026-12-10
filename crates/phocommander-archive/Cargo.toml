@@ -29,6 +29,10 @@ repository.workspace = true
 # single line of unsafe code, and it builds with the stable compiler — the
 # crate `cap-std` would have needed a nightly one.
 rustix = { workspace = true }
+# The trait of the flags of `rustix` names the type of the bits of a mode.
+# The type is the width of the system — thirty-two bits on Linux, sixteen on
+# macOS and on the BSDs — and a hard-coded number builds on Linux only.
+bitflags = { workspace = true }
 # The container formats of FR-67.
 sevenz-rust2 = { workspace = true }
 tar = { workspace = true }

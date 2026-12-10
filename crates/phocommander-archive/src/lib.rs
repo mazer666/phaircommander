@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
 //! The archive adapters of Phocommander.
 //!
 //! WHAT: the hardened resolution of the names an archive contains

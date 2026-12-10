@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
 //! The file name rules of Windows, applied to the names an archive carries.
 //!
 //! WHAT: the characters that Windows forbids in the name of a file, the

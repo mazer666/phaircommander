@@ -28,7 +28,7 @@ exclude = ["fuzz"]
 version = "0.1.0"
 edition = "2024"
 rust-version = "1.95"
-license = "MIT OR Apache-2.0"
+license = "AGPL-3.0-or-later"
 repository = "https://github.com/mazer666/phocommander"
 
 [workspace.dependencies]
@@ -153,6 +153,9 @@ criterion = "0.8"
 # ones through a `rustix` that uses a compiler attribute that was removed from
 # the compiler years ago.
 rustix = "1"
+# The traits of the flags of `rustix` — the bits of a mode have the width of
+# the system, and only the trait of the flags names that type.
+bitflags = "2"
 camino = "1"
 dirs = "7"
 # The trash of the operating system. The deletion of a file goes into the

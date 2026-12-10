@@ -3460,6 +3460,7 @@ dependencies = [
 name = "phocommander-archive"
 version = "0.1.0"
 dependencies = [
+ "bitflags 2.13.2",
  "bzip2",
  "flate2",
  "lzma-rust2",

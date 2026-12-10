@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
 //! The entries of an archive, as the container formats report them.
 //!
 //! WHAT: the kind of an entry, its name, its size, the mode bits it carries

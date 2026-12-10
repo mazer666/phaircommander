@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
 //! The integrity check of an archive.
 //!
 //! WHAT: the state of one entry of the check ([{IntegrityState}]), one entry

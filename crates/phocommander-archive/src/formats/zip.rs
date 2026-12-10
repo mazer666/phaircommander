@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
 //! The adapter of the ZIP format.
 //!
 //! WHAT: reads the entries of a ZIP container and writes a ZIP container.

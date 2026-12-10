@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
 //! The tests of the adapter of the TAR format.
 //!
 //! WHAT: the round trip of a TAR container — with and without a compression

@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
 //! The adapter of the 7z format.
 //!
 //! WHAT: reads the entries of a 7z container and writes a 7z container.

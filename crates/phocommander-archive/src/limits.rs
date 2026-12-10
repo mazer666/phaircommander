@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
 //! The limits of an extraction.
 //!
 //! WHAT: the three limits that bound an extraction — the total number of

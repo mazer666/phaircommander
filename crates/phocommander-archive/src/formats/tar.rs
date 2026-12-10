@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
 //! The adapter of the TAR format.
 //!
 //! WHAT: reads the entries of a TAR container — plain or compressed with

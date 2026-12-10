@@ -13,6 +13,12 @@ on:
     branches: [main]
   pull_request:
     branches: [main]
+  # WHY: der Zeitplan steht neben dem Ausloeser und nicht im Job. GitHub
+  #       kennt genau diese Schluessel im Job nicht und lehnt die ganze
+  #       Datei ab — der Lauf bricht dann nach null Sekunden ab, ohne ein
+  #       Gate zu zeigen.
+  schedule:
+    - cron: "17 3 * * *" 
 
 # Alle Jobs abbrechen, wenn einer davon scheitert. Ein gruener Status entsteht
 # nur, wenn JEDES Gate bestanden hat.
@@ -153,6 +159,12 @@ jobs:
 
       - name: Rust-Cache
         uses: Swatinem/rust-cache@v2
+        with:
+          # WHY: der Cache eines Baus wird nach dem Ziel getrennt. Der
+          #       Compiler und der Linker schreiben in dasselbe Verzeichnis,
+          #       und ein Cache, der die Ziele mischt, liefert Artefakte
+          #       des falschen Ziels.
+          key: ${{ matrix.os }}
 
       # WHY: die Konsistenzgates vergleichen die Dateien des Repositorys
       #       miteinander und bauen nichts. Sie laufen deshalb in JEDEM
@@ -252,6 +264,12 @@ jobs:
 
       - name: Rust-Cache
         uses: Swatinem/rust-cache@v2
+        with:
+          # WHY: der Cache eines Baus wird nach dem Ziel getrennt. Der
+          #       Compiler und der Linker schreiben in dasselbe Verzeichnis,
+          #       und ein Cache, der die Ziele mischt, liefert Artefakte
+          #       des falschen Ziels.
+          key: ${{ matrix.target }}
 
       # WHY: die Konsistenzgates vergleichen die Dateien des Repositorys
       #       miteinander und bauen nichts. Sie laufen deshalb in JEDEM
@@ -259,8 +277,6 @@ jobs:
       #       laeuft, findet den Fehler in einem von sechs Faellen.
       - name: Konsistenzgates prüfen
         run: ./scripts/check-consistency.sh
-        with:
-          key: ${{ matrix.target }}
 
       # Kein continue-on-error: die Spezifikation verlangt, dass ein rotes Gate
       # den Meilenstein blockiert. Der Quer-Bau ist eine Abnahmebedingung.
@@ -323,6 +339,12 @@ jobs:
 
       - name: Rust-Cache
         uses: Swatinem/rust-cache@v2
+        with:
+          # WHY: der Cache eines Baus wird nach dem Ziel getrennt. Der
+          #       Compiler und der Linker schreiben in dasselbe Verzeichnis,
+          #       und ein Cache, der die Ziele mischt, liefert Artefakte
+          #       des falschen Ziels.
+          key: ${{ matrix.target }}
 
       # WHY: die Konsistenzgates vergleichen die Dateien des Repositorys
       #       miteinander und bauen nichts. Sie laufen deshalb in JEDEM
@@ -330,8 +352,6 @@ jobs:
       #       laeuft, findet den Fehler in einem von sechs Faellen.
       - name: Konsistenzgates prüfen
         run: ./scripts/check-consistency.sh
-        with:
-          key: ${{ matrix.target }}
 
       # Der Bau laeuft im Container, weil das Kreuz-Werkzeug dort liegt. Das
       # Werkzeug des Rust-Projekts kommt aus dem Laufzeitsystem des
@@ -419,8 +439,6 @@ jobs:
   nightly:
     name: Nachtlauf (Fuzzing)
     runs-on: ubuntu-latest
-    schedule:
-      - cron: "17 3 * * *"
     continue-on-error: true
     steps:
       - name: Quellen auschecken

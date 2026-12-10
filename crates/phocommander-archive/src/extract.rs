@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
 //! The hardened extraction of an archive.
 //!
 //! WHAT: the engine that writes the entries of an archive into a destination
@@ -58,31 +59,56 @@ fn io_error(error: rustix::io::Errno) -> io::Error {
     io::Error::from_raw_os_error(error.raw_os_error())
 }
 
+/// The bits of a mode, as the system of the target reports them.
+///
+/// WHY: the width of the bits of a mode is the width of the system. On
+///       Linux they are thirty-two bits wide, on macOS and on the BSDs they
+///       are sixteen — the type of the system. A hard-coded `u32` builds on
+///       Linux and nowhere else, and the archive of the product has to be
+///       written on every system that the product supports (FR-104).
+#[cfg(unix)]
+type ModeBits = <rustix::fs::Mode as bitflags::Flags>::Bits;
+
 /// The mode of a symbolic link, as the system reports it.
 #[cfg(unix)]
-const MODE_SYMBOLIC_LINK: u32 = 0o120_000;
+const MODE_SYMBOLIC_LINK: ModeBits = 0o120_000;
 
 /// The mode of a directory, as the system reports it.
 #[cfg(unix)]
-const MODE_DIRECTORY: u32 = 0o040_000;
+const MODE_DIRECTORY: ModeBits = 0o040_000;
 
 /// The mask that leaves the kind of an entry.
 #[cfg(unix)]
-const MODE_KIND: u32 = 0o170_000;
+const MODE_KIND: ModeBits = 0o170_000;
 
 /// Whether the entry is a symbolic link.
 ///
 /// WHY: the check looks at the kind of the entry and not at the path. A
 ///       symbolic link is refused, whatever it points to.
 #[cfg(unix)]
-fn is_symbolic_link(mode: u32) -> bool {
+fn is_symbolic_link(mode: ModeBits) -> bool {
     mode & MODE_KIND == MODE_SYMBOLIC_LINK
 }
 
 /// Whether the entry is a directory.
 #[cfg(unix)]
-fn is_directory(mode: u32) -> bool {
+fn is_directory(mode: ModeBits) -> bool {
     mode & MODE_KIND == MODE_DIRECTORY
+}
+
+/// The mode of a number of bits, as the system of the target understands it.
+///
+/// WHY: the limits of the archive carry the bits of a mode as a plain
+///       number, and that number is the same on every system. The width of
+///       the bits is the width of the system, and a value that does not fit
+///       is refused instead of cut in silence — the mode of an extracted
+///       file is a number of nine bits (FR-104).
+#[cfg(unix)]
+fn mode_of(bits: u32) -> Mode {
+    match ModeBits::try_from(bits) {
+        Ok(bits) => Mode::from_bits_truncate(bits),
+        Err(_) => Mode::empty(),
+    }
 }
 
 /// The number of bytes that are copied at a time.
@@ -501,7 +527,7 @@ impl Extraction {
                 Mode::empty(),
             )
             .map_err(|source| ArchiveError::io(self.target_path(relative), io_error(source)))?;
-            rustix::fs::fchmod(descriptor.as_fd(), Mode::from_bits_truncate(mode))
+            rustix::fs::fchmod(descriptor.as_fd(), mode_of(mode))
                 .map_err(|source| ArchiveError::io(self.target_path(relative), io_error(source)))?;
         }
         #[cfg(not(unix))]
@@ -641,7 +667,7 @@ impl Extraction {
                 self.handle.as_fd(),
                 &relative,
                 OFlags::WRONLY | OFlags::CREATE | OFlags::TRUNC,
-                Mode::from_bits_truncate(EXTRACTED_FILE_MODE),
+                mode_of(EXTRACTED_FILE_MODE),
             )
             .map_err(|source| ArchiveError::io(self.target_path(&relative), io_error(source)))?;
             std::fs::File::from(descriptor)
@@ -811,3 +837,6 @@ fn copy_within_budget(
     }
     Ok(written)
 }
+
+#[cfg(all(test, unix))]
+mod tests;

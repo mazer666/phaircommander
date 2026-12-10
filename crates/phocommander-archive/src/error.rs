@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
 //! The error type of the archive crate.
 //!
 //! WHAT: the failures that the extraction and the container adapters report.

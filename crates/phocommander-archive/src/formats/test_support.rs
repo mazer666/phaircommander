@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
 //! The helpers that the tests of the container adapters share.
 //!
 //! WHAT: a temporary directory that removes itself when it is dropped, the

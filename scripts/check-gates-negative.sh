@@ -911,6 +911,66 @@ show "^RESULT" "$SCRATCH/dead-code-positive.log"
 report "the gate is green again" 0 "$positive"
 echo
 
+echo "Gate 21 — the licence of the project: scripts/check-licence.py"
+echo "=============================================================="
+echo "21.1 negative run (a manifest names another licence):"
+cp "$COPY/Cargo.toml" "$SCRATCH/Cargo.toml"
+python3 - "$COPY/Cargo.toml" <<'PYTHON'
+import sys, pathlib
+path = pathlib.Path(sys.argv[1])
+text = path.read_text(encoding="utf-8")
+alt = 'license = "AGPL-3.0-or-later"'
+neu = 'license = "MIT OR Apache-2.0"'
+assert alt in text
+path.write_text(text.replace(alt, neu, 1), encoding="utf-8")
+PYTHON
+(cd "$COPY" && python3 scripts/check-licence.py) > "$SCRATCH/licence-negative.log" 2>&1
+negative=$?
+show "FEHLER|RESULT" "$SCRATCH/licence-negative.log"
+report "the gate is red when a manifest names another licence" 1 "$negative"
+echo
+cp "$SCRATCH/Cargo.toml" "$COPY/Cargo.toml"
+echo "21.2 positive run (the manifest names the licence of the ADR again):"
+(cd "$COPY" && python3 scripts/check-licence.py) > "$SCRATCH/licence-positive.log" 2>&1
+positive=$?
+show "^RESULT" "$SCRATCH/licence-positive.log"
+report "the gate is green again" 0 "$positive"
+echo
+
+echo "Gate 22 — the pipeline of the project: scripts/check-workflow.py"
+echo "=============================================================="
+echo "22.1 negative run (the schedule stands in the job instead of the file):"
+cp "$COPY/.github/workflows/ci.yml" "$SCRATCH/ci.yml"
+python3 - "$COPY/.github/workflows/ci.yml" <<'PYTHON'
+import sys, pathlib
+path = pathlib.Path(sys.argv[1])
+text = path.read_text(encoding="utf-8")
+alt = """  nightly:
+    name: Nachtlauf (Fuzzing)
+    runs-on: ubuntu-latest
+    continue-on-error: true"""
+neu = """  nightly:
+    name: Nachtlauf (Fuzzing)
+    runs-on: ubuntu-latest
+    schedule:
+      - cron: "17 3 * * *"
+    continue-on-error: true"""
+assert alt in text
+path.write_text(text.replace(alt, neu, 1), encoding="utf-8")
+PYTHON
+(cd "$COPY" && python3 scripts/check-workflow.py) > "$SCRATCH/workflow-negative.log" 2>&1
+negative=$?
+show "FEHLER|RESULT" "$SCRATCH/workflow-negative.log"
+report "the gate is red when the pipeline carries a defect that GitHub rejects" 1 "$negative"
+echo
+cp "$SCRATCH/ci.yml" "$COPY/.github/workflows/ci.yml"
+echo "22.2 positive run (the schedule stands next to the trigger again):"
+(cd "$COPY" && python3 scripts/check-workflow.py) > "$SCRATCH/workflow-positive.log" 2>&1
+positive=$?
+show "^RESULT" "$SCRATCH/workflow-positive.log"
+report "the gate is green again" 0 "$positive"
+echo
+
 echo "=============================================================="
 if [ "$failures" -eq 0 ]; then
   echo "RESULT: PASS — every gate turned red on a broken state and green again."

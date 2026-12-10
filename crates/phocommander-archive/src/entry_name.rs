@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
 //! The hardened resolution of the names an archive contains.
 //!
 //! WHAT: turns the untrusted name of an archive entry into a relative path

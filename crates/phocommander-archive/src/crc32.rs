@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
 //! The checksum of the integrity check of an archive.
 //!
 //! WHAT: the CRC-32 of the container formats ([{Crc32}]).
