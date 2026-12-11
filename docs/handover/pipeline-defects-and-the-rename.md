@@ -170,6 +170,32 @@ $ curl -s -o /dev/null -w '%{http_code} -> %{redirect_url}' .../repos/mazer666/p
 
 The old address answers with a redirect, so every link that exists keeps working.
 
+### 2.8 What the pipeline found after the rename
+
+The rename made the identifiers of the crates two letters longer, and the formatter wraps the
+lines that grew too wide. The pipeline found it in the first step of every job — the check of the
+formatting — and the file-size gate found two files over the hard limit of nine hundred lines. The
+shell of the interface was split into `app.rs` and `app/dispatch.rs`, the extraction of the archive
+into `extract.rs`, `extract/target.rs` and `extract/writing.rs`.
+
+The jobs of the pipeline found eight more defects, and every one of them is a defect that the
+broken pipeline had been hiding for a week:
+
+| # | Defect | Where |
+|---|---|---|
+| 1 | An import that only the way of Windows uses and that nothing uses there | `extract/writing.rs` |
+| 2 | A test that creates a symbolic link on the disk — Windows allows that only with a privilege that a machine of the pipeline does not have | `tests/security/extraction_hardening.rs` |
+| 3 | The check of the version of the two tools read the third field of a line whose form is not the same in the two tools | `.github/workflows/ci.yml` |
+| 4 | The manifest of the fuzzing carried the key "cargo-fuzz" twice — once as a flag and once as a table — and was therefore not readable | `fuzz/Cargo.toml` |
+| 5 | The manifest of the fuzzing inherited from a workspace that does not hold it | `fuzz/Cargo.toml` |
+| 6 | The licence check said no to the licence of the project itself: the crates were not marked as private | twelve manifests |
+| 7 | Four holes in two libraries of the tree and four crates that had been withdrawn | `Cargo.lock` |
+| 8 | A container stored the name of an entry with the separator of the system and not with the separator of the format | `formats/{zip,sevenz,tar}.rs` |
+
+The eighth one was the most valuable: a ZIP written on Windows carried the name "docs\readme.md",
+and a program on another system read it as one file with a strange name. The writer writes the slash
+of the format on every system now, and a test reads the name out of the container and proves it.
+
 ---
 
 ## 3. What was deliberately not done

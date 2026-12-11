@@ -227,9 +227,12 @@ fn the_harmless_entry_name_is_accepted() {
     // act
     let result = resolve_entry_name(BENIGN_NAME);
 
-    // assert
+    // assert — the path is compared as a path and not as a string: two paths
+    // are equal when their parts are equal, and the separator of the path is
+    // the separator of the system. A string would carry the backslash of
+    // Windows and the slash of Linux.
     match result {
-        Ok(path) => assert_eq!(path.to_string_lossy(), BENIGN_NAME),
+        Ok(path) => assert_eq!(path, PathBuf::from(BENIGN_NAME)),
         Err(error) => panic!("the harmless name {BENIGN_NAME} was refused: {error}"),
     }
 }
