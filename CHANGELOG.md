@@ -98,6 +98,13 @@ The milestone column follows the roadmap of the binding specification,
   Two rows of the table had five columns instead of six, and the gate read only the rows
   with six columns — it reported that the identifiers are unique while one of them stood
   three times in the file. The gate reports such a row now.
+- **The job on Windows runs the gates of the project in bash.** The standard shell of
+  GitHub is PowerShell on Windows, and PowerShell knows the variables of the environment not
+  as variables (`"$CARGO_DENY_VERSION"` was empty in it) and does not run the shell scripts
+  of the project. The job on Windows ended with the message that no version was given to the
+  flag `--version` of cargo — and the gates before it had run in a shell that does not exist
+  on the machine. Every job names its shell now (`defaults.run.shell`), and the gate of the
+  pipeline `scripts/check-workflow.py` knows a fourth rule: the shell of the job.
 
 ### Changed
 

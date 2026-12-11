@@ -42,6 +42,16 @@ jobs:
   quality:
     name: Qualität (Linux)
     runs-on: ubuntu-latest
+    # WHY: die Shell des Jobs wird auf bash gestellt. Die Standard-Shell von
+    #       GitHub ist auf Linux und auf macOS bash, auf Windows aber
+    #       PowerShell — und PowerShell kennt die Variablen der Umgebung
+    #       nicht als Variablen ("$CARGO_DENY_VERSION" ist dort leer), kann
+    #       keine Shell-Skripte des Projekts ausfuehren und rechnet mit
+    #       einer anderen Syntax. Eine Shell fuer alle Systeme bedeutet:
+    #       derselbe Befehl bedeutet ueberall dasselbe.
+    defaults:
+      run:
+        shell: bash
     steps:
       - name: Quellen auschecken
         uses: actions/checkout@v4
@@ -59,11 +69,6 @@ jobs:
       #       Lauf der Matrix — ein Gate, das nur in einem von sechs Jobs
       #       laeuft, findet den Fehler in einem von sechs Faellen.
       - name: Konsistenzgates prüfen
-        # WHY: die Shell wird auf bash gestellt, weil der Job auf Windows
-        #       laeuft und dort die Standard-Shell PowerShell ist. Das
-        #       Skript ist ein Shell-Skript und laeuft unter bash auf
-        #       allen drei Systemen.
-        shell: bash
         run: ./scripts/check-consistency.sh
 
       - name: Formatierung prüfen
@@ -147,6 +152,16 @@ jobs:
   desktop:
     name: Desktop (${{ matrix.os }})
     runs-on: ${{ matrix.os }}
+    # WHY: der Job laeuft auch auf Windows, und dort ist die Standard-Shell
+    #       PowerShell. Zwei Dinge gingen dabei verloren: die Variablen der
+    #       Umgebung ("$CARGO_DENY_VERSION" ist in PowerShell leer, und der
+    #       Befehl "cargo install cargo-deny --version ''" bricht ab) und die
+    #       Shell-Skripte des Projekts (PowerShell fuehrt sie nicht aus, ohne
+    #       dass der Schritt es merkt). Die Shell des Jobs ist deshalb bash
+    #       auf jedem System der Matrix.
+    defaults:
+      run:
+        shell: bash
     strategy:
       fail-fast: false
       matrix:
@@ -246,6 +261,12 @@ jobs:
   cross-compile:
     name: Quer-Kompilierung (${{ matrix.target }})
     runs-on: ubuntu-latest
+    # WHY: jeder Job nennt seine Shell. Die Schritte des Projekts sind in
+    #       bash geschrieben, und auf Windows waere die Standard-Shell
+    #       PowerShell.
+    defaults:
+      run:
+        shell: bash
     strategy:
       fail-fast: false
       matrix:
@@ -348,6 +369,12 @@ jobs:
   bsd:
     name: BSD (${{ matrix.label }})
     runs-on: ubuntu-latest
+    # WHY: jeder Job nennt seine Shell. Die Schritte des Projekts sind in
+    #       bash geschrieben, und auf Windows waere die Standard-Shell
+    #       PowerShell.
+    defaults:
+      run:
+        shell: bash
     strategy:
       fail-fast: false
       matrix:
@@ -443,6 +470,12 @@ jobs:
   performance:
     name: Leistung
     runs-on: ubuntu-latest
+    # WHY: jeder Job nennt seine Shell. Die Schritte des Projekts sind in
+    #       bash geschrieben, und auf Windows waere die Standard-Shell
+    #       PowerShell.
+    defaults:
+      run:
+        shell: bash
     steps:
       - name: Quellen auschecken
         uses: actions/checkout@v4
@@ -487,6 +520,12 @@ jobs:
     name: Nachtlauf (Fuzzing)
     runs-on: ubuntu-latest
     continue-on-error: true
+    # WHY: jeder Job nennt seine Shell. Die Schritte des Projekts sind in
+    #       bash geschrieben, und auf Windows waere die Standard-Shell
+    #       PowerShell.
+    defaults:
+      run:
+        shell: bash
     steps:
       - name: Quellen auschecken
         uses: actions/checkout@v4

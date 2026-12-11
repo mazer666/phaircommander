@@ -1,20 +1,27 @@
 #!/usr/bin/env python3
 """Prüft die Datei der Pipeline auf die Fehler, die GitHub nicht annimmt.
 
-WHAT: liest `.github/workflows/*.yml` und prüft drei Regeln:
+WHAT: liest `.github/workflows/*.yml` und prüft vier Regeln:
       ein `with:`-Abschnitt gehört zu einem Schritt mit `uses:`, ein
-      `schedule:` gehört zur Datei und nicht zu einem Job, und jeder Ausdruck
+      `schedule:` gehört zur Datei und nicht zu einem Job, jeder Ausdruck
       `matrix.<name>` nennt einen Schlüssel, den die Matrix des Jobs auch
-      wirklich hat.
+      wirklich hat, und jeder Job mit Schritten nennt die Shell, in der
+      diese Schritte laufen.
 WHY: GitHub lehnt eine Datei mit einem unbekannten Schlüssel **ganz** ab —
       der Lauf bricht nach null Sekunden ab, ohne ein Gate zu zeigen, und
       der Fehler bleibt stundenlang unentdeckt. Der Fehler kam zweimal
       vor: ein `with:` an einem Schritt ohne `uses:` und ein `schedule:` im
       Job.
 
+      Die vierte Regel kam aus dem roten Fenster-Job: die Standard-Shell von
+      GitHub ist auf Windows PowerShell, und PowerShell kennt die Variablen
+      der Umgebung nicht als Variablen und führt keine Shell-Skripte des
+      Projekts aus. Der Job auf Windows meldete daher Erfolg für ein Gate,
+      das nie gelaufen war.
+
       Das Werkzeug `actionlint` findet beide Fehler und noch mehr. Es ist
       aber nicht auf jeder Maschine installiert, und ein Gate, das nur auf
-      manchen Maschinen läuft, ist kein Gate. Diese drei Regeln sind ohne
+      manchen Maschinen läuft, ist kein Gate. Diese vier Regeln sind ohne
       Werkzeug prüfbar, und sie sind die, die in diesem Projekt schon
       zugeschlagen haben.
 
@@ -180,6 +187,34 @@ def pruefe_datei(pfad: Path) -> list[str]:
                 f"{', '.join(sorted(fehlende))}, die seine Matrix nicht hat"
             )
 
+    # Die Shell jedes Jobs mit Schritten.
+    #
+    # WHY: GitHub benutzt auf Windows PowerShell als Standard-Shell, und
+    #       PowerShell kennt die Variablen der Umgebung nicht als Variablen
+    #       und fuehrt die Shell-Skripte des Projekts nicht aus. Ein Job, der
+    #       seine Shell nicht nennt, laeuft dort mit einer anderen Sprache
+    #       als der, in der er geschrieben ist — und der Job meldet den
+    #       Erfolg eines Gates, das nie gelaufen ist. Jeder Job nennt die
+    #       Shell, und die Shell des Projekts ist bash.
+    for name, (start, ende) in jobs_of(zeilen).items():
+        block = zeilen[start - 1 : ende]
+        hat_run = any(re.match(r"^        run:", z) for z in block)
+        if not hat_run:
+            continue
+        shell = shell_of_job(zeilen, start, ende)
+        if not shell:
+            fehler.append(
+                f"Zeile {start}: der Job {name!r} nennt die Shell nicht "
+                "(defaults.run.shell) — auf Windows ist die Standard-Shell "
+                "PowerShell, und die Schritte des Jobs laufen dann nicht so, "
+                "wie sie geschrieben sind"
+            )
+        elif shell != "bash":
+            fehler.append(
+                f"Zeile {start}: der Job {name!r} nennt die Shell {shell!r} — "
+                "das Projekt schreibt seine Schritte in bash"
+            )
+
     return fehler
 
 
@@ -198,6 +233,26 @@ def jobs_of(zeilen: list[str]) -> dict[str, tuple[int, int]]:
     if aktuell:
         jobs[aktuell] = (start, len(zeilen))
     return jobs
+
+
+def shell_of_job(zeilen: list[str], start: int, ende: int) -> str:
+    """Return the shell that the job names in its own defaults.
+
+    WHY: the job may name its shell in the block "defaults". The block is
+          searched inside the job, and only there — a step that names a
+          shell of its own says nothing about the shell of the job.
+    """
+    block = zeilen[start - 1 : ende]
+    for index, zeile in enumerate(block):
+        if re.match(r"^    defaults:\s*$", zeile):
+            for folge in block[index + 1 : index + 8]:
+                treffer = re.match(r"^        shell:\s*(\S+)\s*$", folge)
+                if treffer:
+                    return treffer.group(1)
+                if folge.strip() and not folge.startswith(" " * 6):
+                    break
+            return ""
+    return ""
 
 
 def main() -> int:
@@ -229,13 +284,17 @@ def main() -> int:
         for fehler in alle_fehler:
             print(f"  FEHLER: {fehler}")
         print(
-            "RESULT: FAIL — the pipeline file carries a defect that GitHub "
-            "rejects.",
+            "RESULT: FAIL — the pipeline file carries a defect: one that "
+            "GitHub rejects, or one that lets a job run in a shell it was "
+            "not written for.",
             file=sys.stderr,
         )
         return 1
 
-    print("RESULT: PASS — the pipeline file is one that GitHub accepts.")
+    print(
+        "RESULT: PASS — the pipeline file is one that GitHub accepts, and "
+        "every job names the shell of its steps."
+    )
     return 0
 
 

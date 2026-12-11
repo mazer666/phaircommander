@@ -196,6 +196,34 @@ The eighth one was the most valuable: a ZIP written on Windows carried the name 
 and a program on another system read it as one file with a strange name. The writer writes the slash
 of the format on every system now, and a test reads the name out of the container and proves it.
 
+### 2.9 The job on Windows ran the gates in the wrong shell
+
+The run of the pipeline of the 11th of December showed one job green that was never green: the job on
+Windows.
+
+| Symptom | Cause |
+|---|---|
+| `error: invalid value '' for '--version <VERSION>'` | `$CARGO_DENY_VERSION` is empty in PowerShell — the standard shell of GitHub on Windows |
+| The consistency gates reported nothing at all | PowerShell does not run the shell scripts of the project; the step ended without an error |
+
+The second line is the worse one. A gate that runs in a shell that does not exist on the machine is a
+gate that does not run, and a gate that does not run reports the success of a check that never happened.
+The job on Windows carried the success of the consistency gates, of the crate boundaries and of the
+file sizes without having run one of them.
+
+Three things were done:
+
+1. **Every job names its shell.** `defaults.run.shell: bash` stands in all six jobs, so that the same
+   command means the same thing on Linux, on macOS and on Windows.
+2. **The rule belongs to the gate of the pipeline.** `scripts/check-workflow.py` knows four rules now;
+   the fourth one is the shell of the job, and it names the job and the line that carries the defect.
+3. **The rule has teeth.** The negative test of the gates removes the shell from a job, shows the gate
+   going red, puts the shell back and shows the gate going green again.
+
+The lesson is the same as the one of the licence check: *a check that fails for a reason of its
+environment is a check that does not run* — and a check that cannot run at all is worse, because it
+reports the success.
+
 ---
 
 ## 3. What was deliberately not done

@@ -971,6 +971,37 @@ show "^RESULT" "$SCRATCH/workflow-positive.log"
 report "the gate is green again" 0 "$positive"
 echo
 
+echo "22.3 negative run (the job does not name its shell):"
+cp "$COPY/.github/workflows/ci.yml" "$SCRATCH/ci-shell.yml"
+python3 - "$COPY/.github/workflows/ci.yml" <<'PYTHON'
+import re, sys, pathlib
+path = pathlib.Path(sys.argv[1])
+text = path.read_text(encoding="utf-8")
+# Der Block der Shell wird aus dem Job entfernt — mitsamt dem Kommentar, der
+# ihn begleitet. Das Gate muss danach rot sein: ein Job, der seine Shell
+# nicht nennt, laeuft auf Windows in PowerShell.
+ muster = re.compile(
+    r"(?:    #[^\n]*\n)*    defaults:\n      run:\n        shell: bash\n"
+)
+teil = text.split("  desktop:", 1)
+assert len(teil) == 2, "the job of the desktop was not found"
+neu, anzahl = muster.subn("", teil[1], count=1)
+assert anzahl == 1, "the block of the shell was not found"
+path.write_text(teil[0] + "  desktop:" + neu, encoding="utf-8")
+PYTHON
+(cd "$COPY" && python3 scripts/check-workflow.py) > "$SCRATCH/workflow-shell-negative.log" 2>&1
+negative=$?
+show "Shell|FEHLER|RESULT" "$SCRATCH/workflow-shell-negative.log"
+report "the gate is red when a job does not name its shell" 1 "$negative"
+echo
+cp "$SCRATCH/ci-shell.yml" "$COPY/.github/workflows/ci.yml"
+echo "22.4 positive run (the job names its shell again):"
+(cd "$COPY" && python3 scripts/check-workflow.py) > "$SCRATCH/workflow-shell-positive.log" 2>&1
+positive=$?
+show "^RESULT" "$SCRATCH/workflow-shell-positive.log"
+report "the gate is green again" 0 "$positive"
+echo
+
 echo "Gate 23 — the table of the acceptance: scripts/check-acceptance-ids.py"
 echo "=============================================================="
 echo "23.1 negative run (a row of the table loses a column):"
