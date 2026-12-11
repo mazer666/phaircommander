@@ -980,7 +980,7 @@ text = path.read_text(encoding="utf-8")
 # Der Block der Shell wird aus dem Job entfernt — mitsamt dem Kommentar, der
 # ihn begleitet. Das Gate muss danach rot sein: ein Job, der seine Shell
 # nicht nennt, laeuft auf Windows in PowerShell.
- muster = re.compile(
+muster = re.compile(
 r"(?:    #[^\n]*\n)*    defaults:\n      run:\n        shell: bash\n"
 )
 teil = text.split("  desktop:", 1)
