@@ -59,7 +59,7 @@ fi
 # The wrapper empties the standard input and then starts the real driver.
 # WHY: the first parameter of the wrapper is the compiler that it replaces.
 #       The real driver is the compiler itself, so the parameter is dropped.
-WRAPPER="$(mktemp -d "${TMPDIR:-/tmp}/phocommander-driver-XXXXXX")"
+WRAPPER="$(mktemp -d "${TMPDIR:-/tmp}/phaircommander-driver-XXXXXX")"
 trap 'rm -rf "$WRAPPER"' EXIT
 
 cat > "$WRAPPER/clippy-driver" <<WRAPPER

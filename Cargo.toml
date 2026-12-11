@@ -1,4 +1,4 @@
-# Phocommander — workspace root.
+# PhairCommander — workspace root.
 #
 # WHAT: this file holds the shared package metadata and the pinned catalogue
 #       of every external dependency of the project.
@@ -13,7 +13,7 @@
 resolver = "3"
 members = [
     "crates/*",
-    "platform/phocommander-platform",
+    "platform/phaircommander-platform",
     "apps/*",
     "tests",
     "xtask",
@@ -29,7 +29,7 @@ version = "0.1.0"
 edition = "2024"
 rust-version = "1.95"
 license = "AGPL-3.0-or-later"
-repository = "https://github.com/mazer666/phocommander"
+repository = "https://github.com/mazer666/phaircommander"
 
 [workspace.dependencies]
 # ---------------------------------------------------------------------------

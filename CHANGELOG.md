@@ -96,6 +96,15 @@ The milestone column follows the roadmap of the binding specification,
 
 ### Changed
 
+- **The project is called PhairCommander from now on.** The owner renamed the project, and
+  the name stands in the names of the crates, in the names of the directories, in the names of
+  the files, in the code, in the documentation, in the pipeline, in the images, in the
+  identifiers of the stores and in the repository on GitHub. The name is replaced everywhere
+  at once: the crates are `phaircommander-*`, the module names are `phaircommander_*`, the
+  packages of Kotlin and of Swift carry the new name, and the repository is
+  `mazer666/phaircommander`. Two places keep the old name on purpose — the archive of the
+  handovers of 2026 and the logs of the acceptance: both are the record of what happened on a
+  day, and a record is not rewritten.
 - The link check now also validates anchors against the headings of the target file.
 
 ---
@@ -134,5 +143,5 @@ describes the state of the repository at this date.
 
 ---
 
-[Unreleased]: https://github.com/mazer666/phocommander/compare/v0.1.0...HEAD
-[0.1.0]: https://github.com/mazer666/phocommander/releases/tag/v0.1.0
+[Unreleased]: https://github.com/mazer666/phaircommander/compare/v0.1.0...HEAD
+[0.1.0]: https://github.com/mazer666/phaircommander/releases/tag/v0.1.0

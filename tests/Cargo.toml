@@ -1,19 +1,19 @@
-# The integration tests of Phocommander.
+# The integration tests of PhairCommander.
 #
 # WHAT: the package that carries the integration tests, the negative security
 #       tests and the criterion benchmark of the project.
 # WHY:  the tests of a crate live inside that crate, but the tests that cross
 #       a crate boundary need a package of their own — the workspace is flat,
-#       so `phocommander-core` may not depend on `phocommander-config`, and a
+#       so `phaircommander-core` may not depend on `phaircommander-config`, and a
 #       test that holds both against each other has to live outside of them.
 #       The package is the only place where the shipped files of the
 #       repository (`config/defaults.toml`, `config/keymap.toml`) are read
 #       together with the crates that read them in the application.
-# EXAMPLE: `cargo test -p phocommander-integration-tests`
+# EXAMPLE: `cargo test -p phaircommander-integration-tests`
 
 [package]
-name = "phocommander-integration-tests"
-description = "Integration tests, negative security tests and benchmarks of Phocommander."
+name = "phaircommander-integration-tests"
+description = "Integration tests, negative security tests and benchmarks of PhairCommander."
 publish = false
 version.workspace = true
 edition.workspace = true
@@ -31,20 +31,20 @@ autobenches = false
 # the project: a temporary directory that removes itself, the creation of
 # files and trees, and the inspection of a directory.
 [lib]
-name = "phocommander_testkit"
+name = "phaircommander_testkit"
 path = "common/mod.rs"
 
 # The dependencies of the test kit. The kit counts the bytes that a file
 # system reads, and it therefore needs the file system of the operations.
 [dependencies]
-phocommander-ops = { path = "../crates/phocommander-ops" }
+phaircommander-ops = { path = "../crates/phaircommander-ops" }
 
 [dev-dependencies]
-phocommander-archive = { path = "../crates/phocommander-archive" }
-phocommander-config = { path = "../crates/phocommander-config" }
-phocommander-core = { path = "../crates/phocommander-core" }
-phocommander-keymap = { path = "../crates/phocommander-keymap" }
-phocommander-ui = { path = "../crates/phocommander-ui" }
+phaircommander-archive = { path = "../crates/phaircommander-archive" }
+phaircommander-config = { path = "../crates/phaircommander-config" }
+phaircommander-core = { path = "../crates/phaircommander-core" }
+phaircommander-keymap = { path = "../crates/phaircommander-keymap" }
+phaircommander-ui = { path = "../crates/phaircommander-ui" }
 criterion = { workspace = true }
 proptest = { workspace = true }
 toml = { workspace = true }

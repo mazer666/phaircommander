@@ -3450,14 +3450,14 @@ dependencies = [
 ]
 
 [[package]]
-name = "phocommander-android"
+name = "phaircommander-android"
 version = "0.1.0"
 dependencies = [
- "phocommander-bridge",
+ "phaircommander-bridge",
 ]
 
 [[package]]
-name = "phocommander-archive"
+name = "phaircommander-archive"
 version = "0.1.0"
 dependencies = [
  "bitflags 2.13.2",
@@ -3473,14 +3473,14 @@ dependencies = [
 ]
 
 [[package]]
-name = "phocommander-bridge"
+name = "phaircommander-bridge"
 version = "0.1.0"
 dependencies = [
- "phocommander-core",
+ "phaircommander-core",
 ]
 
 [[package]]
-name = "phocommander-config"
+name = "phaircommander-config"
 version = "0.1.0"
 dependencies = [
  "serde",
@@ -3489,30 +3489,30 @@ dependencies = [
 ]
 
 [[package]]
-name = "phocommander-core"
+name = "phaircommander-core"
 version = "0.1.0"
 dependencies = [
  "thiserror 2.0.21",
 ]
 
 [[package]]
-name = "phocommander-desktop"
+name = "phaircommander-desktop"
 version = "0.1.0"
 dependencies = [
  "eframe",
  "egui",
- "phocommander-archive",
- "phocommander-config",
- "phocommander-core",
- "phocommander-i18n",
- "phocommander-ops",
- "phocommander-platform",
- "phocommander-ui",
- "phocommander-viewer",
+ "phaircommander-archive",
+ "phaircommander-config",
+ "phaircommander-core",
+ "phaircommander-i18n",
+ "phaircommander-ops",
+ "phaircommander-platform",
+ "phaircommander-ui",
+ "phaircommander-viewer",
 ]
 
 [[package]]
-name = "phocommander-i18n"
+name = "phaircommander-i18n"
 version = "0.1.0"
 dependencies = [
  "fluent",
@@ -3527,30 +3527,30 @@ dependencies = [
 ]
 
 [[package]]
-name = "phocommander-integration-tests"
+name = "phaircommander-integration-tests"
 version = "0.1.0"
 dependencies = [
  "criterion",
- "phocommander-archive",
- "phocommander-config",
- "phocommander-core",
- "phocommander-keymap",
- "phocommander-ops",
- "phocommander-ui",
+ "phaircommander-archive",
+ "phaircommander-config",
+ "phaircommander-core",
+ "phaircommander-keymap",
+ "phaircommander-ops",
+ "phaircommander-ui",
  "proptest",
  "toml",
  "zip",
 ]
 
 [[package]]
-name = "phocommander-ios"
+name = "phaircommander-ios"
 version = "0.1.0"
 dependencies = [
- "phocommander-bridge",
+ "phaircommander-bridge",
 ]
 
 [[package]]
-name = "phocommander-keymap"
+name = "phaircommander-keymap"
 version = "0.1.0"
 dependencies = [
  "serde",
@@ -3559,7 +3559,7 @@ dependencies = [
 ]
 
 [[package]]
-name = "phocommander-ops"
+name = "phaircommander-ops"
 version = "0.1.0"
 dependencies = [
  "proptest",
@@ -3568,20 +3568,20 @@ dependencies = [
 ]
 
 [[package]]
-name = "phocommander-platform"
+name = "phaircommander-platform"
 version = "0.1.0"
 dependencies = [
  "dirs",
- "phocommander-core",
+ "phaircommander-core",
  "trash",
 ]
 
 [[package]]
-name = "phocommander-remote"
+name = "phaircommander-remote"
 version = "0.1.0"
 
 [[package]]
-name = "phocommander-ui"
+name = "phaircommander-ui"
 version = "0.1.0"
 dependencies = [
  "eframe",
@@ -3592,7 +3592,7 @@ dependencies = [
 ]
 
 [[package]]
-name = "phocommander-viewer"
+name = "phaircommander-viewer"
 version = "0.1.0"
 dependencies = [
  "thiserror 2.0.21",

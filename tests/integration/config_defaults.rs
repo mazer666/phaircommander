@@ -2,7 +2,7 @@
 //! Integration test: the shipped configuration file and the configuration reader.
 //!
 //! WHAT: the file `config/defaults.toml` that ships with the repository is
-//!       read through `phocommander_config`, and the values of the file are
+//!       read through `phaircommander_config`, and the values of the file are
 //!       compared with the values the specification names.
 //! WHY:  the configuration file is the contract between the application and its
 //!       user, and it is the file a user edits first. A file that the shipped
@@ -19,16 +19,16 @@
 //!
 //! EXAMPLE:
 //! ```text
-//! cargo test -p phocommander-integration-tests --test config_defaults
+//! cargo test -p phaircommander-integration-tests --test config_defaults
 //! ```
 
 use std::fs;
 
-use phocommander_config::{
+use phaircommander_config::{
     ConfigError, FileSizeFormat, InputContext, Language, LogLevel, OverwritePolicy, PanelLayout,
     RightClickAction, SmbEncryption, SmbSigning, Theme, load_file, parse_toml,
 };
-use phocommander_testkit::{TempTree, repository_root};
+use phaircommander_testkit::{TempTree, repository_root};
 
 /// The path of the configuration file that ships with the repository.
 fn shipped_defaults() -> std::path::PathBuf {
@@ -167,7 +167,7 @@ fn a_configuration_file_written_by_the_user_is_read_from_the_disk() {
         Ok(tree) => tree,
         Err(error) => panic!("the temporary directory could not be created: {error}"),
     };
-    let path = tree.path().join("phocommander.toml");
+    let path = tree.path().join("phaircommander.toml");
     let source = "schema_version = 1\n[panels]\noverwrite_policy = \"never\"\n";
     if let Err(error) = fs::write(&path, source) {
         panic!("the configuration file {path:?} could not be written: {error}");

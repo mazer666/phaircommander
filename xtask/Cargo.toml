@@ -1,4 +1,4 @@
-# The build helpers of Phocommander.
+# The build helpers of PhairCommander.
 #
 # WHAT: a small task runner that is called through `cargo xtask <command>`.
 # WHY: the workspace has checks that do not belong into cargo itself — the
@@ -8,7 +8,7 @@
 
 [package]
 name = "xtask"
-description = "Build helpers of the Phocommander workspace."
+description = "Build helpers of the PhairCommander workspace."
 version.workspace = true
 edition.workspace = true
 rust-version.workspace = true

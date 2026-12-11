@@ -1,4 +1,4 @@
-# The fuzzing of the parsers of Phocommander.
+# The fuzzing of the parsers of PhairCommander.
 #
 # WHAT: the package that carries the fuzz targets of the project.
 # WHY:  the property tests prove that a rule of the rename behaves. They
@@ -18,8 +18,8 @@
 # cargo +nightly fuzz run rename_rule
 # ```
 [package]
-name = "phocommander-fuzz"
-description = "The fuzz targets of Phocommander."
+name = "phaircommander-fuzz"
+description = "The fuzz targets of PhairCommander."
 publish = false
 version.workspace = true
 edition.workspace = true
@@ -35,7 +35,7 @@ libfuzzer-sys = "0.4"
 # The crate that holds the rules of the rename. The fuzz target draws the
 # search text, the replacement and the name of the file, and the engine
 # has to survive all three.
-phocommander-ops = { path = "../crates/phocommander-ops" }
+phaircommander-ops = { path = "../crates/phaircommander-ops" }
 
 [[bin]]
 name = "rename_rule"

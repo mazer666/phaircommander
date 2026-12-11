@@ -16,7 +16,7 @@ and that a negative test proves that the gate has teeth.
 Two facts make the rule less obvious than it looks.
 
 First, the rule as written forbids every dependency between two crates of the same level,
-including a dependency on `phocommander-core`. The sibling project Photocraft, whose pattern
+including a dependency on `phaircommander-core`. The sibling project Photocraft, whose pattern
 the specification cites as the model, does the opposite: `crates/algo` depends on
 `crates/geom` and `crates/color`, and 24 of its 27 crates depend on at least one sibling. The
 requirement catalogue of this project reproduces the strict wording in FR-116.
@@ -25,7 +25,7 @@ Second, a strict rule of that kind has consequences that are easy to overlook. I
 depend on a sibling, then no two crates may share a type, a helper function or a constant.
 Everything shared has to travel as data through the composition root — the application — or it
 has to exist twice. The architecture page of this repository states in rule 2 that "the shared
-part belongs in `phocommander-core`", which is exactly the dependency the strict rule forbids.
+part belongs in `phaircommander-core`", which is exactly the dependency the strict rule forbids.
 The rule and the guidance contradict each other, and the contradiction has to be resolved
 before M1 writes the first line of real code.
 
@@ -63,7 +63,7 @@ sibling.** Everything that two crates would have to share travels as data throug
 composition root, and the composition root is the application:
 
 - a limit that more than one crate has to agree on is written down exactly once, in
-  `phocommander-core::config`, and reaches the other crates as a value that the application
+  `phaircommander-core::config`, and reaches the other crates as a value that the application
   passes to them;
 - a type that crosses a crate boundary is a plain `std` type (`Path`, `PathBuf`, `String`,
   `u64`) or a value that the application maps between the crates that own it;
@@ -73,7 +73,7 @@ composition root, and the composition root is the application:
 **4. The contradiction between the strict rule and the architecture page is recorded here
 and not resolved by the architect.** Two ways out exist, and the choice belongs to the owner:
 
-- **Option A — one named exception.** `phocommander-core` becomes the vocabulary crate: every
+- **Option A — one named exception.** `phaircommander-core` becomes the vocabulary crate: every
   other crate may depend on it, and no crate may depend on any other sibling. The gate gets
   one additional allowed edge, the specification keeps its wording, and the architecture page
   becomes correct.
@@ -86,7 +86,7 @@ and not resolved by the architect.** Two ways out exist, and the choice belongs 
 ### Positive
 -
 The rule is a machine rule. `scripts/check-crate-boundaries.sh` proves it: the negative test
-builds a dependency of `phocommander-core` on `phocommander-ui`, the gate reports the
+builds a dependency of `phaircommander-core` on `phaircommander-ui`, the gate reports the
 violation and exits with code 1, the dependency is removed and the gate exits with code 0.
 -
 The core stays testable on every platform, because it depends on nothing but `thiserror`.
@@ -105,7 +105,7 @@ between two crates.
 -
 The strict rule makes the flat structure expensive: a type that is needed in two crates must
 either be a `std` type, or be mapped in the application. For a value such as the conflict
-policy this means that `phocommander-config` and `phocommander-ops` will each define their
+policy this means that `phaircommander-config` and `phaircommander-ops` will each define their
 own enum for the same file format until the owner decides about Option A.
 -
 Until the decision is taken, the architecture page of this repository contradicts the gate.
@@ -115,7 +115,7 @@ A shared test kit cannot be a crate below `crates/`, because that would be a sib
 dependency. The test kit therefore lives in the package `tests`, outside the level.
 -
 The rule as written also forbids a cycle-free but harmless dependency such as
-`phocommander-ops` → `phocommander-core`, which Photocraft uses in 24 of its 27 crates.
+`phaircommander-ops` → `phaircommander-core`, which Photocraft uses in 24 of its 27 crates.
 
 ## Alternatives Considered
 -

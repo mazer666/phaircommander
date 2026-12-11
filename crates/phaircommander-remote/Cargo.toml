@@ -1,0 +1,22 @@
+# The network sources of PhairCommander.
+#
+# WHAT: the crate that will offer directories that live on another machine.
+# WHY: a remote source is not a second kind of file manager, it is another
+#       source of the same "content of a directory". The crate therefore
+#       implements the same interface as the local file system, and the core
+#       stays free of protocol details.
+# EXAMPLE: the public API arrives in milestone M6.
+
+[package]
+name = "phaircommander-remote"
+description = "Network sources — SFTP, FTP, SMB, WebDAV and S3 — of PhairCommander."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[dependencies]
+
+[lints]
+workspace = true

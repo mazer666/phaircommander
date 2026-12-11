@@ -1,6 +1,6 @@
-# Phocommander — action catalogue and key binding (template).
+# PhairCommander — action catalogue and key binding (template).
 #
-# Every operable function of Phocommander is a named action with a stable
+# Every operable function of PhairCommander is a named action with a stable
 # action ID in dotted notation, for example `panel.copy` or `selection.toggle`.
 # The input layer translates physical input into action IDs; the surface layer
 # knows action IDs only and never asks where a key press came from.
@@ -10,9 +10,9 @@
 # to the binding values.
 #
 # Location of the active binding file (the copy you edit, not this template):
-#   macOS:      ~/Library/Application Support/Phocommander/
-#   Windows:    %APPDATA%\Phocommander\
-#   Linux/BSD:  $XDG_CONFIG_HOME/phocommander/
+#   macOS:      ~/Library/Application Support/PhairCommander/
+#   Windows:    %APPDATA%\PhairCommander\
+#   Linux/BSD:  $XDG_CONFIG_HOME/phaircommander/
 #   Android:    app sandbox
 #   iPadOS:     app sandbox
 #

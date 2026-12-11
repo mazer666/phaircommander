@@ -28,7 +28,7 @@ test implementation. This ADR is that decision.
 
 **1. One abstraction, one method that matters.** The core asks a source for the content of a
 directory, and a source answers with a list of entries. The interface lives in
-`phocommander-core`, because the core is the only level that every other level may use.
+`phaircommander-core`, because the core is the only level that every other level may use.
 
 ```rust
 /// One entry of a directory, as the core sees it.
@@ -107,7 +107,7 @@ twice for the two shapes. The alternative — one interface with a capability fl
 distinction into a runtime check instead of into the type.
 -
 ADR-0001 makes this expensive: the trait and the `Entry` type live in
-`phocommander-core`, and no other crate may depend on `phocommander-core` under the strict
+`phaircommander-core`, and no other crate may depend on `phaircommander-core` under the strict
 reading of the boundary rule. The interface is therefore, for the moment, a decision on
 paper. It becomes code as soon as the owner has decided about Option A of ADR-0001 — or the
 composition root has to pass the trait object around, which is possible but clumsy.

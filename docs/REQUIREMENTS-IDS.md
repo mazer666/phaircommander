@@ -1,4 +1,4 @@
-# Requirement catalogue — Phocommander
+# Requirement catalogue — PhairCommander
 
 This document is the index into [`docs/REQUIREMENTS.md`](REQUIREMENTS.md), the binding specification
 and into [`docs/ROADMAP.md`](ROADMAP.md), the roadmap that tracks the state of every milestone. Version 2.0 of the specification replaced version 1.1; this catalogue was rebuilt from it and carries exactly the requirement identifiers of section 4 of that document.

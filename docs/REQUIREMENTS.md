@@ -1,14 +1,14 @@
-# Phocommander — Requirements and Technical Specification
+# PhairCommander — Requirements and Technical Specification
 
 **Version:** 2.0 · **Status:** Draft for owner review · **Supersedes:** 1.1 · **Date:** 24 October 2026
-**Repository:** `github.com/mazer666/phocommander` (public) · **Licence:** `AGPL-3.0-or-later` with the additional permission for the Apple App Store (ADR-0007)
+**Repository:** `github.com/mazer666/phaircommander` (public) · **Licence:** `AGPL-3.0-or-later` with the additional permission for the Apple App Store (ADR-0007)
 **Language of this document:** English. The user interface ships in English and German first.
 
 ---
 
 ## 1. Purpose and Scope
 
-Phocommander is a dual-pane file manager with an integrated viewer, built in Rust, for macOS,
+PhairCommander is a dual-pane file manager with an integrated viewer, built in Rust, for macOS,
 Android, iPadOS, Windows, Linux and BSD. This document is the binding specification for the
 project: it defines the product, its architecture, its organisational plan, its milestone
 sequence, and the acceptance rules that allow every piece of work to be signed off.
@@ -103,7 +103,7 @@ milestone in which it first becomes relevant.
 
 ### 3.1 Vision
 
-Phocommander is for people who spend their working day deliberately organising, comparing,
+PhairCommander is for people who spend their working day deliberately organising, comparing,
 renaming and inspecting files — in a terminal, in an IDE, in a photo workflow, in a backup job.
 The target user finds the platform file manager too distracting, too slow, or too unclear.
 
@@ -135,13 +135,13 @@ Look, tags, forward and backward navigation, Time Machine restoration [5][38]. I
 the most capable file management utility for macOS, but it costs money and does not cover
 iOS or iPadOS.
 
-Phocommander takes the operating model from the first and the craft from the second. The goal is
+PhairCommander takes the operating model from the first and the craft from the second. The goal is
 not to copy either product but to combine their respective strengths in one free, cross-platform
 tool.
 
 The three products are compared along the capabilities that decide daily work.
 
-| Capability | SpeedCommander [2][3] | Forklift [5] | Phocommander target |
+| Capability | SpeedCommander [2][3] | Forklift [5] | PhairCommander target |
 |---|---|---|---|
 | Platforms | Windows 7–11 | macOS | macOS, Android, iPadOS, Windows, Linux, BSD |
 | Window model | Dual pane, above or below | Dual pane, also single | Dual pane, above or below, tabbed |
@@ -158,7 +158,7 @@ and six platforms that neither of them reaches.
 
 ### 3.3 Clean room declaration
 
-Phocommander is an independent implementation. The only inputs are publicly documented
+PhairCommander is an independent implementation. The only inputs are publicly documented
 observations of the functional scope of the classic dual-pane file manager lineage and of the
 quasi-standard key binding that has existed since the 1980s [4][36]. No code, image, icon, text
 or layout of the original vendor is taken, mirrored or reproduced.
@@ -170,7 +170,7 @@ is a development process in which the specification is written without knowledge
 implementation — that is the process used here [2][4].
 
 The reference product's feature names are used only to describe scope in this document. They are
-not used as identifiers in the code, the configuration files or the user interface. Phocommander
+not used as identifiers in the code, the configuration files or the user interface. PhairCommander
 uses its own vocabulary, defined in `docs/glossary.md`.
 
 ---
@@ -415,11 +415,11 @@ or on the same layer through an explicitly permitted exception.
 ```
 ┌─────────────────────────────────────────────────────────────────┐
 │ apps/                                                            │
-│   phocommander-desktop   phocommander-android   phocommander-ios │
+│   phaircommander-desktop   phaircommander-android   phaircommander-ios │
 │   → binaries and shells, composition root, platform wiring       │
 ├─────────────────────────────────────────────────────────────────┤
 │ platform/                                                        │
-│   phocommander-platform                                          │
+│   phaircommander-platform                                          │
 │   → OS integration: native menus, file dialogs, trash, rights    │
 ├─────────────────────────────────────────────────────────────────┤
 │ crates/                                                          │
@@ -433,7 +433,7 @@ or on the same layer through an explicitly permitted exception.
 
 The rule is checked by `scripts/check-crate-boundaries.sh`, which reads the `Cargo.toml` files and
 fails the build with exit code 1 on a violation. The rule was proven effective by a negative
-test during M0: a deliberately added dependency from `phocommander-core` to `phocommander-ui`
+test during M0: a deliberately added dependency from `phaircommander-core` to `phaircommander-ui`
 made the gate fail, and removing it made the gate pass again.
 
 ### 5.2 Module catalogue
@@ -443,18 +443,18 @@ must not know, and the requirement IDs it carries.
 
 | Module | Crate | Owns | Must not know about | Carries |
 |---|---|---|---|---|
-| **Model** | `phocommander-core` | `Entry`, `EntryKind`, path handling, the error hierarchy | Any window, widget or operating system | FR-16, FR-17, NFR-01 |
-| **Configuration** | `phocommander-config` | Schema, defaults, loading, migration, profiles | The user interface, the file system | FR-110 – FR-145 |
-| **Binding** | `phocommander-keymap` | The action catalogue, the binding tables, the context model | Concrete widgets, concrete input devices | FR-100 – FR-107 |
-| **Operations** | `phocommander-ops` | The job queue, copy, move, delete, rename rules | The file system directly, the widgets | FR-20 – FR-41, NFR-09 |
-| **Archive** | `phocommander-archive` | Format adapters, entry listing, hardened extraction | The user interface, the network | FR-65 – FR-71 |
-| **Viewer** | `phocommander-viewer` | Format adapters for the viewer, the read path | The user interface, the network | FR-50 – FR-60 |
-| **Remote** | `phocommander-remote` | SFTP, FTP, SMB, WebDAV, S3 adapters, credentials | The user interface, the archive format | FR-85 – FR-95 |
-| **Presentation** | `phocommander-ui` | Panels, widgets, theme, layout per context | The protocols, the job implementation | FR-10 – FR-18, FR-106 |
-| **Localisation** | `phocommander-i18n` | The catalogue, the lookup, the fallback chain | Everything except the catalogue format | FR-120 – FR-126 |
-| **Platform** | `phocommander-platform` | Native menu, file dialog, trash, permissions | The product logic | FR-04, FR-27, FR-28 |
-| **Desktop shell** | `apps/phocommander-desktop` | The binary, the event loop, the composition root | The internals of the modules it wires | FR-01 – FR-06 |
-| **Mobile shells** | `apps/phocommander-android`, `apps/phocommander-ios` | The store packaging, the platform bridge | The internals of the modules they wire | FR-87 – FR-89 |
+| **Model** | `phaircommander-core` | `Entry`, `EntryKind`, path handling, the error hierarchy | Any window, widget or operating system | FR-16, FR-17, NFR-01 |
+| **Configuration** | `phaircommander-config` | Schema, defaults, loading, migration, profiles | The user interface, the file system | FR-110 – FR-145 |
+| **Binding** | `phaircommander-keymap` | The action catalogue, the binding tables, the context model | Concrete widgets, concrete input devices | FR-100 – FR-107 |
+| **Operations** | `phaircommander-ops` | The job queue, copy, move, delete, rename rules | The file system directly, the widgets | FR-20 – FR-41, NFR-09 |
+| **Archive** | `phaircommander-archive` | Format adapters, entry listing, hardened extraction | The user interface, the network | FR-65 – FR-71 |
+| **Viewer** | `phaircommander-viewer` | Format adapters for the viewer, the read path | The user interface, the network | FR-50 – FR-60 |
+| **Remote** | `phaircommander-remote` | SFTP, FTP, SMB, WebDAV, S3 adapters, credentials | The user interface, the archive format | FR-85 – FR-95 |
+| **Presentation** | `phaircommander-ui` | Panels, widgets, theme, layout per context | The protocols, the job implementation | FR-10 – FR-18, FR-106 |
+| **Localisation** | `phaircommander-i18n` | The catalogue, the lookup, the fallback chain | Everything except the catalogue format | FR-120 – FR-126 |
+| **Platform** | `phaircommander-platform` | Native menu, file dialog, trash, permissions | The product logic | FR-04, FR-27, FR-28 |
+| **Desktop shell** | `apps/phaircommander-desktop` | The binary, the event loop, the composition root | The internals of the modules it wires | FR-01 – FR-06 |
+| **Mobile shells** | `apps/phaircommander-android`, `apps/phaircommander-ios` | The store packaging, the platform bridge | The internals of the modules they wire | FR-87 – FR-89 |
 
 ### 5.3 Module contracts
 
@@ -492,12 +492,12 @@ implementation has to provide.
 
 | Extension point | Trait | Where it lives | What a new implementation provides | Requirement |
 |---|---|---|---|---|
-| File source | `Source` | `phocommander-core` | A way to list a directory and report its errors | FR-85 |
-| Writable source | `MutableSource` | `phocommander-core` | Copy, move, rename, delete within a source | FR-20 |
-| Archive format | `ArchiveFormat` | `phocommander-archive` | Listing, reading, writing entries of one container format | FR-67 |
-| Viewer format | `ViewerFormat` | `phocommander-viewer` | Rendering one file kind into the viewer area | FR-51 |
+| File source | `Source` | `phaircommander-core` | A way to list a directory and report its errors | FR-85 |
+| Writable source | `MutableSource` | `phaircommander-core` | Copy, move, rename, delete within a source | FR-20 |
+| Archive format | `ArchiveFormat` | `phaircommander-archive` | Listing, reading, writing entries of one container format | FR-67 |
+| Viewer format | `ViewerFormat` | `phaircommander-viewer` | Rendering one file kind into the viewer area | FR-51 |
 | Rename template | TOML file | `config/templates/` | A name pattern, a detection rule, a counter definition | FR-36 |
-| Action | `Action` | `phocommander-keymap` | An identifier, a label, a category, a default binding per context | FR-100 |
+| Action | `Action` | `phaircommander-keymap` | An identifier, a label, a category, a default binding per context | FR-100 |
 | Interface profile | TOML file | `config/profiles/` | A set of visible commands and a panel arrangement | FR-110 |
 
 The rule for all of them is the same: a new implementation is a new file plus a registration
@@ -511,16 +511,16 @@ owner, and the ownership is what keeps the layers apart.
 
 ```
 1. Input            the platform delivers a key, a click, a gesture or a button
-       │              → phocommander-platform normalises it into a platform-neutral event
+       │              → phaircommander-platform normalises it into a platform-neutral event
        ▼
 2. Binding          the event is resolved against the binding table of the active context
-       │              → phocommander-keymap produces an ActionId
+       │              → phaircommander-keymap produces an ActionId
        ▼
 3. Command          the ActionId is dispatched to the command layer
-       │              → phocommander-ui or a headless dispatcher executes it
+       │              → phaircommander-ui or a headless dispatcher executes it
        ▼
 4. Operation        the command builds a job and submits it
-       │              → phocommander-ops owns the queue, the progress and the cancellation
+       │              → phaircommander-ops owns the queue, the progress and the cancellation
        ▼
 5. Source           the job performs the work through the source interface
                       → local, archive or remote, depending on the panel
@@ -535,12 +535,12 @@ driven with synthetic events.
 
 | Concern | Owner | Rule |
 |---|---|---|
-| The interface thread | `phocommander-ui` | Never blocks. Never performs I/O. |
-| The job queue | `phocommander-ops` | Thread-safe. The interface reads a snapshot. |
-| Worker threads | `phocommander-ops` | Bounded by `advanced.worker_threads`, default the core count |
+| The interface thread | `phaircommander-ui` | Never blocks. Never performs I/O. |
+| The job queue | `phaircommander-ops` | Thread-safe. The interface reads a snapshot. |
+| Worker threads | `phaircommander-ops` | Bounded by `advanced.worker_threads`, default the core count |
 | Directory listing | The source | Runs on a worker, returns a snapshot |
 | File watching | `notify` | One watcher per open panel, coalesced |
-| Progress reporting | `phocommander-ops` | At most ten updates per second, to avoid flooding the interface |
+| Progress reporting | `phaircommander-ops` | At most ten updates per second, to avoid flooding the interface |
 
 The rule that everything slow is a job has one consequence worth naming: the panel state is
 updated from the job, never the other way round. A job that is cancelled mid-copy leaves the
@@ -554,9 +554,9 @@ be referred to in documentation, in a bug report and in a test without quoting p
 
 | Layer | Error type | Carries |
 |---|---|---|
-| Model | `phocommander_core::Error` | A code, a message, an optional path |
-| Operations | `phocommander_ops::JobError` | The failing item, the reason, whether the job continues |
-| Archive | `phocommander_archive::ArchiveError` | The entry, the reason, whether the extraction was refused |
+| Model | `phaircommander_core::Error` | A code, a message, an optional path |
+| Operations | `phaircommander_ops::JobError` | The failing item, the reason, whether the job continues |
+| Archive | `phaircommander_archive::ArchiveError` | The entry, the reason, whether the extraction was refused |
 | Remote | Per-source error type, converted at the boundary | The protocol, the reason |
 
 The conversion happens at the boundary: the core turns a source error into its own error, so that
@@ -587,7 +587,7 @@ one has a script, and each script has a negative test that proves it fails when 
 
 ### 6.1 The action model
 
-Every operable function of Phocommander is a named action with a stable identifier. The input
+Every operable function of PhairCommander is a named action with a stable identifier. The input
 layer translates physical input into action identifiers. The presentation layer knows only action
 identifiers and never knows whether an action was triggered by a key, a click, a gesture, a D-pad
 button or a controller trigger.
@@ -650,7 +650,7 @@ direction keys move the focus. The mode is visible and can be left at any time.
 The layouts differ structurally, not only in colour and font size.
 
 **Native integration.** Four axes carry the platform character, and they are what separates
-Phocommander from a web form in a window:
+PhairCommander from a web form in a window:
 
 | Axis | Implementation | Source |
 |---|---|---|
@@ -713,7 +713,7 @@ back key** [15]. Further requirements:
   and a 320×180 pixel banner is provided.
 - The pointer is never the primary means of operation.
 
-For Phocommander this means the `dpad` context is a **complete** way of operating, not a fallback.
+For PhairCommander this means the `dpad` context is a **complete** way of operating, not a fallback.
 Every action that is reachable with the keyboard must be reachable through the action palette in
 the `dpad` context. The acceptance milestone M8 carries a protocol that checks exactly this.
 
@@ -886,7 +886,7 @@ configuration in the user profile. With the marker it keeps its configuration ne
 executable.
 
 **The configuration follows the executable.** In portable mode the settings, the key bindings,
-the favourites and the interface profiles live in a `Phocommander/` directory beside the
+the favourites and the interface profiles live in a `PhairCommander/` directory beside the
 executable. The rule is the same as for the local source of the model: the path is resolved once,
 at the boundary, and everything below the platform layer works with the result.
 
@@ -896,7 +896,7 @@ the trash of the system, when the user chooses to delete rather than to move to 
 technician who carries the stick on a foreign machine leaves nothing behind.
 
 **No activation.** This is the practical difference from the reference product, which binds a
-licence file to the USB stick through its activation server [50]. Phocommander is free and has no
+licence file to the USB stick through its activation server [50]. PhairCommander is free and has no
 licence server, so a portable copy needs no preparation beyond copying the directory. That is the
 whole point of the variant, and it is worth stating plainly: the portable copy is as complete as
 the installed one.
@@ -939,7 +939,7 @@ the most widely adopted localisation system for Rust applications.
 | Unicode locale identifiers | `unic-langid` | 0.9 | MIT OR Apache-2.0 |
 | Plural rules, number and date formatting | `icu` | 2.4 | MIT OR Apache-2.0 |
 
-The catalogue lives in `crates/phocommander-i18n/locales/<locale>/<domain>.ftl`, split by domain
+The catalogue lives in `crates/phaircommander-i18n/locales/<locale>/<domain>.ftl`, split by domain
 so that a translator can work on the file manager without touching the viewer or the settings.
 
 ### 8.3 The lookup chain
@@ -1000,17 +1000,17 @@ bind the implementation.
 | # | Rule | Enforcement point | Negative test |
 |---|---|---|---|
 | H-01 | `zip` at least 9.0.5 [22][23][24][25] | `Cargo.lock` | Version check in the build [22] |
-| H-02 | No `extract()` from any crate; entries are written by us | `phocommander-archive` | `tests/security/path_traversal.rs` |
-| H-03 | Every destination path is canonicalised and checked against the destination directory | `phocommander-archive` | `tests/security/path_traversal.rs` |
-| H-04 | Symlinks are never created from archive material | `phocommander-archive` | `tests/security/path_traversal.rs` |
-| H-05 | SUID and SGID bits are never carried over | `phocommander-archive` | `tests/security/path_traversal.rs` |
-| H-06 | Limits on total size, entry count and single entry size | `phocommander-config`, `phocommander-archive` | `tests/security/decompression_bomb.rs` |
-| H-07 | SMB 1 and NTLMv1 are not implemented | `phocommander-remote` | Integration test against a server offering only SMB 1 |
-| H-08 | SMB signing and SMB 3 encryption are required where the server supports them | `phocommander-remote` | Integration test with and without signing |
-| H-09 | TLS certificates are verified strictly; no opt-out | `phocommander-remote` | Integration test against a self-signed server |
-| H-10 | Every network operation has a timeout | `phocommander-remote` | Integration test against a stalling server |
-| H-11 | The response size is bounded independently of the announced content length | `phocommander-remote` | Integration test with an oversized answer |
-| H-12 | Credentials live in the system keyring, never in the configuration file | `phocommander-remote` | Code review plus configuration test |
+| H-02 | No `extract()` from any crate; entries are written by us | `phaircommander-archive` | `tests/security/path_traversal.rs` |
+| H-03 | Every destination path is canonicalised and checked against the destination directory | `phaircommander-archive` | `tests/security/path_traversal.rs` |
+| H-04 | Symlinks are never created from archive material | `phaircommander-archive` | `tests/security/path_traversal.rs` |
+| H-05 | SUID and SGID bits are never carried over | `phaircommander-archive` | `tests/security/path_traversal.rs` |
+| H-06 | Limits on total size, entry count and single entry size | `phaircommander-config`, `phaircommander-archive` | `tests/security/decompression_bomb.rs` |
+| H-07 | SMB 1 and NTLMv1 are not implemented | `phaircommander-remote` | Integration test against a server offering only SMB 1 |
+| H-08 | SMB signing and SMB 3 encryption are required where the server supports them | `phaircommander-remote` | Integration test with and without signing |
+| H-09 | TLS certificates are verified strictly; no opt-out | `phaircommander-remote` | Integration test against a self-signed server |
+| H-10 | Every network operation has a timeout | `phaircommander-remote` | Integration test against a stalling server |
+| H-11 | The response size is bounded independently of the announced content length | `phaircommander-remote` | Integration test with an oversized answer |
+| H-12 | Credentials live in the system keyring, never in the configuration file | `phaircommander-remote` | Code review plus configuration test |
 
 ### 9.3 Accepted residual risks
 
@@ -1057,12 +1057,12 @@ under LGPL creates obligations that conflict with the licence of the project.
 
 A file manager with full read access is, by its nature, the tool that a security department looks
 at first. This section does not pretend that the problem can be designed away. It states what
-Phocommander does so that the application is not a liability, and what it deliberately does not do.
+PhairCommander does so that the application is not a liability, and what it deliberately does not do.
 
 **The three places where a file manager becomes visible.** On a managed Windows machine, the
 application shows up in three independent places, and a good tool has to answer all three.
 
-| Place | What the organisation sees | What Phocommander does |
+| Place | What the organisation sees | What PhairCommander does |
 |---|---|---|
 | Application control | Windows Defender Application Control or AppLocker decides which programs may start. A policy in enforce mode blocks everything that is not explicitly allowed [52][53] | The application is signed, so that a publisher rule can admit it. It never asks for elevation, so it never triggers the "run as administrator" branch that policies watch for [54] |
 | Data loss prevention | An endpoint agent intercepts reads, writes, copies and moves, and reports the file names, the paths and the timestamps [55][56] | The application reads only what the user opens. It does not scan, index, preview or fingerprint the disk in the background |
@@ -1070,7 +1070,7 @@ application shows up in three independent places, and a good tool has to answer 
 
 **The rules that follow from this.**
 
-*Never elevate.* Phocommander never requests administrator rights and never restarts itself as
+*Never elevate.* PhairCommander never requests administrator rights and never restarts itself as
 administrator. A file manager that needs elevation for a single path is a file manager that has
 to be run elevated for everything, and an elevated file manager is a much larger risk than the
 problem it solves. Where an operation genuinely fails because of a permission, the application
@@ -1119,7 +1119,7 @@ It does not read files in order to classify them. The application has no idea wh
 contains until the user opens it in the viewer, and even then it reads the bytes the format
 requires.
 
-**The honest limit.** Phocommander cannot make itself invisible to a security department, and
+**The honest limit.** PhairCommander cannot make itself invisible to a security department, and
 it does not try to. A file manager that can read everything is by definition a tool that a
 security department wants to know about. What the application can do is make the answer easy:
 it is signed, it runs without elevation, it reads only what the user asks for, it writes only

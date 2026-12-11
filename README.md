@@ -1,11 +1,11 @@
-# Phocommander
+# PhairCommander
 
 [![License: AGPL-3.0-or-later](https://img.shields.io/badge/license-AGPL--3.0--or--later-blue.svg)](LICENSE)
 [![Rust 1.95+](https://img.shields.io/badge/rust-1.95%2B-orange.svg)](https://www.rust-lang.org/tools/install)
 [![Platforms](https://img.shields.io/badge/platforms-macOS%20%7C%20Windows%20%7C%20Linux%20%7C%20BSD%20%7C%20Android%20%7C%20iPadOS-lightgrey.svg)](docs/REQUIREMENTS.md)
 [![User guide](https://img.shields.io/badge/docs-user%20guide-informational.svg)](docs/user-guide/)
 
-**Phocommander is a two-pane file manager with a built-in viewer, for macOS, Windows, Linux, BSD, Android and iPadOS.**
+**PhairCommander is a two-pane file manager with a built-in viewer, for macOS, Windows, Linux, BSD, Android and iPadOS.**
 
 It exists because the file managers people keep open all day either cost money, cover a single operating system, or pull you out of a keyboard-driven workflow — and the one classic that covers all of it is shareware for Windows only.
 
@@ -13,7 +13,7 @@ It exists because the file managers people keep open all day either cost money, 
 
 ## Status
 
-> **Phocommander is under active development. It is not a finished file manager yet.**
+> **PhairCommander is under active development. It is not a finished file manager yet.**
 >
 > - **M0 — Foundation** (workspace, CI, configuration file, key resolution, threat model, project documentation, licence check): *accepted*.
 > - **M1 — The working file browser** (file operations with a job queue, multiple rename, the series template, viewer tier 1, ZIP/TAR/7z archives, hardened extraction, the filter of the current directory): *in acceptance*.
@@ -58,7 +58,7 @@ The specification deliberately does **not** promise an "80+ formats" viewer, a m
 
 ## Quickstart
 
-Phocommander is a plain Cargo workspace. You need a Rust toolchain (see [rustup](https://www.rust-lang.org/tools/install)) and the platform's own build prerequisites — on Linux, the usual X11/Wayland and OpenGL development packages.
+PhairCommander is a plain Cargo workspace. You need a Rust toolchain (see [rustup](https://www.rust-lang.org/tools/install)) and the platform's own build prerequisites — on Linux, the usual X11/Wayland and OpenGL development packages.
 
 ```bash
 # Build every crate and application in the workspace.
@@ -67,7 +67,7 @@ Phocommander is a plain Cargo workspace. You need a Rust toolchain (see [rustup]
 cargo build --workspace
 
 # Start the desktop application (macOS, Windows, Linux, BSD).
-cargo run -p phocommander-desktop
+cargo run -p phaircommander-desktop
 ```
 
 What happens:
@@ -75,7 +75,7 @@ What happens:
 | Step | What you get |
 |---|---|
 | `cargo build --workspace` | Every crate under `crates/`, the platform adapter under `platform/` and the binaries under `apps/` are compiled into `target/debug/`. A cold dependency tree means a long first build; later builds are incremental. |
-| `cargo run -p phocommander-desktop` | The desktop binary starts. In M0 it reports the host platform, the primary modifier, the configuration directory and the configuration schema version, then exits — the two-panel window arrives with M1. |
+| `cargo run -p phaircommander-desktop` | The desktop binary starts. In M0 it reports the host platform, the primary modifier, the configuration directory and the configuration schema version, then exits — the two-panel window arrives with M1. |
 
 **The current state of the repository, honestly:** the workspace manifest, the pinned toolchain (`rust-toolchain.toml`) and the dependency catalogue are in place, and every member that `Cargo.toml` declares exists — `cargo metadata --no-deps` resolves the workspace without an error. The first build downloads the dependency tree from crates.io (egui/eframe, winit, muda, rfd, image, …), which is why it takes noticeably longer than every later build.
 
@@ -87,7 +87,7 @@ The layout you are building is documented in [`docs/WHERE_TO_CHANGE.md`](docs/WH
 
 ## Your first key presses
 
-The keyboard is the primary way to drive Phocommander — not a comfort feature. The full reference, including the context-dependent keys, is [`docs/KEYMAP.md`](docs/KEYMAP.md).
+The keyboard is the primary way to drive PhairCommander — not a comfort feature. The full reference, including the context-dependent keys, is [`docs/KEYMAP.md`](docs/KEYMAP.md).
 
 | Key | Action | Available |
 |---|---|---|
@@ -109,7 +109,7 @@ On macOS and iPadOS, `Ctrl` in this table means `Cmd`. The milestone column foll
 
 ## Input contexts
 
-Phocommander is operated in five input contexts. The binding is to **actions, not to devices**: the interface layer knows action identifiers and nothing about whether an action was triggered by a key, a click, a swipe, a D-pad direction or a controller trigger.
+PhairCommander is operated in five input contexts. The binding is to **actions, not to devices**: the interface layer knows action identifiers and nothing about whether an action was triggered by a key, a click, a swipe, a D-pad direction or a controller trigger.
 
 | Context | Input device | Signals | Layout principle | Milestone |
 |---|---|---|---|---|
@@ -149,13 +149,13 @@ The bindings of all five contexts stand in [`config/keymap.toml`](config/keymap.
 
 ## Privacy, licence, project facts
 
-- **No telemetry.** No analytics, no usage counters, no crash reports sent anywhere, no advertising, no cloud service, no usage profiles. The only data Phocommander stores is what you configure yourself — settings, key bindings, favourites, recently opened directories. See [`PRIVACY.md`](PRIVACY.md).
+- **No telemetry.** No analytics, no usage counters, no crash reports sent anywhere, no advertising, no cloud service, no usage profiles. The only data PhairCommander stores is what you configure yourself — settings, key bindings, favourites, recently opened directories. See [`PRIVACY.md`](PRIVACY.md).
 - **No cloud requirement.** Nothing is uploaded, no account is needed for local functions. If you connect to SFTP or FTP, that connection is yours and it was started by you; its credentials live in your operating system's keychain, not in the configuration file.
 - **Licence: `AGPL-3.0-or-later`** with the additional permission for the Apple App Store
   ([`LICENSE-APP-STORE-EXCEPTION.md`](LICENSE-APP-STORE-EXCEPTION.md)). The source code stays
   available, and the app points at this repository. The decision is written down in
   [ADR-0007](docs/adr/ADR-0007-agpl-and-the-apple-app-store.md).
-- **Clean-room implementation.** Phocommander is an independent implementation. Only the *idea* of two-pane file management, an embedded viewer and a placeholder-based multiple rename is shared with the classic tools it takes inspiration from — no code, artwork, text or layout is reproduced. The thanks to the projects we took from stand in the section below.
+- **Clean-room implementation.** PhairCommander is an independent implementation. Only the *idea* of two-pane file management, an embedded viewer and a placeholder-based multiple rename is shared with the classic tools it takes inspiration from — no code, artwork, text or layout is reproduced. The thanks to the projects we took from stand in the section below.
 
 ## Thanks
 

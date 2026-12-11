@@ -1,4 +1,4 @@
-# The MSIX package of Phocommander
+# The MSIX package of PhairCommander
 
 The MSIX package is the installed form of the application on Windows. It is the form that the
 Windows operating system itself installs, updates and removes, and the form that a machine with
@@ -11,18 +11,18 @@ build that every platform uses; the package adds nothing to the program and take
 from it.
 
 ```bash
-./scripts/cargo.sh build --release -p phocommander-desktop --target x86_64-pc-windows-msvc
+./scripts/cargo.sh build --release -p phaircommander-desktop --target x86_64-pc-windows-msvc
 ```
 
-The result is `target/x86_64-pc-windows-msvc/release/phocommander-desktop.exe`.
+The result is `target/x86_64-pc-windows-msvc/release/phaircommander-desktop.exe`.
 
 The layout of the package is a directory. The tool that packs it is `MakeAppx.exe` from the
 Windows SDK; the tool that signs it is `SignTool.exe` from the same SDK.
 
 ```text
-Phocommander.msix-layout/
+PhairCommander.msix-layout/
 ├── AppxManifest.xml                    the manifest of the package
-├── phocommander-desktop.exe            the program
+├── phaircommander-desktop.exe            the program
 └── Assets/
     ├── Square44x44Logo.png             the icon in the menu and in the task bar
     ├── Square150x150Logo.png           the icon of the tile
@@ -34,9 +34,9 @@ The manifest is [`../../assets/AppxManifest.xml`](../../assets/AppxManifest.xml)
 in [`../../assets/msix/`](../../assets/msix). The layout is assembled like this:
 
 ```powershell
-$layout = "Phocommander.msix-layout"
+$layout = "PhairCommander.msix-layout"
 New-Item -ItemType Directory -Force -Path "$layout\Assets" | Out-Null
-Copy-Item "target\x86_64-pc-windows-msvc\release\phocommander-desktop.exe" "$layout\"
+Copy-Item "target\x86_64-pc-windows-msvc\release\phaircommander-desktop.exe" "$layout\"
 Copy-Item "assets\AppxManifest.xml" "$layout\"
 Copy-Item "assets\msix\*.png" "$layout\Assets\"
 ```
@@ -44,7 +44,7 @@ Copy-Item "assets\msix\*.png" "$layout\Assets\"
 The packer turns the layout into the package:
 
 ```powershell
-makeappx pack /d $layout /p "Phocommander.msix" /o
+makeappx pack /d $layout /p "PhairCommander.msix" /o
 ```
 
 The `/o` says that an existing file of the same name is overwritten. The packer checks the
@@ -61,9 +61,9 @@ The executable in the package carries an application manifest that declares the 
 packaging — it is made by the build.
 
 The manifest is the file
-[`../../apps/phocommander-desktop/windows.manifest`](../../apps/phocommander-desktop/windows.manifest),
+[`../../apps/phaircommander-desktop/windows.manifest`](../../apps/phaircommander-desktop/windows.manifest),
 and the build script of the application
-([`../../apps/phocommander-desktop/build.rs`](../../apps/phocommander-desktop/build.rs)) writes
+([`../../apps/phaircommander-desktop/build.rs`](../../apps/phaircommander-desktop/build.rs)) writes
 it into the executable as the resource 1 of the type 24 (`RT_MANIFEST`). The script needs
 nothing but the compiler and the linker, so the build of the Windows port does not depend on
 the tools of the Windows SDK.
@@ -96,7 +96,7 @@ publisher of the package and the content of the package.
 The manifest of the repository carries
 
 ```xml
-<Identity Name="Phocommander" Publisher="CN=Phocommander, O=Phocommander" Version="0.1.0.0" ProcessorArchitecture="x64"/>
+<Identity Name="PhairCommander" Publisher="CN=PhairCommander, O=PhairCommander" Version="0.1.0.0" ProcessorArchitecture="x64"/>
 ```
 
 When the owner holds a certificate with a different subject, this one attribute in
@@ -107,7 +107,7 @@ The signing itself:
 
 ```powershell
 signtool sign /fd SHA256 /td SHA256 /tr http://timestamp.digicert.com /a `
-    /f "C:\certs\phocommander.pfx" /p "%PASSWORD%" "Phocommander.msix"
+    /f "C:\certs\phaircommander.pfx" /p "%PASSWORD%" "PhairCommander.msix"
 ```
 
 The timestamp server proves that the signature was made while the certificate was valid, so
@@ -116,7 +116,7 @@ that the package stays valid after the certificate expires.
 The signature is verified before the package is published (NFR-26):
 
 ```powershell
-signtool verify /pa /v "Phocommander.msix"
+signtool verify /pa /v "PhairCommander.msix"
 ```
 
 The exit code of the command decides whether the release happens. A package that is published
@@ -129,7 +129,7 @@ publisher of that certificate.
 ## How the user installs the package, and how they remove it
 
 ```powershell
-Add-AppxPackage -Path .\Phocommander.msix
+Add-AppxPackage -Path .\PhairCommander.msix
 ```
 
 The package appears in the menu of the system under the name of the manifest, and it runs from
@@ -139,19 +139,19 @@ the installation needs none either.
 The removal takes the identity of the installed package, which the system prints:
 
 ```powershell
-Get-AppxPackage -Name Phocommander
+Get-AppxPackage -Name PhairCommander
 Remove-AppxPackage -Package <the full name that the command above printed>
 ```
 
 The removal takes the program and the files of the package away. The configuration of the
-application stays in the profile of the user, in `%APPDATA%\Phocommander` — it is the user's
+application stays in the profile of the user, in `%APPDATA%\PhairCommander` — it is the user's
 data and not part of the package.
 
 ## What the package contains, and what it does not
 
 | In the package | |
 |---|---|
-| `phocommander-desktop.exe` | The program. The signed executable of the desktop build. |
+| `phaircommander-desktop.exe` | The program. The signed executable of the desktop build. |
 | `AppxManifest.xml` | The identity, the capability and the logos. |
 | `Assets/*.png` | The four logos of the manifest. |
 

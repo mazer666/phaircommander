@@ -3,7 +3,7 @@
 | Field | Value |
 |---|---|
 | Role | Lead instance (pipeline, gates, documentation) |
-| Repository | `/workspace/phocommander`, branch `main` |
+| Repository | `/workspace/phaircommander`, branch `main` |
 | Task | The pipeline of the project was repaired and it showed five defects on the first run. They are repaired, the gates that watch them are proven, and the project is renamed to **PhairCommander** — in the crates, in the directories, in the code, in the documentation, in the pipeline and in the repository on GitHub. |
 | Tools | Rust 1.99.1, stable toolchain, one cargo process at a time (`CARGO_HOME=/tmp/cargo-central`, `CARGO_TARGET_DIR=/tmp/target-central`) |
 
@@ -18,7 +18,7 @@ commit `ec6d2fb`) showed **five defects** that the broken pipeline had been hidi
 | # | Defect | Where | State |
 |---|---|---|---|
 | 1 | The test of the path traversal wrote into `/etc/passwd` — as `root` it overwrote the password file of the system, as an ordinary user it failed | `tests/security/path_traversal.rs` | repaired, proven locally |
-| 2 | The crate of the archive did not compile for Windows at all: the descriptor of the destination directory and the file of the write stood without their guard | `crates/phocommander-archive/src/extract.rs` | repaired, proven by the Windows job of the pipeline |
+| 2 | The crate of the archive did not compile for Windows at all: the descriptor of the destination directory and the file of the write stood without their guard | `crates/phaircommander-archive/src/extract.rs` | repaired, proven by the Windows job of the pipeline |
 | 3 | The job of the performance gave the arguments of the benchmark framework to the unit tests, which do not know them | `.github/workflows/ci.yml` | repaired |
 | 4 | The night run had no fuzzer: `cargo fuzz` is a command of its own and was not installed | `.github/workflows/ci.yml` | repaired |
 | 5 | The cross build of the mobile targets built the **desktop** program for a phone — the backend of the Wayland does not compile for iOS | `.github/workflows/ci.yml` | repaired, the two lines are green now |
@@ -44,7 +44,7 @@ happened on a day, and a record is not rewritten.
 | Path | Kind | What changed |
 |---|---|---|
 | `tests/security/path_traversal.rs` | changed | The archive of the attack carries an absolute path **inside** the temporary directory of the test, the names of the files carry the number of the process, and the test proves that nothing left the temporary directory. |
-| `crates/phocommander-archive/src/extract.rs` | changed | The descriptor of the destination and the file of the write stand behind `#[cfg(unix)]`; Windows opens the file over the path, creates the directories over the path and refuses a symbolic link there as well. |
+| `crates/phaircommander-archive/src/extract.rs` | changed | The descriptor of the destination and the file of the write stand behind `#[cfg(unix)]`; Windows opens the file over the path, creates the directories over the path and refuses a symbolic link there as well. |
 | `.github/workflows/ci.yml` | changed | The four benchmarks are named one by one, the fuzzer is installed in the night run, and every cross target gets the crate that belongs to it. |
 | `scripts/check-acceptance-ids.py` | changed | A row of the table that the gate cannot read is reported and not skipped. |
 | `scripts/check-gates-negative.sh` | changed | Gate 23 breaks a row of the table on purpose and shows the gate going red and green again. |
@@ -116,11 +116,39 @@ Gate 23 of `scripts/check-gates-negative.sh` repeats this on a copy of the repos
 ### 2.5 The cross build of the mobile targets
 
 ```text
-$ cargo check -p phocommander-ios --target aarch64-apple-ios
+$ cargo check -p phaircommander-ios --target aarch64-apple-ios
     Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.68s
-$ cargo check -p phocommander-android --target aarch64-linux-android
+$ cargo check -p phaircommander-android --target aarch64-linux-android
     Finished `dev` profile [unoptimized + debuginfo] target(s) in 2.02s
 ```
+
+### 2.6 The rename
+
+The name of the project is replaced in every file of the repository, in every directory name and
+every file name, and in the repository on GitHub. The verification after the rename:
+
+```text
+$ ./scripts/check-consistency.sh
+RESULT: PASS — alle 16 Konsistenzgates sind grün.
+$ ./scripts/cargo.sh check --workspace --all-targets --all-features --locked
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 4m 49s
+```
+
+The icons carried the old name in their metadata — the title of the SVG — while the picture
+itself shows only the two panels of the product. The metadata of the five images is corrected,
+and the pixels are untouched.
+
+The repository on GitHub:
+
+```text
+$ curl -s -X PATCH ... https://api.github.com/repos/mazer666/phocommander -d '{"name":"phaircommander", ...}'
+name: phaircommander
+full_name: mazer666/phaircommander
+$ curl -s -o /dev/null -w '%{http_code} -> %{redirect_url}' .../repos/mazer666/phocommander
+301 -> https://api.github.com/repositories/1432064647
+```
+
+The old address answers with a redirect, so every link that exists keeps working.
 
 ---
 
@@ -138,7 +166,7 @@ $ cargo check -p phocommander-android --target aarch64-linux-android
   the Linux machine of the developer (`docs/acceptance/logs/bench-bulk-operations.log`). The runner
   of the pipeline is not the target platform, and the benchmark keeps its limit — a limit that is
   not measured is a limit that is not met.
-- **The history of the repository keeps the old name.** The commits carry `phocommander` in their
+- **The history of the repository keeps the old name.** The commits carry `phaircommander` in their
   messages and in their trees. A rewrite of the history was not asked for and would break every
   clone that exists.
 

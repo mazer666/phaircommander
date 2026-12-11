@@ -2,7 +2,7 @@
 
 > English | [Deutsch](multi-rename.de.md)
 
-The multiple-rename dialog is the reason to use Phocommander at all: you mark twenty
+The multiple-rename dialog is the reason to use PhairCommander at all: you mark twenty
 files, describe the rule once, and the dialog renames all twenty — with a preview,
 with conflict detection and without silent surprises.
 

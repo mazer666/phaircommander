@@ -2,7 +2,7 @@
 
 > Deutsch | [English](multi-rename.en.md)
 
-Der Mehrfach-Umbenennungsdialog ist die Funktion, für die es sich lohnt, Phocommander
+Der Mehrfach-Umbenennungsdialog ist die Funktion, für die es sich lohnt, PhairCommander
 zu benutzen: Sie markieren zwanzig Dateien, beschreiben einmal die Regel, und der
 Dialog benennt alle zwanzig um — mit einer Vorschau, mit Konflikterkennung und ohne
 stille Überraschungen.

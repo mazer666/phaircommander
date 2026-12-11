@@ -36,15 +36,15 @@ REPO_ROOT = Path(__file__).resolve().parent.parent
 
 # The crates whose public surface is reviewed.
 CRATES = (
-    "crates/phocommander-core",
-    "crates/phocommander-config",
-    "crates/phocommander-ops",
-    "crates/phocommander-ui",
-    "crates/phocommander-viewer",
-    "crates/phocommander-archive",
-    "crates/phocommander-i18n",
-    "crates/phocommander-keymap",
-    "crates/phocommander-platform",
+    "crates/phaircommander-core",
+    "crates/phaircommander-config",
+    "crates/phaircommander-ops",
+    "crates/phaircommander-ui",
+    "crates/phaircommander-viewer",
+    "crates/phaircommander-archive",
+    "crates/phaircommander-i18n",
+    "crates/phaircommander-keymap",
+    "crates/phaircommander-platform",
 )
 
 # The names that carry no meaning.

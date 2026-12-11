@@ -23,15 +23,15 @@
 //!
 //! EXAMPLE:
 //! ```text
-//! cargo bench -p phocommander-integration-tests --bench interaction
+//! cargo bench -p phaircommander-integration-tests --bench interaction
 //! ```
 
 use std::hint::black_box;
 use std::time::{Duration, Instant};
 
 use criterion::{Criterion, criterion_group, criterion_main};
-use phocommander_ui::listing::{Entry, EntryKind};
-use phocommander_ui::surface::WorkSurface;
+use phaircommander_ui::listing::{Entry, EntryKind};
+use phaircommander_ui::surface::WorkSurface;
 
 /// The number of entries of a panel.
 ///
@@ -63,7 +63,7 @@ fn surface() -> WorkSurface {
     );
     surface.active_mut().set_entries(entries(ENTRY_COUNT));
     surface
-        .panel_mut(phocommander_ui::panel::PanelSide::Right)
+        .panel_mut(phaircommander_ui::panel::PanelSide::Right)
         .set_entries(entries(ENTRY_COUNT));
     surface
 }

@@ -1,10 +1,10 @@
-# Handover Core Engineer — the tests for the container adapters of `phocommander-archive`
+# Handover Core Engineer — the tests for the container adapters of `phaircommander-archive`
 
 | Field | Value |
 |---|---|
 | Role | Core Engineer (Rust core, file system model, job queue, rename, archive adapters) |
-| Repository | `/workspace/phocommander`, branch `main`, **no commit, no push, no tag** |
-| Working directory | `/workspace/phocommander` |
+| Repository | `/workspace/phaircommander`, branch `main`, **no commit, no push, no tag** |
+| Working directory | `/workspace/phaircommander` |
 | Task | The three container adapters (`tar`, `zip`, `sevenz`) and the format detection get tests — the last open gap of the acceptance of M1 |
 | Tools | Rust 1.99.1 / rustfmt 1.10.0. **No `cargo build`, no `cargo test`, no `cargo fmt`** (the instruction of the owner, the RAM conflict with the running gate test) |
 
@@ -35,7 +35,7 @@ file as a feature of the detection, and the directory entries in the 7z adapter.
 
 | Point | Decision | Why |
 |---|---|---|
-| **The defect of `detect_format`** | **Repaired.** The detection now checks the four compressions as well and answers with `ContainerFormat::Tar`. `cargo test -p phocommander-archive` — **53 tests green**. | The TAR adapter could never reach its compressions through the public API. That was a hole in FR-67. |
+| **The defect of `detect_format`** | **Repaired.** The detection now checks the four compressions as well and answers with `ContainerFormat::Tar`. `cargo test -p phaircommander-archive` — **53 tests green**. | The TAR adapter could never reach its compressions through the public API. That was a hole in FR-67. |
 | **The extension of the file as a feature (6.2)** | **No.** The extension stays a hint, not a feature. The test `the_extension_of_the_file_does_not_decide_the_format` stays as it is. | A file that is called `.zip` and is no ZIP shall be recognised as what it is. The plain error is more honest than a cryptic error out of the ZIP reader. |
 | **The directories in the 7z adapter (6.3)** | **Repaired.** The 7z adapter passes nothing on for a directory, exactly like ZIP and TAR. | The three adapters behave the same now. A visitor that reads the content of a directory otherwise reads bytes that do not belong to it. |
 
@@ -45,19 +45,19 @@ file as a feature of the detection, and the directory entries in the 7z adapter.
 
 | Path | Lines | Kind | Purpose |
 |---|---:|---|---|
-| `crates/phocommander-archive/src/formats/test_support.rs` | 196 | **new** | The helpers that all three adapter tests share: `TempDir` (a temporary directory that cleans itself up on the drop), `CollectingVisitor` (collects the entries of a container), `CollectedEntry` (an entry with content), `collect()` (reads all entries of a reader). Compiled only under `#[cfg(test)]` — the production code carries no weight that it does not need. |
-| `crates/phocommander-archive/src/formats/tar_tests.rs` | 265 | **new** | The 8 tests of the TAR adapter. A file of its own, because `tar.rs` plus the tests would lie above 600 lines (the soft limit of the project). Included with `mod tar_tests;` in `formats/mod.rs`. |
-| `crates/phocommander-archive/src/formats/mod.rs` | 547 (was 293) | changed | + `#[cfg(test)] mod test_support;`, + `#[cfg(test)] mod tar_tests;`, + the test block `formats::tests` (9 tests) for `detect_format`, `detect_tar_compression` and `open_archive`. |
-| `crates/phocommander-archive/src/formats/zip.rs` | 539 (was 275) | changed | + the test block `formats::zip::tests` (8 tests) at the end of the file. The production code is unchanged. |
-| `crates/phocommander-archive/src/formats/sevenz.rs` | 416 (was 234) | changed | + the test block `formats::sevenz::tests` (7 tests) at the end of the file. The production code is unchanged. |
-| `crates/phocommander-archive/src/formats/tar.rs` | 398 | **unchanged** | The TAR adapter itself was not touched — its tests lie in `tar_tests.rs`. |
+| `crates/phaircommander-archive/src/formats/test_support.rs` | 196 | **new** | The helpers that all three adapter tests share: `TempDir` (a temporary directory that cleans itself up on the drop), `CollectingVisitor` (collects the entries of a container), `CollectedEntry` (an entry with content), `collect()` (reads all entries of a reader). Compiled only under `#[cfg(test)]` — the production code carries no weight that it does not need. |
+| `crates/phaircommander-archive/src/formats/tar_tests.rs` | 265 | **new** | The 8 tests of the TAR adapter. A file of its own, because `tar.rs` plus the tests would lie above 600 lines (the soft limit of the project). Included with `mod tar_tests;` in `formats/mod.rs`. |
+| `crates/phaircommander-archive/src/formats/mod.rs` | 547 (was 293) | changed | + `#[cfg(test)] mod test_support;`, + `#[cfg(test)] mod tar_tests;`, + the test block `formats::tests` (9 tests) for `detect_format`, `detect_tar_compression` and `open_archive`. |
+| `crates/phaircommander-archive/src/formats/zip.rs` | 539 (was 275) | changed | + the test block `formats::zip::tests` (8 tests) at the end of the file. The production code is unchanged. |
+| `crates/phaircommander-archive/src/formats/sevenz.rs` | 416 (was 234) | changed | + the test block `formats::sevenz::tests` (7 tests) at the end of the file. The production code is unchanged. |
+| `crates/phaircommander-archive/src/formats/tar.rs` | 398 | **unchanged** | The TAR adapter itself was not touched — its tests lie in `tar_tests.rs`. |
 
 **The proof that no production code was changed:**
-`git diff --numstat crates/phocommander-archive/` → `254 0 mod.rs`, `182 0 sevenz.rs`,
+`git diff --numstat crates/phaircommander-archive/` → `254 0 mod.rs`, `182 0 sevenz.rs`,
 `264 0 zip.rs` — in all three files **only lines added, none changed, none deleted**.
 
 **The line limit:** `./scripts/check-file-size.sh` reports nothing for my files (the largest file:
-`mod.rs` with 547 lines). The existing excess (`crates/phocommander-ui/src/keymap_view.rs`,
+`mod.rs` with 547 lines). The existing excess (`crates/phaircommander-ui/src/keymap_view.rs`,
 999 lines) does not come from me.
 
 ---
@@ -70,10 +70,10 @@ application nor from an integration test.
 
 | Crate | Module | Type/function | Purpose |
 |---|---|---|---|
-| `phocommander-archive` | `crate::formats::test_support` (private, `cfg(test)`) | `TempDir::new(label)` / `join(name)` / `write_file(name, bytes)` | A temporary directory with a name of its own (process, time, counter), that cleans itself up on the drop. |
-| `phocommander-archive` | `crate::formats::test_support` | `CollectingVisitor` (`impl EntryVisitor`) | Collects the entries of a container including the content, so that a test can compare a container with what it has written. |
-| `phocommander-archive` | `crate::formats::test_support` | `CollectedEntry` | A read entry: name, `name_is_lossy`, kind, size, mode, link target, stored checksum, content. |
-| `phocommander-archive` | `crate::formats::test_support` | `collect(reader) -> Result<Vec<CollectedEntry>, ArchiveError>` | Reads all the entries of a reader with *one* visitor — so that a difference between two adapters is a difference of the adapters and not of the tests. |
+| `phaircommander-archive` | `crate::formats::test_support` (private, `cfg(test)`) | `TempDir::new(label)` / `join(name)` / `write_file(name, bytes)` | A temporary directory with a name of its own (process, time, counter), that cleans itself up on the drop. |
+| `phaircommander-archive` | `crate::formats::test_support` | `CollectingVisitor` (`impl EntryVisitor`) | Collects the entries of a container including the content, so that a test can compare a container with what it has written. |
+| `phaircommander-archive` | `crate::formats::test_support` | `CollectedEntry` | A read entry: name, `name_is_lossy`, kind, size, mode, link target, stored checksum, content. |
+| `phaircommander-archive` | `crate::formats::test_support` | `collect(reader) -> Result<Vec<CollectedEntry>, ArchiveError>` | Reads all the entries of a reader with *one* visitor — so that a difference between two adapters is a difference of the adapters and not of the tests. |
 
 ---
 
@@ -197,8 +197,8 @@ registry, but **not compiled and not executed** them.
 
 ## 5. Determinism
 
-The adapter tests check no rename rules — those lie in `phocommander-ops`, not in
-`phocommander-archive`. For the rename rules the evidence of the previous handover still holds
+The adapter tests check no rename rules — those lie in `phaircommander-ops`, not in
+`phaircommander-archive`. For the rename rules the evidence of the previous handover still holds
 (`docs/archive/handover-2026/deliverable.core-engineer.md`); this task did not touch them.
 
 What the new tests keep deterministic:
@@ -215,7 +215,7 @@ What the new tests keep deterministic:
 
 ### 6.1 Defect: `detect_format` knows no compressed TAR (FR-67) — 1 test fails
 
-`crates/phocommander-archive/src/formats/mod.rs`, `detect_format`:
+`crates/phaircommander-archive/src/formats/mod.rs`, `detect_format`:
 
 ```rust
 if signature.starts_with(&signature::ZIP) || signature.starts_with(&signature::ZIP_EMPTY) { … }
@@ -297,7 +297,7 @@ not in the tests — I cannot close it with a test that expects a function that 
 
 ## 7. What the owner has to do now
 
-1. `cargo test -p phocommander-archive` — expected: **31 green, 1 red**
+1. `cargo test -p phaircommander-archive` — expected: **31 green, 1 red**
    (`a_compressed_tar_container_is_recognised_as_a_tar_container`).
 2. Decide whether `detect_format` gets the five lines of 6.1. After that the test is green and
    stays as a guard.

@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  The AppStream metadata of PhairCommander.
+
+  WHAT: the description of the application that a software centre reads: the
+        name, the summary, the description, the licence and the address of the
+        project.
+  WHY:  the Flatpak carries this file, and a package without it is refused by
+        the software centres. The file carries no screenshot, because the
+        screenshot files belong to the store texts of the internationalisation
+        milestone and do not exist in the repository yet; a software centre
+        shows the entry without a picture instead of showing a picture that
+        does not belong to the application.
+  EXAMPLE:
+      The build with flatpak-builder is described in
+      docs/guides/linux-flatpak.md.
+-->
+<component type="desktop-application">
+  <id>io.github.mazer666.phaircommander</id>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>MIT OR Apache-2.0</project_license>
+  <name>PhairCommander</name>
+  <name xml:lang="de">PhairCommander</name>
+  <summary>Two-pane file manager with a built-in viewer</summary>
+  <summary xml:lang="de">Dateimanager mit zwei Fenstern und eingebautem Betrachter</summary>
+  <description>
+    <p>
+      PhairCommander shows two directory panels side by side and works on them:
+      copying, moving, renaming and deleting files, and comparing what was
+      copied with a checksum.
+    </p>
+    <p>
+      The program is free, needs no account, opens no network connection and
+      collects nothing. The viewer for images, texts and archives is part of
+      the program.
+    </p>
+    <p xml:lang="de">
+      PhairCommander zeigt zwei Verzeichnisfenster nebeneinander und arbeitet in
+      ihnen: Dateien kopieren, verschieben, umbenennen und löschen, und das
+      Kopierte mit einer Prüfsumme vergleichen.
+    </p>
+    <p xml:lang="de">
+      Das Programm ist frei, braucht kein Konto, öffnet keine Netzwerkverbindung
+      und sammelt nichts ein. Der Betrachter für Bilder, Texte und Archive ist
+      Teil des Programms.
+    </p>
+  </description>
+  <launchable type="desktop-id">io.github.mazer666.phaircommander.desktop</launchable>
+  <url type="homepage">https://github.com/mazer666/phaircommander</url>
+  <url type="bugtracker">https://github.com/mazer666/phaircommander/issues</url>
+  <provides>
+    <binary>phaircommander-desktop</binary>
+  </provides>
+  <categories>
+    <category>System</category>
+    <category>FileTools</category>
+    <category>FileManager</category>
+  </categories>
+  <content_rating type="oars-1.1"/>
+</component>

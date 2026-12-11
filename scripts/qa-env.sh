@@ -25,4 +25,4 @@ export CARGO_PROFILE_TEST_DEBUG=line-tables-only
 export CARGO_PROFILE_DEV_DEBUG=line-tables-only
 export RUST_BACKTRACE=1
 mkdir -p "$CARGO_HOME" "$CARGO_TARGET_DIR"
-cd /workspace/phocommander || exit 1
+cd /workspace/phaircommander || exit 1

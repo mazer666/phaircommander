@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 #
-# Phocommander — source file size gate.
+# PhairCommander — source file size gate.
 #
 # WHAT: this script counts the lines of every source file in the repository and
 #       reports the files that exceed the limits of the specification.

@@ -5,7 +5,7 @@
 //! WHAT: a hostile ZIP archive is built **at run time** in a temporary
 //!       directory — no binary file is stored in the repository — and every
 //!       entry name of that archive is handed to the hardened name resolution
-//!       of `phocommander_archive`. The test proves that every hostile name
+//!       of `phaircommander_archive`. The test proves that every hostile name
 //!       is refused and that every accepted name stays inside the destination
 //!       directory.
 //! WHY:  the specification lists the path traversal as the first attack
@@ -30,15 +30,15 @@
 //!
 //! EXAMPLE:
 //! ```text
-//! cargo test -p phocommander-integration-tests --test security_path_traversal
+//! cargo test -p phaircommander-integration-tests --test security_path_traversal
 //! ```
 
 use std::fs::File;
 use std::io::Write;
 use std::path::{Path, PathBuf};
 
-use phocommander_archive::{EntryNameError, resolve_entry_name};
-use phocommander_testkit::{TempTree, count_files, directory_names};
+use phaircommander_archive::{EntryNameError, resolve_entry_name};
+use phaircommander_testkit::{TempTree, count_files, directory_names};
 use proptest::prelude::*;
 use zip::write::SimpleFileOptions;
 use zip::{CompressionMethod, ZipArchive, ZipWriter};
@@ -286,7 +286,7 @@ fn a_name_that_is_too_long_is_refused() {
     // path of the destination — the sum of both is what the operating system
     // sees. The resolver therefore refuses a name that is too long before it
     // reaches the file system.
-    use phocommander_archive::MAX_ENTRY_NAME_BYTES;
+    use phaircommander_archive::MAX_ENTRY_NAME_BYTES;
 
     // arrange
     let too_long = "a".repeat(MAX_ENTRY_NAME_BYTES + 1);

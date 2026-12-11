@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-  The package manifest of the MSIX package of Phocommander.
+  The package manifest of the MSIX package of PhairCommander.
 
   WHAT: the description of the package that Windows reads when the package is
         installed: the identity of the package, the files it contains, the
@@ -29,14 +29,14 @@
   IgnorableNamespaces="uap rescap">
 
   <Identity
-    Name="Phocommander"
-    Publisher="CN=Phocommander, O=Phocommander"
+    Name="PhairCommander"
+    Publisher="CN=PhairCommander, O=PhairCommander"
     Version="0.1.0.0"
     ProcessorArchitecture="x64" />
 
   <Properties>
-    <DisplayName>Phocommander</DisplayName>
-    <PublisherDisplayName>Phocommander</PublisherDisplayName>
+    <DisplayName>PhairCommander</DisplayName>
+    <PublisherDisplayName>PhairCommander</PublisherDisplayName>
     <Description>Two-pane file manager with a built-in viewer</Description>
     <Logo>Assets\StoreLogo.png</Logo>
   </Properties>
@@ -57,18 +57,18 @@
 
   <Applications>
     <Application
-      Id="Phocommander"
-      Executable="phocommander-desktop.exe"
+      Id="PhairCommander"
+      Executable="phaircommander-desktop.exe"
       EntryPoint="Windows.FullTrustApplication">
       <uap:VisualElements
-        DisplayName="Phocommander"
+        DisplayName="PhairCommander"
         Description="Two-pane file manager with a built-in viewer"
         BackgroundColor="transparent"
         Square150x150Logo="Assets\Square150x150Logo.png"
         Square44x44Logo="Assets\Square44x44Logo.png">
         <uap:DefaultTile
           Wide310x150Logo="Assets\Wide310x150Logo.png"
-          ShortName="Phocommander" />
+          ShortName="PhairCommander" />
       </uap:VisualElements>
     </Application>
   </Applications>

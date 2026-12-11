@@ -2,7 +2,7 @@
 //! Integration test: the canonical limits of the core crate and the shipped
 //! configuration file.
 //!
-//! WHAT: the limits that `phocommander_core` publishes as constants are
+//! WHAT: the limits that `phaircommander_core` publishes as constants are
 //!       compared with the values the shipped configuration file carries for
 //!       the same limits.
 //! WHY:  the specification demands that every limit is written down exactly
@@ -17,14 +17,14 @@
 //!
 //! EXAMPLE:
 //! ```text
-//! cargo test -p phocommander-integration-tests --test core_limits
+//! cargo test -p phaircommander-integration-tests --test core_limits
 //! ```
 
-use phocommander_config::load_file;
-use phocommander_core::{
+use phaircommander_config::load_file;
+use phaircommander_core::{
     MAX_ARCHIVE_ENTRIES, MAX_EXTRACTED_BYTES, MAX_VIEWER_FILE_SIZE, MAX_VIEWER_TEXT_SIZE,
 };
-use phocommander_testkit::repository_root;
+use phaircommander_testkit::repository_root;
 
 #[test]
 fn the_shipped_configuration_file_carries_the_canonical_archive_limits() {

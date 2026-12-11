@@ -26,7 +26,7 @@
 //!
 //! EXAMPLE:
 //! ```text
-//! cargo bench -p phocommander-integration-tests --bench bulk_operations
+//! cargo bench -p phaircommander-integration-tests --bench bulk_operations
 //! ```
 
 use std::hint::black_box;
@@ -56,7 +56,7 @@ impl Scratch {
     /// Creates a directory of its own.
     fn new(name: &str) -> Self {
         let path =
-            std::env::temp_dir().join(format!("phocommander-bench-{name}-{}", std::process::id()));
+            std::env::temp_dir().join(format!("phaircommander-bench-{name}-{}", std::process::id()));
         let _ = std::fs::remove_dir_all(&path);
         std::fs::create_dir_all(&path).unwrap_or_else(|error| {
             panic!("the directory of the benchmark should be created: {error}")

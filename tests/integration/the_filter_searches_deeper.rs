@@ -10,20 +10,20 @@
 //!       the directory that is shown.
 //! EXAMPLE:
 //! ```text
-//! cargo test -p phocommander-integration-tests --test the_filter_searches_deeper -- --exact
+//! cargo test -p phaircommander-integration-tests --test the_filter_searches_deeper -- --exact
 //! ```
 
 use std::path::Path;
 
-use phocommander_core::source::Source;
-use phocommander_testkit::TempTree;
-use phocommander_ui::filter::{Filter, FilterDepth, FilterKind, FilteredIndex};
-use phocommander_ui::listing::Entry;
+use phaircommander_core::source::Source;
+use phaircommander_testkit::TempTree;
+use phaircommander_ui::filter::{Filter, FilterDepth, FilterKind, FilteredIndex};
+use phaircommander_ui::listing::Entry;
 
 /// The entries of the tree, with the distance from the directory that is
 /// shown.
 fn entries_of_tree(root: &Path, levels: u16) -> Vec<Entry> {
-    let source = phocommander_core::local::LocalSource::new();
+    let source = phaircommander_core::local::LocalSource::new();
     let mut entries = Vec::new();
     collect(root, 0, levels, &source, &mut entries);
     entries
@@ -34,7 +34,7 @@ fn collect(
     directory: &Path,
     depth: u16,
     levels: u16,
-    source: &phocommander_core::local::LocalSource,
+    source: &phaircommander_core::local::LocalSource,
     entries: &mut Vec<Entry>,
 ) {
     if depth > levels {
@@ -48,11 +48,11 @@ fn collect(
 
     for entry in listed {
         let kind = if entry.kind.is_directory() {
-            phocommander_ui::listing::EntryKind::Directory
+            phaircommander_ui::listing::EntryKind::Directory
         } else {
-            phocommander_ui::listing::EntryKind::File
+            phaircommander_ui::listing::EntryKind::File
         };
-        let is_directory = kind == phocommander_ui::listing::EntryKind::Directory;
+        let is_directory = kind == phaircommander_ui::listing::EntryKind::Directory;
         // WHY: the distance counts the directories between the shown
         // directory and the directory of the entry. An entry of the shown
         // directory has the distance zero.

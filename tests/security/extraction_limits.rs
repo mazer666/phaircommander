@@ -3,7 +3,7 @@
 //!
 //! WHAT: three hostile archives are **built at run time** in a temporary
 //!       directory and handed to the hardened extraction of
-//!       `phocommander_archive` with limits that the archives exceed.
+//!       `phaircommander_archive` with limits that the archives exceed.
 //! WHY:  an archive is untrusted input. Without the limits a small archive
 //!       fills the disk of the machine it is unpacked on (a decompression
 //!       bomb), an archive can declare millions of entries without occupying
@@ -20,17 +20,17 @@
 //!
 //! EXAMPLE:
 //! ```text
-//! cargo test -p phocommander-integration-tests --test security_extraction_limits
+//! cargo test -p phaircommander-integration-tests --test security_extraction_limits
 //! ```
 
 use std::fs;
 use std::io::Write;
 use std::path::Path;
 
-use phocommander_archive::{
+use phaircommander_archive::{
     ArchiveError, ExtractionLimits, ExtractionOptions, LimitKind, extract_archive,
 };
-use phocommander_testkit::TempTree;
+use phaircommander_testkit::TempTree;
 use zip::write::SimpleFileOptions;
 use zip::{CompressionMethod, ZipWriter};
 

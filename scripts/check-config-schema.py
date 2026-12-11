@@ -338,7 +338,7 @@ def main() -> int:
     parser.add_argument(
         "--schema",
         type=Path,
-        default=root / "crates" / "phocommander-config" / "src" / "schema.rs",
+        default=root / "crates" / "phaircommander-config" / "src" / "schema.rs",
     )
     arguments = parser.parse_args()
 

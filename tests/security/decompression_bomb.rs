@@ -28,7 +28,7 @@
 //!
 //! EXAMPLE:
 //! ```text
-//! cargo test -p phocommander-integration-tests --test security_decompression_bomb
+//! cargo test -p phaircommander-integration-tests --test security_decompression_bomb
 //! ```
 
 use std::fs;
@@ -36,8 +36,8 @@ use std::fs::File;
 use std::io::Write;
 use std::path::Path;
 
-use phocommander_core::{MAX_ARCHIVE_ENTRIES, MAX_EXTRACTED_BYTES};
-use phocommander_testkit::TempTree;
+use phaircommander_core::{MAX_ARCHIVE_ENTRIES, MAX_EXTRACTED_BYTES};
+use phaircommander_testkit::TempTree;
 use zip::write::SimpleFileOptions;
 use zip::{CompressionMethod, ZipArchive, ZipWriter};
 

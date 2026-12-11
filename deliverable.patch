@@ -4,16 +4,16 @@ index 0000000..6afd03e
 --- /dev/null
 +++ b/config/defaults.toml
 @@ -0,0 +1,150 @@
-+# Phocommander — central configuration file (template).
++# PhairCommander — central configuration file (template).
 +#
 +# This file is the single source of truth for the settings of the application and
 +# the first contact point for users and contributors. Every key below carries a
 +# comment that explains what it does, because a user must never have to guess.
 +#
 +# Location of the active configuration file (the copy you edit, not this template):
-+#   macOS:      ~/Library/Application Support/Phocommander/
-+#   Windows:    %APPDATA%\Phocommander\
-+#   Linux/BSD:  $XDG_CONFIG_HOME/phocommander/
++#   macOS:      ~/Library/Application Support/PhairCommander/
++#   Windows:    %APPDATA%\PhairCommander\
++#   Linux/BSD:  $XDG_CONFIG_HOME/phaircommander/
 +#   Android:    app sandbox
 +#   iPadOS:     app sandbox
 +#
@@ -22,7 +22,7 @@ index 0000000..6afd03e
 +# assignments of that catalogue in the `[keymap]` section.
 +
 +# Schema version of this file.
-+# The number is increased on incompatible changes. On start-up Phocommander
++# The number is increased on incompatible changes. On start-up PhairCommander
 +# migrates an older file automatically and keeps the original as a `.bak` file.
 +schema_version = 1
 +
@@ -91,7 +91,7 @@ index 0000000..6afd03e
 +# Privacy and data protection settings.
 +[privacy]
 +# Verbosity of the log file: "off", "error", "warn", "info" or "debug".
-+# Phocommander never writes user names, machine names or IP addresses to it.
++# PhairCommander never writes user names, machine names or IP addresses to it.
 +log_level = "warn"
 +
 +# Settings that most users never need to touch.
@@ -160,9 +160,9 @@ index 0000000..7f8492f
 --- /dev/null
 +++ b/config/keymap.toml
 @@ -0,0 +1,268 @@
-+# Phocommander — action catalogue and key binding (template).
++# PhairCommander — action catalogue and key binding (template).
 +#
-+# Every operable function of Phocommander is a named action with a stable
++# Every operable function of PhairCommander is a named action with a stable
 +# action ID in dotted notation, for example `panel.copy` or `selection.toggle`.
 +# The input layer translates physical input into action IDs; the surface layer
 +# knows action IDs only and never asks where a key press came from.
@@ -172,9 +172,9 @@ index 0000000..7f8492f
 +# to the binding values.
 +#
 +# Location of the active binding file (the copy you edit, not this template):
-+#   macOS:      ~/Library/Application Support/Phocommander/
-+#   Windows:    %APPDATA%\Phocommander\
-+#   Linux/BSD:  $XDG_CONFIG_HOME/phocommander/
++#   macOS:      ~/Library/Application Support/PhairCommander/
++#   Windows:    %APPDATA%\PhairCommander\
++#   Linux/BSD:  $XDG_CONFIG_HOME/phaircommander/
 +#   Android:    app sandbox
 +#   iPadOS:     app sandbox
 +#
@@ -744,7 +744,7 @@ index 0000000..c718344
 --- /dev/null
 +++ b/docs/ACCEPTANCE-CRITERIA.md
 @@ -0,0 +1,259 @@
-+# Acceptance criteria — Phocommander M0, M1 and M2
++# Acceptance criteria — PhairCommander M0, M1 and M2
 +
 +This document holds one acceptance criterion for every requirement of the
 +milestones `M0`, `M1` and `M2` of the catalogue in
@@ -783,23 +783,23 @@ index 0000000..c718344
 +| ID | FR-ID | How to Verify | Pass Condition | Type | Evidence |
 +|---|---|---|---|---|---|
 +| AC-M0-01 | FR-01 | `cargo deny check` in the repository root; `deny.toml` lists only permissive licences. | The command exits with code 0 and reports 0 errors. No crate with a copyleft effect is a dependency of the workspace. | automated | NOT RUN — no crate exists in the repository yet |
-+| AC-M0-02 | FR-02 | Read the version and feature table of the About dialog: `cargo run -p phocommander-desktop`, menu "About". | The dialog lists no feature behind a licence, no "Pro" marker and no purchase entry. The list of features is identical to the list in `docs/REQUIREMENTS.md`. | manual | NOT RUN — no crate exists in the repository yet |
++| AC-M0-02 | FR-02 | Read the version and feature table of the About dialog: `cargo run -p phaircommander-desktop`, menu "About". | The dialog lists no feature behind a licence, no "Pro" marker and no purchase entry. The list of features is identical to the list in `docs/REQUIREMENTS.md`. | manual | NOT RUN — no crate exists in the repository yet |
 +| AC-M0-03 | FR-03 | `cargo build --release --offline` in a clean checkout with the dependency cache populated, and `cargo build --release` without a network connection. | The first command exits with code 0. The second command either succeeds from the cache or fails with the message "no matching package named ... found; perhaps you meant ..." — it never contacts a registry. | automated | NOT RUN — no crate exists in the repository yet |
 +| AC-M0-04 | FR-06 | `cargo deny check` plus a scan of the dependency tree for the crates of the telemetry and analytics categories: `cargo tree --workspace --all-features`. | The command exits with code 0. The dependency list contains no crate of a telemetry or analytics category. The output is pasted into the acceptance file. | automated | NOT RUN — no crate exists in the repository yet |
-+| AC-M0-05 | FR-07 | `cargo run -p phocommander-desktop`, start the application without account data of any kind. | The application reaches the two-panel workspace without asking for a registration, a login or an account. | manual | NOT RUN — no crate exists in the repository yet |
-+| AC-M0-06 | FR-09 | `cargo run -p phocommander-desktop`; look at the window. | Both panels are visible at the same time without a switch. A screenshot of the window is part of `docs/acceptance/M0-ACCEPTANCE.md`. | manual | NOT RUN — no crate exists in the repository yet |
-+| AC-M0-07 | FR-13 | `cargo run -p phocommander-desktop`; look at the window. | Two directory panes stand next to each other. The setting `panels.layout = "vertical"` in `config/defaults.toml` switches them above one another without a restart. | manual | NOT RUN — no crate exists in the repository yet |
-+| AC-M0-08 | FR-14 | `cargo run -p phocommander-desktop`; look at the column headers of both panels. | Both panels show the columns Name, Size, Date and Type. The columns are the same in both panels. | manual | NOT RUN — no crate exists in the repository yet |
-+| AC-M0-09 | FR-76 | `cargo test -p phocommander-keymap --test action_catalogue -- --exact` plus `python3 scripts/check-action-ids.py`. | The test resolves a key press to an action ID and an action ID to a binding. The catalogue contains exactly the 35 action IDs of the specification, each exactly once per context. The script exits with code 0. | automated | NOT RUN — the crate `phocommander-keymap` does not exist yet |
++| AC-M0-05 | FR-07 | `cargo run -p phaircommander-desktop`, start the application without account data of any kind. | The application reaches the two-panel workspace without asking for a registration, a login or an account. | manual | NOT RUN — no crate exists in the repository yet |
++| AC-M0-06 | FR-09 | `cargo run -p phaircommander-desktop`; look at the window. | Both panels are visible at the same time without a switch. A screenshot of the window is part of `docs/acceptance/M0-ACCEPTANCE.md`. | manual | NOT RUN — no crate exists in the repository yet |
++| AC-M0-07 | FR-13 | `cargo run -p phaircommander-desktop`; look at the window. | Two directory panes stand next to each other. The setting `panels.layout = "vertical"` in `config/defaults.toml` switches them above one another without a restart. | manual | NOT RUN — no crate exists in the repository yet |
++| AC-M0-08 | FR-14 | `cargo run -p phaircommander-desktop`; look at the column headers of both panels. | Both panels show the columns Name, Size, Date and Type. The columns are the same in both panels. | manual | NOT RUN — no crate exists in the repository yet |
++| AC-M0-09 | FR-76 | `cargo test -p phaircommander-keymap --test action_catalogue -- --exact` plus `python3 scripts/check-action-ids.py`. | The test resolves a key press to an action ID and an action ID to a binding. The catalogue contains exactly the 35 action IDs of the specification, each exactly once per context. The script exits with code 0. | automated | NOT RUN — the crate `phaircommander-keymap` does not exist yet |
 +| AC-M0-10 | FR-78 | `python3 scripts/check-action-ids.py` plus the manual check that `docs/KEYMAP.md` names every action of `config/keymap.toml`. | The script exits with code 0. `docs/KEYMAP.md` contains one row per action ID with default, context and platform variant. | automated | NOT RUN — `docs/KEYMAP.md` does not exist yet |
 +| AC-M0-11 | FR-79 | `python3 scripts/check-action-ids.py`; open `config/keymap.toml`. | The file holds one section per context — `input.keyboard`, `input.dpad`, `input.controller` — and every action has exactly one binding in each of them. The script exits with code 0. | automated | PASS — evidence in deliverable.md |
 +| AC-M0-12 | FR-115 | `cargo metadata --format-version 1 --no-deps` and a listing of the workspace directories. | The workspace contains the directories `crates/`, `platform/`, `apps/` and `xtask/`. The dependency direction between them is `apps/*` to `platform/*` to `crates/*`. | automated | NOT RUN — no crate exists in the repository yet |
 +| AC-M0-13 | FR-116 | `scripts/check-crate-boundaries.sh` in the repository root. | The script exits with code 0 and prints no violation. | automated | NOT RUN — the script does not exist yet |
 +| AC-M0-14 | FR-117 | `scripts/check-crate-boundaries.sh`; then add a dependency from one crate inside `crates/` to a sibling and run the script again; then remove the dependency and run it a third time. | The first run exits with code 0, the second run exits with code 1 and names the offending crate, the third run exits with code 0 again. All three outputs are pasted into the acceptance file. | automated | NOT RUN — the script does not exist yet |
-+| AC-M0-15 | FR-118 | `cargo tree -p phocommander-core --edges normal` and `cargo clippy -p phocommander-core --all-targets -- -D warnings`. | The dependency tree of `phocommander-core` contains no crate of the UI stack, no window library and no platform-specific API crate. | automated | NOT RUN — the crate `phocommander-core` does not exist yet |
-+| AC-M0-16 | FR-121 | `cargo test -p phocommander-config --test config_paths -- --exact`; the test resolves the configuration directory for the current platform. | The test returns `~/Library/Application Support/Phocommander/` on macOS, `%APPDATA%\Phocommander\` on Windows and `$XDG_CONFIG_HOME/phocommander/` on Linux, and the app sandbox path on Android and iPadOS. | automated | NOT RUN — the crate `phocommander-config` does not exist yet |
++| AC-M0-15 | FR-118 | `cargo tree -p phaircommander-core --edges normal` and `cargo clippy -p phaircommander-core --all-targets -- -D warnings`. | The dependency tree of `phaircommander-core` contains no crate of the UI stack, no window library and no platform-specific API crate. | automated | NOT RUN — the crate `phaircommander-core` does not exist yet |
++| AC-M0-16 | FR-121 | `cargo test -p phaircommander-config --test config_paths -- --exact`; the test resolves the configuration directory for the current platform. | The test returns `~/Library/Application Support/PhairCommander/` on macOS, `%APPDATA%\PhairCommander\` on Windows and `$XDG_CONFIG_HOME/phaircommander/` on Linux, and the app sandbox path on Android and iPadOS. | automated | NOT RUN — the crate `phaircommander-config` does not exist yet |
 +| AC-M0-17 | FR-122 | `python3 scripts/check-config-schema.py`. | The script exits with code 0 and reports one comment per key for `config/defaults.toml` and `config/keymap.toml`. No key stands without a comment. | automated | PASS — evidence in deliverable.md |
-+| AC-M0-18 | FR-123 | `cargo test -p phocommander-config --test schema_migration -- --exact`; the test loads a configuration file with `schema_version = 0` into a temporary directory. | The test reports a migration to the current version, the original file exists afterwards as `defaults.toml.bak` and its content is byte-identical to the input file. | automated | NOT RUN — the crate `phocommander-config` does not exist yet |
++| AC-M0-18 | FR-123 | `cargo test -p phaircommander-config --test schema_migration -- --exact`; the test loads a configuration file with `schema_version = 0` into a temporary directory. | The test reports a migration to the current version, the original file exists afterwards as `defaults.toml.bak` and its content is byte-identical to the input file. | automated | NOT RUN — the crate `phaircommander-config` does not exist yet |
 +| AC-M0-19 | FR-125 | `cargo metadata --format-version 1 --no-deps` and `cat rust-toolchain.toml`. | The workspace is a single Cargo workspace. Every crate inherits its dependency versions from the workspace root. The toolchain file pins one Rust version. | automated | NOT RUN — no crate exists in the repository yet |
 +| AC-M0-20 | FR-139 | `cargo test --workspace -- --nocapture` and a review of the public functions of every crate. | For every public function there is at least one test whose name mentions the function. The count of public functions without a test is 0. | automated | NOT RUN — no crate exists in the repository yet |
 +| AC-M0-21 | FR-145 | The CI matrix file in `.github/workflows/`; a manual run of the build for the cross-compilation targets. | The matrix contains Linux, Windows and macOS. The workflow contains the targets `aarch64-linux-android` and `aarch64-apple-ios` and a FreeBSD build. | automated | NOT RUN — the workflow does not exist yet |
@@ -827,7 +827,7 @@ index 0000000..c718344
 +| AC-M0-43 | NFR-11 | `cargo deny check` and the dependency list of every crate. | The command exits with code 0. No crate with a copyleft effect — GPL, AGPL — is in the dependency tree. `mupdf` and the `slint` runtime in GPL mode are not present. | automated | NOT RUN — no crate exists in the repository yet |
 +| AC-M0-44 | NFR-12 | `cargo deny --version`, `cargo audit --version` and the CI configuration. | The versions are 0.20.2 for `cargo-deny` and 0.22.2 for `cargo-audit`. Both commands run in the CI and exit with code 0. | automated | NOT RUN — the CI configuration does not exist yet |
 +| AC-M0-45 | NFR-13 | `cargo tree --workspace --all-features` and a read of `PRIVACY.md`. | The dependency tree contains no telemetry, analytics or crash-reporting crate. `PRIVACY.md` contains the explicit zero-telemetry pledge. | automated | NOT RUN — no crate exists in the repository yet |
-+| AC-M0-46 | NFR-14 | `cargo run -p phocommander-desktop`; after a session, list the files of the configuration directory and the application support directory. | The directories contain only the configuration file, the keymap, the templates, the favourites, the session state and the log. No usage profile, no crash report, no content index. | manual | NOT RUN — no crate exists in the repository yet |
++| AC-M0-46 | NFR-14 | `cargo run -p phaircommander-desktop`; after a session, list the files of the configuration directory and the application support directory. | The directories contain only the configuration file, the keymap, the templates, the favourites, the session state and the log. No usage profile, no crash report, no content index. | manual | NOT RUN — no crate exists in the repository yet |
 +| AC-M0-47 | NFR-17 | `python3 scripts/check-config-schema.py`; read the section `privacy` of `config/defaults.toml`. | The script exits with code 0 and reports `log_level = "warn"`. | automated | PASS — evidence in deliverable.md |
 +| AC-M0-48 | NFR-32 | `cargo clippy --all-targets -- -D warnings` with the lint `missing_docs` at warning level, and a review of the module headers. | Every public function carries a doc comment with the sections WHAT, WHY and EXAMPLE. Every module starts with a header comment that names its responsibility and its boundary. The count of public functions without a doc comment is 0. | automated | NOT RUN — no crate exists in the repository yet |
 +| AC-M0-49 | NFR-33 | `cargo clippy --all-targets -- -D warnings` with `unsafe_code`, `unwrap_used` and `expect_used` denied, plus a line count of every source file. | The command exits with code 0. No source file exceeds 550 lines. The files above 400 lines name the reason in the module header. | automated | NOT RUN — no crate exists in the repository yet |
@@ -836,7 +836,7 @@ index 0000000..c718344
 +| AC-M0-52 | NFR-37 | Read the CI configuration and the lint attributes of the source files. | No `#[allow]` weakens a lint of the gate. No gate was removed from the CI. No test is marked `#[ignore]` without a ticket reference. | manual | NOT RUN — the CI configuration does not exist yet |
 +| AC-M0-53 | NFR-38 | Read every evidence field of the acceptance file and of this document. | Every evidence field names a command output, a test name with a green result or an extract from an acceptance documentation. The strings "works", "should fit" and a coverage percentage without a measurement do not occur. | manual | PASS — the evidence column of this document names a command or states an exact reason |
 +| AC-M0-54 | NFR-39 | Read the evidence fields of the acceptance file. | Every test that could not be executed is marked "NOT RUN" and names the exact reason. No field states a pass without a result. | manual | PASS — the evidence column of this document marks every not executed criterion with a reason |
-+| AC-M0-55 | NFR-40 | `cargo tree --workspace --all-features` and `cargo test -p phocommander-core --test process_start -- --exact`. | The dependency tree contains no crate of a telemetry or analytics category. The test starts the process with the network interface blocked and proves that no connection is opened. | automated | NOT RUN — no crate exists in the repository yet |
++| AC-M0-55 | NFR-40 | `cargo tree --workspace --all-features` and `cargo test -p phaircommander-core --test process_start -- --exact`. | The dependency tree contains no crate of a telemetry or analytics category. The test starts the process with the network interface blocked and proves that no connection is opened. | automated | NOT RUN — no crate exists in the repository yet |
 +| AC-M0-56 | NFR-41 | Read the CI configuration and the gate list of the acceptance file. | The CI contains the gates formatting, static analysis, licence check, vulnerability check, crate boundaries and test run. The acceptance file names the platform build, the performance, the security proof and, before M8, the operator reachability as milestone gates. | manual | NOT RUN — the CI configuration does not exist yet |
 +
 +---
@@ -845,75 +845,75 @@ index 0000000..c718344
 +
 +| ID | FR-ID | How to Verify | Pass Condition | Type | Evidence |
 +|---|---|---|---|---|---|
-+| AC-M1-01 | FR-11 | `cargo test -p phocommander-viewer --test viewer_opens_in_window -- --exact`. | The test opens a text file in the viewer area and the process stays alive; no external program is started. | automated | NOT RUN — the crate `phocommander-viewer` does not exist yet |
-+| AC-M1-02 | FR-15 | `cargo test -p phocommander-ui --test panel_layout_switch -- --exact`. | The test switches the layout from horizontal to vertical and back and asserts that the change is visible without a restart of the process. | automated | NOT RUN — the crate `phocommander-ui` does not exist yet |
-+| AC-M1-03 | FR-20 | `cargo test -p phocommander-core --test panel_state -- --exact`. | The test asserts that the workspace holds exactly two panel objects and that each of them carries the active tab, the path, the cursor position, the sorting, the selection set and the view mode. | automated | NOT RUN — the crate `phocommander-core` does not exist yet |
-+| AC-M1-04 | FR-21 | `cargo test -p phocommander-ops --test operations_target_active_panel -- --exact`. | After a copy is started, the file exists in the target panel only. A copy triggered from the inactive panel is not possible without the explicit transfer. | automated | NOT RUN — the crate `phocommander-ops` does not exist yet |
-+| AC-M1-05 | FR-22 | `cargo test -p phocommander-ops --test basic_operations -- --exact` with a temporary directory. | Copy, move, rename, delete and create directory each complete with the expected result on the file system. | automated | NOT RUN — the crate `phocommander-ops` does not exist yet |
-+| AC-M1-06 | FR-23 | `cargo test -p phocommander-ops --test job_queue_runs_in_background -- --exact`. | The test starts a copy of a large file and asserts that the queue reports the job as running while the caller continues to receive ticks. | automated | NOT RUN — the crate `phocommander-ops` does not exist yet |
-+| AC-M1-07 | FR-24 | `cargo test -p phocommander-ops --test copy_while_working -- --exact`. | The test starts a copy and then performs an unrelated operation in the same process. Both complete; the second one does not wait for the first. | automated | NOT RUN — the crate `phocommander-ops` does not exist yet |
-+| AC-M1-08 | FR-25 | `cargo test -p phocommander-ops --test conflict_policies -- --exact`. | For each policy — overwrite, skip, keep both, ask, cancel — the test asserts the resulting state of the target directory. The policy "ask" produces a dialog request and no write. | automated | NOT RUN — the crate `phocommander-ops` does not exist yet |
++| AC-M1-01 | FR-11 | `cargo test -p phaircommander-viewer --test viewer_opens_in_window -- --exact`. | The test opens a text file in the viewer area and the process stays alive; no external program is started. | automated | NOT RUN — the crate `phaircommander-viewer` does not exist yet |
++| AC-M1-02 | FR-15 | `cargo test -p phaircommander-ui --test panel_layout_switch -- --exact`. | The test switches the layout from horizontal to vertical and back and asserts that the change is visible without a restart of the process. | automated | NOT RUN — the crate `phaircommander-ui` does not exist yet |
++| AC-M1-03 | FR-20 | `cargo test -p phaircommander-core --test panel_state -- --exact`. | The test asserts that the workspace holds exactly two panel objects and that each of them carries the active tab, the path, the cursor position, the sorting, the selection set and the view mode. | automated | NOT RUN — the crate `phaircommander-core` does not exist yet |
++| AC-M1-04 | FR-21 | `cargo test -p phaircommander-ops --test operations_target_active_panel -- --exact`. | After a copy is started, the file exists in the target panel only. A copy triggered from the inactive panel is not possible without the explicit transfer. | automated | NOT RUN — the crate `phaircommander-ops` does not exist yet |
++| AC-M1-05 | FR-22 | `cargo test -p phaircommander-ops --test basic_operations -- --exact` with a temporary directory. | Copy, move, rename, delete and create directory each complete with the expected result on the file system. | automated | NOT RUN — the crate `phaircommander-ops` does not exist yet |
++| AC-M1-06 | FR-23 | `cargo test -p phaircommander-ops --test job_queue_runs_in_background -- --exact`. | The test starts a copy of a large file and asserts that the queue reports the job as running while the caller continues to receive ticks. | automated | NOT RUN — the crate `phaircommander-ops` does not exist yet |
++| AC-M1-07 | FR-24 | `cargo test -p phaircommander-ops --test copy_while_working -- --exact`. | The test starts a copy and then performs an unrelated operation in the same process. Both complete; the second one does not wait for the first. | automated | NOT RUN — the crate `phaircommander-ops` does not exist yet |
++| AC-M1-08 | FR-25 | `cargo test -p phaircommander-ops --test conflict_policies -- --exact`. | For each policy — overwrite, skip, keep both, ask, cancel — the test asserts the resulting state of the target directory. The policy "ask" produces a dialog request and no write. | automated | NOT RUN — the crate `phaircommander-ops` does not exist yet |
 +| AC-M1-09 | FR-26 | `python3 scripts/check-config-schema.py`; read the section `panels` of `config/defaults.toml`. | The script exits with code 0 and reports `overwrite_policy = "ask"`. A test asserts that the default path of a copy does not overwrite an existing file. | automated | PASS for the configuration value — evidence in deliverable.md; the behaviour test is NOT RUN, the crate does not exist yet |
-+| AC-M1-10 | FR-27 | `cargo test -p phocommander-ops --test undo_scope -- --exact` plus a manual run of the undo of a copy. | The undo of a copy deletes the copy and reports that the previous state is not restored. The text of the message names the limit. | automated | NOT RUN — the crate `phocommander-ops` does not exist yet |
-+| AC-M1-11 | FR-28 | `cargo test -p phocommander-ops --test job_snapshot -- --exact`. | The job exposes type, status, progress, rate, cancel flag and error list. The snapshot read from another thread is consistent and does not block. | automated | NOT RUN — the crate `phocommander-ops` does not exist yet |
-+| AC-M1-12 | FR-29 | `cargo test -p phocommander-ops --test parallel_jobs -- --exact`. | The test starts three jobs and observes that at most the configured number run at the same time, and that the number of parallel jobs equals the number of cores when the limit is 0. | automated | NOT RUN — the crate `phocommander-ops` does not exist yet |
-+| AC-M1-13 | FR-30 | `cargo test -p phocommander-ui --test rename_dialog_zones -- --exact`. | The dialog shows the list of the selected files, the table with original name and new name, and the rule definition. | automated | NOT RUN — the crate `phocommander-ui` does not exist yet |
-+| AC-M1-14 | FR-31 | `cargo test -p phocommander-core --test rename_rule_order -- --exact`. | The test asserts that the placeholder result is the input of the replace step and that the counter result is the final name. | automated | NOT RUN — the crate `phocommander-core` does not exist yet |
-+| AC-M1-15 | FR-32 | `cargo test -p phocommander-core --test rename_placeholders -- --exact`. | For each of the 13 placeholders the test asserts the produced name for a fixed input file. Every placeholder produces the documented result. | automated | NOT RUN — the crate `phocommander-core` does not exist yet |
-+| AC-M1-16 | FR-33 | `cargo test -p phocommander-core --test rename_replace_regex -- --exact`. | With the regular expression switched on, the test asserts that "abc" becomes "xyz" in the name. With the switch off, the same input is unchanged. | automated | NOT RUN — the crate `phocommander-core` does not exist yet |
-+| AC-M1-17 | FR-34 | `cargo test -p phocommander-core --test rename_counter -- --exact`. | The test asserts start value, step, digit count with leading zeros and the order of the counter sequence for a fixed selection. | automated | NOT RUN — the crate `phocommander-core` does not exist yet |
-+| AC-M1-18 | FR-35 | `cargo test -p phocommander-ui --test rename_live_preview -- --exact`. | After a change of the rule, the preview shows the new name of every selected file without pressing a button. | automated | NOT RUN — the crate `phocommander-ui` does not exist yet |
-+| AC-M1-19 | FR-36 | `cargo test -p phocommander-ui --test rename_conflict_jump -- --exact`. | The test creates two names that already exist and asserts that both are marked, that F3 moves to the next conflict and that Shift+F3 moves to the previous one. | automated | NOT RUN — the crate `phocommander-ui` does not exist yet |
-+| AC-M1-20 | FR-37 | `cargo test -p phocommander-core --test rename_template_roundtrip -- --exact`. | A rule is saved under a name, loaded again and applied to a file; the result is identical to the result before saving. | automated | NOT RUN — the crate `phocommander-core` does not exist yet |
-+| AC-M1-21 | FR-38 | `cargo test -p phocommander-core --test series_pattern_detection -- --exact`. | For "The.Expanse.S01E03.avi" the test asserts season 1, episode 3 and the remaining name as episode title. For "Duldung.avi" no season and no episode are detected. | automated | NOT RUN — the crate `phocommander-core` does not exist yet |
-+| AC-M1-22 | FR-39 | `cargo test -p phocommander-core --test series_asks_when_no_pattern -- --exact`. | For a file without a pattern the dialog asks for season and episode. The values entered for the first file are offered as the pre-selection for the second file. | automated | NOT RUN — the crate `phocommander-core` does not exist yet |
-+| AC-M1-23 | FR-40 | `cargo test -p phocommander-core --test series_name_from_parent -- --exact`. | For the file "episode.avi" in the directory "The Expanse" the pre-filled series name is "The Expanse", the field is visible and an override to another name is accepted. | automated | NOT RUN — the crate `phocommander-core` does not exist yet |
-+| AC-M1-24 | FR-41 | `cargo test -p phocommander-core --test series_zero_padding -- --exact`. | The result for season 1 and episode 1 is "S01E01". With a three-digit episode in the selection the width grows and every file of the run is named with three digits. | automated | NOT RUN — the crate `phocommander-core` does not exist yet |
-+| AC-M1-25 | FR-42 | `cargo test -p phocommander-core --test series_invalid_character -- --exact`. | For the title "A:B" the test asserts that a message names the illegal character and proposes a replacement, and that the rename does not run before the user confirms. | automated | NOT RUN — the crate `phocommander-core` does not exist yet |
++| AC-M1-10 | FR-27 | `cargo test -p phaircommander-ops --test undo_scope -- --exact` plus a manual run of the undo of a copy. | The undo of a copy deletes the copy and reports that the previous state is not restored. The text of the message names the limit. | automated | NOT RUN — the crate `phaircommander-ops` does not exist yet |
++| AC-M1-11 | FR-28 | `cargo test -p phaircommander-ops --test job_snapshot -- --exact`. | The job exposes type, status, progress, rate, cancel flag and error list. The snapshot read from another thread is consistent and does not block. | automated | NOT RUN — the crate `phaircommander-ops` does not exist yet |
++| AC-M1-12 | FR-29 | `cargo test -p phaircommander-ops --test parallel_jobs -- --exact`. | The test starts three jobs and observes that at most the configured number run at the same time, and that the number of parallel jobs equals the number of cores when the limit is 0. | automated | NOT RUN — the crate `phaircommander-ops` does not exist yet |
++| AC-M1-13 | FR-30 | `cargo test -p phaircommander-ui --test rename_dialog_zones -- --exact`. | The dialog shows the list of the selected files, the table with original name and new name, and the rule definition. | automated | NOT RUN — the crate `phaircommander-ui` does not exist yet |
++| AC-M1-14 | FR-31 | `cargo test -p phaircommander-core --test rename_rule_order -- --exact`. | The test asserts that the placeholder result is the input of the replace step and that the counter result is the final name. | automated | NOT RUN — the crate `phaircommander-core` does not exist yet |
++| AC-M1-15 | FR-32 | `cargo test -p phaircommander-core --test rename_placeholders -- --exact`. | For each of the 13 placeholders the test asserts the produced name for a fixed input file. Every placeholder produces the documented result. | automated | NOT RUN — the crate `phaircommander-core` does not exist yet |
++| AC-M1-16 | FR-33 | `cargo test -p phaircommander-core --test rename_replace_regex -- --exact`. | With the regular expression switched on, the test asserts that "abc" becomes "xyz" in the name. With the switch off, the same input is unchanged. | automated | NOT RUN — the crate `phaircommander-core` does not exist yet |
++| AC-M1-17 | FR-34 | `cargo test -p phaircommander-core --test rename_counter -- --exact`. | The test asserts start value, step, digit count with leading zeros and the order of the counter sequence for a fixed selection. | automated | NOT RUN — the crate `phaircommander-core` does not exist yet |
++| AC-M1-18 | FR-35 | `cargo test -p phaircommander-ui --test rename_live_preview -- --exact`. | After a change of the rule, the preview shows the new name of every selected file without pressing a button. | automated | NOT RUN — the crate `phaircommander-ui` does not exist yet |
++| AC-M1-19 | FR-36 | `cargo test -p phaircommander-ui --test rename_conflict_jump -- --exact`. | The test creates two names that already exist and asserts that both are marked, that F3 moves to the next conflict and that Shift+F3 moves to the previous one. | automated | NOT RUN — the crate `phaircommander-ui` does not exist yet |
++| AC-M1-20 | FR-37 | `cargo test -p phaircommander-core --test rename_template_roundtrip -- --exact`. | A rule is saved under a name, loaded again and applied to a file; the result is identical to the result before saving. | automated | NOT RUN — the crate `phaircommander-core` does not exist yet |
++| AC-M1-21 | FR-38 | `cargo test -p phaircommander-core --test series_pattern_detection -- --exact`. | For "The.Expanse.S01E03.avi" the test asserts season 1, episode 3 and the remaining name as episode title. For "Duldung.avi" no season and no episode are detected. | automated | NOT RUN — the crate `phaircommander-core` does not exist yet |
++| AC-M1-22 | FR-39 | `cargo test -p phaircommander-core --test series_asks_when_no_pattern -- --exact`. | For a file without a pattern the dialog asks for season and episode. The values entered for the first file are offered as the pre-selection for the second file. | automated | NOT RUN — the crate `phaircommander-core` does not exist yet |
++| AC-M1-23 | FR-40 | `cargo test -p phaircommander-core --test series_name_from_parent -- --exact`. | For the file "episode.avi" in the directory "The Expanse" the pre-filled series name is "The Expanse", the field is visible and an override to another name is accepted. | automated | NOT RUN — the crate `phaircommander-core` does not exist yet |
++| AC-M1-24 | FR-41 | `cargo test -p phaircommander-core --test series_zero_padding -- --exact`. | The result for season 1 and episode 1 is "S01E01". With a three-digit episode in the selection the width grows and every file of the run is named with three digits. | automated | NOT RUN — the crate `phaircommander-core` does not exist yet |
++| AC-M1-25 | FR-42 | `cargo test -p phaircommander-core --test series_invalid_character -- --exact`. | For the title "A:B" the test asserts that a message names the illegal character and proposes a replacement, and that the rename does not run before the user confirms. | automated | NOT RUN — the crate `phaircommander-core` does not exist yet |
 +| AC-M1-26 | FR-43 | `python3 scripts/check-config-schema.py`; open the template list of the rename dialog. | The script exits with code 0 and reports the five templates with their names. The list of the dialog shows the same five names. | automated | PASS for the files — evidence in deliverable.md; the dialog list is NOT RUN, the crate does not exist yet |
-+| AC-M1-27 | FR-44 | `cargo test -p phocommander-ui --test rename_preview_table -- --exact`. | The preview shows the old name, the new name and the recognised fields as a column of their own for every selected file. | automated | NOT RUN — the crate `phocommander-ui` does not exist yet |
-+| AC-M1-28 | FR-45 | `cargo test -p phocommander-viewer --test viewer_area -- --exact`. | The viewer opens in an additional area of the window; the file list stays visible. | automated | NOT RUN — the crate `phocommander-viewer` does not exist yet |
-+| AC-M1-29 | FR-46 | `cargo test -p phocommander-viewer --test text_detection -- --exact` with files in UTF-8, UTF-16 with and without byte order mark, ISO-8859-1 and with CRLF line ends. | Each file is decoded with the expected charset and the line ends are normalised. The test asserts the decoded content. | automated | NOT RUN — the crate `phocommander-viewer` does not exist yet |
-+| AC-M1-30 | FR-47 | `cargo test -p phocommander-viewer --test hex_dump -- --exact`. | The dump of a known byte sequence shows the offset, the hex column, the ASCII column and the OR group. The expected output is fixed in the test. | automated | NOT RUN — the crate `phocommander-viewer` does not exist yet |
-+| AC-M1-31 | FR-48 | `cargo test -p phocommander-viewer --test image_formats -- --exact` with one file per format PNG, JPEG, GIF, WebP, BMP and TIFF. | Each file is detected and rendered; the test asserts that the format was detected and that the dimensions of the image are reported correctly. | automated | NOT RUN — the crate `phocommander-viewer` does not exist yet |
-+| AC-M1-32 | FR-49 | `cargo test -p phocommander-viewer --test archive_listing -- --exact`. | The content of a test archive is listed and a single file is extracted to a temporary directory with the expected content. | automated | NOT RUN — the crate `phocommander-viewer` does not exist yet |
-+| AC-M1-33 | FR-50 | `cargo test -p phocommander-viewer --test metadata -- --exact`. | The metadata view reports size, type, timestamp and checksum, and the checksum equals the value computed by an independent tool. | automated | NOT RUN — the crate `phocommander-viewer` does not exist yet |
-+| AC-M1-34 | FR-55 | `cargo test -p phocommander-viewer --test viewer_is_read_only -- --exact`. | The viewer offers no way to write. The test asserts that the viewer trait exposes no write operation. | automated | NOT RUN — the crate `phocommander-viewer` does not exist yet |
-+| AC-M1-35 | FR-56 | `cargo run -p phocommander-desktop`, menu "About". | The dialog names the formats that are actually supported — text, hex, image, archive content, metadata — and names no format that is not implemented. The number of formats is not inflated. | manual | NOT RUN — no crate exists in the repository yet |
-+| AC-M1-36 | FR-57 | `cargo test -p phocommander-ui --test viewer_find -- --exact`. | F3 finds the next occurrence of the search term and Shift+F3 the previous one. The test asserts the index of the match after each step. | automated | NOT RUN — the crate `phocommander-ui` does not exist yet |
-+| AC-M1-37 | FR-59 | `cargo test -p phocommander-ui --test archive_entry_in_list -- --exact`. | A ZIP file appears in the file list like any other entry, with name, size and date. | automated | NOT RUN — the crate `phocommander-ui` does not exist yet |
-+| AC-M1-38 | FR-60 | `cargo test -p phocommander-archive --test archive_as_virtual_directory -- --exact`. | The entries of the archive are listed, a file is viewed and a file is copied into the other pane. The archive itself is unchanged on the disk. | automated | NOT RUN — the crate `phocommander-archive` does not exist yet |
-+| AC-M1-39 | FR-61 | `cargo test -p phocommander-archive --test archive_formats -- --exact` with one archive per format: ZIP, TAR, TAR.GZ, TAR.BZ2, TAR.XZ, TAR.ZST and 7z. | Each archive is read, listed and written. A file written into an encrypted archive cannot be read without the password. The test asserts the round trip. | automated | NOT RUN — the crate `phocommander-archive` does not exist yet |
-+| AC-M1-40 | FR-62 | `cargo test -p phocommander-archive --test registry_contains_only_supported_formats -- --exact`. | The format registry holds ZIP, TAR, 7z and the compression methods GZip, BZip2, XZ and Zstd. It contains no RAR, WIM, CAB, ARJ or LZH. | automated | NOT RUN — the crate `phocommander-archive` does not exist yet |
-+| AC-M1-41 | FR-63 | `cargo test -p phocommander-archive --test extraction_uses_hardened_path -- --exact`. | Every extracted file is located below the target directory. The test asserts that the resolved path of every written file starts with the target directory. | automated | NOT RUN — the crate `phocommander-archive` does not exist yet |
-+| AC-M1-42 | FR-77 | `cargo test -p phocommander-ui --test surface_only_knows_actions -- --exact`. | The surface crate depends on no input crate. A test dispatches the same action ID from a simulated key press, a simulated click and a simulated controller event and asserts the identical result. | automated | NOT RUN — no crate exists in the repository yet |
-+| AC-M1-43 | FR-119 | `cargo test -p phocommander-ui --test virtualized_list -- --exact` with a directory of 100,000 entries. | The test asserts that the number of drawn rows stays below the number of visible rows plus a small margin, and that the count of the drawn rows does not grow with the directory size. | automated | NOT RUN — the crate `phocommander-ui` does not exist yet |
-+| AC-M1-44 | FR-120 | `cargo test -p phocommander-viewer --test viewer_registry -- --exact` and `cargo test -p phocommander-archive --test archive_registry -- --exact`. | A test format is registered with one line and is found by the registry. The count of lines changed in the core to add a format is 0. | automated | NOT RUN — no crate exists in the repository yet |
++| AC-M1-27 | FR-44 | `cargo test -p phaircommander-ui --test rename_preview_table -- --exact`. | The preview shows the old name, the new name and the recognised fields as a column of their own for every selected file. | automated | NOT RUN — the crate `phaircommander-ui` does not exist yet |
++| AC-M1-28 | FR-45 | `cargo test -p phaircommander-viewer --test viewer_area -- --exact`. | The viewer opens in an additional area of the window; the file list stays visible. | automated | NOT RUN — the crate `phaircommander-viewer` does not exist yet |
++| AC-M1-29 | FR-46 | `cargo test -p phaircommander-viewer --test text_detection -- --exact` with files in UTF-8, UTF-16 with and without byte order mark, ISO-8859-1 and with CRLF line ends. | Each file is decoded with the expected charset and the line ends are normalised. The test asserts the decoded content. | automated | NOT RUN — the crate `phaircommander-viewer` does not exist yet |
++| AC-M1-30 | FR-47 | `cargo test -p phaircommander-viewer --test hex_dump -- --exact`. | The dump of a known byte sequence shows the offset, the hex column, the ASCII column and the OR group. The expected output is fixed in the test. | automated | NOT RUN — the crate `phaircommander-viewer` does not exist yet |
++| AC-M1-31 | FR-48 | `cargo test -p phaircommander-viewer --test image_formats -- --exact` with one file per format PNG, JPEG, GIF, WebP, BMP and TIFF. | Each file is detected and rendered; the test asserts that the format was detected and that the dimensions of the image are reported correctly. | automated | NOT RUN — the crate `phaircommander-viewer` does not exist yet |
++| AC-M1-32 | FR-49 | `cargo test -p phaircommander-viewer --test archive_listing -- --exact`. | The content of a test archive is listed and a single file is extracted to a temporary directory with the expected content. | automated | NOT RUN — the crate `phaircommander-viewer` does not exist yet |
++| AC-M1-33 | FR-50 | `cargo test -p phaircommander-viewer --test metadata -- --exact`. | The metadata view reports size, type, timestamp and checksum, and the checksum equals the value computed by an independent tool. | automated | NOT RUN — the crate `phaircommander-viewer` does not exist yet |
++| AC-M1-34 | FR-55 | `cargo test -p phaircommander-viewer --test viewer_is_read_only -- --exact`. | The viewer offers no way to write. The test asserts that the viewer trait exposes no write operation. | automated | NOT RUN — the crate `phaircommander-viewer` does not exist yet |
++| AC-M1-35 | FR-56 | `cargo run -p phaircommander-desktop`, menu "About". | The dialog names the formats that are actually supported — text, hex, image, archive content, metadata — and names no format that is not implemented. The number of formats is not inflated. | manual | NOT RUN — no crate exists in the repository yet |
++| AC-M1-36 | FR-57 | `cargo test -p phaircommander-ui --test viewer_find -- --exact`. | F3 finds the next occurrence of the search term and Shift+F3 the previous one. The test asserts the index of the match after each step. | automated | NOT RUN — the crate `phaircommander-ui` does not exist yet |
++| AC-M1-37 | FR-59 | `cargo test -p phaircommander-ui --test archive_entry_in_list -- --exact`. | A ZIP file appears in the file list like any other entry, with name, size and date. | automated | NOT RUN — the crate `phaircommander-ui` does not exist yet |
++| AC-M1-38 | FR-60 | `cargo test -p phaircommander-archive --test archive_as_virtual_directory -- --exact`. | The entries of the archive are listed, a file is viewed and a file is copied into the other pane. The archive itself is unchanged on the disk. | automated | NOT RUN — the crate `phaircommander-archive` does not exist yet |
++| AC-M1-39 | FR-61 | `cargo test -p phaircommander-archive --test archive_formats -- --exact` with one archive per format: ZIP, TAR, TAR.GZ, TAR.BZ2, TAR.XZ, TAR.ZST and 7z. | Each archive is read, listed and written. A file written into an encrypted archive cannot be read without the password. The test asserts the round trip. | automated | NOT RUN — the crate `phaircommander-archive` does not exist yet |
++| AC-M1-40 | FR-62 | `cargo test -p phaircommander-archive --test registry_contains_only_supported_formats -- --exact`. | The format registry holds ZIP, TAR, 7z and the compression methods GZip, BZip2, XZ and Zstd. It contains no RAR, WIM, CAB, ARJ or LZH. | automated | NOT RUN — the crate `phaircommander-archive` does not exist yet |
++| AC-M1-41 | FR-63 | `cargo test -p phaircommander-archive --test extraction_uses_hardened_path -- --exact`. | Every extracted file is located below the target directory. The test asserts that the resolved path of every written file starts with the target directory. | automated | NOT RUN — the crate `phaircommander-archive` does not exist yet |
++| AC-M1-42 | FR-77 | `cargo test -p phaircommander-ui --test surface_only_knows_actions -- --exact`. | The surface crate depends on no input crate. A test dispatches the same action ID from a simulated key press, a simulated click and a simulated controller event and asserts the identical result. | automated | NOT RUN — no crate exists in the repository yet |
++| AC-M1-43 | FR-119 | `cargo test -p phaircommander-ui --test virtualized_list -- --exact` with a directory of 100,000 entries. | The test asserts that the number of drawn rows stays below the number of visible rows plus a small margin, and that the count of the drawn rows does not grow with the directory size. | automated | NOT RUN — the crate `phaircommander-ui` does not exist yet |
++| AC-M1-44 | FR-120 | `cargo test -p phaircommander-viewer --test viewer_registry -- --exact` and `cargo test -p phaircommander-archive --test archive_registry -- --exact`. | A test format is registered with one line and is found by the registry. The count of lines changed in the core to add a format is 0. | automated | NOT RUN — no crate exists in the repository yet |
 +| AC-M1-45 | FR-140 | `cargo test --workspace --test integration` — the integration tests of the crate boundaries. | The copy through a temporary directory, the extraction of an archive with traversal entries and the loading of a configuration file with an unknown field are covered by a test each, and all three pass. | automated | NOT RUN — no crate exists in the repository yet |
-+| AC-M1-46 | FR-141 | `cargo test -p phocommander-core --test properties -- --proptest 100`. | The property tests run 100 cases each and pass. They assert that the path resolution never leaves the target directory, that the rename rule is deterministic and that the key resolution decides deterministically. | automated | NOT RUN — the crate `phocommander-core` does not exist yet |
++| AC-M1-46 | FR-141 | `cargo test -p phaircommander-core --test properties -- --proptest 100`. | The property tests run 100 cases each and pass. They assert that the path resolution never leaves the target directory, that the rename rule is deterministic and that the key resolution decides deterministically. | automated | NOT RUN — the crate `phaircommander-core` does not exist yet |
 +| AC-M1-47 | FR-142 | `cargo fuzz run <target>` for the archive header, the image header and the charset detection, plus the nightly CI configuration. | No crash occurs during the fuzz run and the artefacts directory stays empty. The nightly CI contains a fuzz job. | automated | NOT RUN — no crate exists in the repository yet |
-+| AC-M1-48 | FR-143 | `cargo test -p phocommander-ui --test keyboard_navigation -- --exact`. | The test drives the application with key events only and asserts the resulting state. No test compares pixels. | automated | NOT RUN — the crate `phocommander-ui` does not exist yet |
-+| AC-M1-49 | FR-144 | `cargo bench -p phocommander-core --bench thresholds`. | The benchmark asserts the thresholds of the performance table and fails when one of them is exceeded. The output of the run is pasted into the acceptance file. | automated | NOT RUN — no crate exists in the repository yet |
++| AC-M1-48 | FR-143 | `cargo test -p phaircommander-ui --test keyboard_navigation -- --exact`. | The test drives the application with key events only and asserts the resulting state. No test compares pixels. | automated | NOT RUN — the crate `phaircommander-ui` does not exist yet |
++| AC-M1-49 | FR-144 | `cargo bench -p phaircommander-core --bench thresholds`. | The benchmark asserts the thresholds of the performance table and fails when one of them is exceeded. The output of the run is pasted into the acceptance file. | automated | NOT RUN — no crate exists in the repository yet |
 +| AC-M1-50 | FR-148 | `cargo test --workspace -- --exact` filtered for the negative tests of the hardening. | Every hardening has a test that performs the attack: a traversal entry, a symlink entry, a SUID entry, an oversized archive and an oversized single entry. Each test fails on the unhardened implementation and passes on the hardened one; the gate output is pasted in. | automated | NOT RUN — no crate exists in the repository yet |
-+| AC-M1-51 | NFR-01 | `cargo test -p phocommander-archive --test hostile_input -- --exact` with an archive whose entry names contain control characters, a traversal sequence and a path of 5,000 characters. | The operation refuses the input or normalises it without writing outside the target directory. The test asserts that no file was written outside. | automated | NOT RUN — the crate `phocommander-archive` does not exist yet |
-+| AC-M1-52 | NFR-02 | `cargo test -p phocommander-archive --test no_crate_extract -- --exact` and a grep for `extract` in the source of the crate. | The source contains no call of an `extract` function of an archive crate. The test asserts that an archive with a traversal entry is rejected and that the symlink entries of the archive produce no symlink on the disk. | automated | NOT RUN — the crate `phocommander-archive` does not exist yet |
-+| AC-M1-53 | NFR-03 | `grep -n "^zip" Cargo.toml` and `cargo tree -p phocommander-archive`. | The declared minimum version of the `zip` crate is 9.0.5 or higher. | automated | NOT RUN — no crate exists in the repository yet |
-+| AC-M1-54 | NFR-04 | `cargo test -p phocommander-archive --test extraction_limits -- --exact` with three archives: one above `max_extracted_bytes`, one above `max_entries`, one with a single entry above the single entry limit. | Each operation aborts with an error that names the exceeded limit. No file is written after the abort. | automated | NOT RUN — the crate `phocommander-archive` does not exist yet |
-+| AC-M1-55 | NFR-05 | Read `docs/security/THREAT_MODEL.md` and `cargo test -p phocommander-core --test path_resolution -- --exact`. | The threat model names the remaining race condition between check and use. The test asserts that the check is repeated immediately before the access or that the access is descriptor-based. | automated | NOT RUN — the crate `phocommander-core` does not exist yet |
-+| AC-M1-56 | NFR-06 | `cargo test -p phocommander-ops --test symlink_copy_and_delete -- --exact` with a symbolic link inside the copied tree. | The copy contains a symbolic link and not the target of the link. The delete removes the link and the target file still exists. | automated | NOT RUN — the crate `phocommander-ops` does not exist yet |
-+| AC-M1-57 | NFR-07 | `cargo test -p phocommander-ops --test secure_delete_levels -- --exact`. | The three levels Clear, Purge and Destroy exist. Clear overwrites the content before the file is removed. The level can be selected by the user. | automated | NOT RUN — the crate `phocommander-ops` does not exist yet |
-+| AC-M1-58 | NFR-08 | `cargo run -p phocommander-desktop`; open the delete dialog and read the text. | The dialog names the level that is used and states that overwriting is not reliable on flash media. The same statement appears in the user guide. | manual | NOT RUN — no crate exists in the repository yet |
-+| AC-M1-59 | NFR-09 | `cargo test -p phocommander-ops --test delete_goes_to_trash -- --exact`. | A deletion without the explicit "secure deletion" option places the file in the trash of the operating system. The test asserts that the file is in the trash and no longer in the working directory. | automated | NOT RUN — the crate `phocommander-ops` does not exist yet |
-+| AC-M1-60 | NFR-18 | `cargo bench -p phocommander-core --bench directory_list -- --warm-up-time 1 --measurement-time 5`. | The measured time from reading the directory to the first drawn row is under 100 ms for 10,000 entries. The benchmark fails when the threshold is exceeded. | automated | NOT RUN — no crate exists in the repository yet |
-+| AC-M1-61 | NFR-19 | `cargo bench -p phocommander-core --bench directory_switch -- --warm-up-time 1 --measurement-time 5`. | The measured time for a directory change with a loaded listing is under 16 ms. | automated | NOT RUN — no crate exists in the repository yet |
-+| AC-M1-62 | NFR-20 | `cargo bench -p phocommander-ui --bench key_to_paint -- --warm-up-time 1 --measurement-time 5`. | The measured time from a key event to the painted reaction is under 50 ms. | automated | NOT RUN — the crate `phocommander-ui` does not exist yet |
-+| AC-M1-63 | NFR-21 | `cargo bench -p phocommander-desktop --bench startup -- --warm-up-time 1 --measurement-time 5` on macOS. | The measured time from the process start to the operable surface is under 800 ms in a warm run. | automated | NOT RUN — the crate `phocommander-desktop` does not exist yet |
-+| AC-M1-64 | NFR-22 | `cargo bench -p phocommander-ui --bench idle_memory -- --warm-up-time 1 --measurement-time 5` with two panes open. | The resident memory in idle is under 120 MB. | automated | NOT RUN — the crate `phocommander-ui` does not exist yet |
-+| AC-M1-65 | NFR-23 | `cargo bench -p phocommander-ops --bench sequential_copy -- --warm-up-time 1 --measurement-time 5` plus an external measurement of the raw bandwidth with `dd`. | The copy reaches at least 80 % of the measured sequential read and write bandwidth. | automated | NOT RUN — the crate `phocommander-ops` does not exist yet |
-+| AC-M1-66 | NFR-25 | `cargo bench -p phocommander-archive --bench archive_listing -- --warm-up-time 1 --measurement-time 5`. | The listing of an archive with 5,000 entries takes under 500 ms. | automated | NOT RUN — the crate `phocommander-archive` does not exist yet |
-+| AC-M1-67 | NFR-26 | `cargo test -p phocommander-ops --test no_blocking_operation -- --exact`. | No operation that can take longer than 50 ms runs on the thread that draws the surface. The test asserts that the surface thread stays responsive during a copy. | automated | NOT RUN — no crate exists in the repository yet |
-+| AC-M1-68 | NFR-27 | `cargo test -p phocommander-ops --test job_progress_and_cancel -- --exact`. | The job reports a progress value and a rate during the operation. A cancel ends the operation and the job ends in the state cancelled. | automated | NOT RUN — the crate `phocommander-ops` does not exist yet |
-+| AC-M1-69 | NFR-28 | `cargo test -p phocommander-ui --test focus_order -- --exact` with the focus moving only by keyboard. | Every interactive element can be reached by keyboard, the focus is visible and the order is the same in two consecutive runs. | automated | NOT RUN — the crate `phocommander-ui` does not exist yet |
++| AC-M1-51 | NFR-01 | `cargo test -p phaircommander-archive --test hostile_input -- --exact` with an archive whose entry names contain control characters, a traversal sequence and a path of 5,000 characters. | The operation refuses the input or normalises it without writing outside the target directory. The test asserts that no file was written outside. | automated | NOT RUN — the crate `phaircommander-archive` does not exist yet |
++| AC-M1-52 | NFR-02 | `cargo test -p phaircommander-archive --test no_crate_extract -- --exact` and a grep for `extract` in the source of the crate. | The source contains no call of an `extract` function of an archive crate. The test asserts that an archive with a traversal entry is rejected and that the symlink entries of the archive produce no symlink on the disk. | automated | NOT RUN — the crate `phaircommander-archive` does not exist yet |
++| AC-M1-53 | NFR-03 | `grep -n "^zip" Cargo.toml` and `cargo tree -p phaircommander-archive`. | The declared minimum version of the `zip` crate is 9.0.5 or higher. | automated | NOT RUN — no crate exists in the repository yet |
++| AC-M1-54 | NFR-04 | `cargo test -p phaircommander-archive --test extraction_limits -- --exact` with three archives: one above `max_extracted_bytes`, one above `max_entries`, one with a single entry above the single entry limit. | Each operation aborts with an error that names the exceeded limit. No file is written after the abort. | automated | NOT RUN — the crate `phaircommander-archive` does not exist yet |
++| AC-M1-55 | NFR-05 | Read `docs/security/THREAT_MODEL.md` and `cargo test -p phaircommander-core --test path_resolution -- --exact`. | The threat model names the remaining race condition between check and use. The test asserts that the check is repeated immediately before the access or that the access is descriptor-based. | automated | NOT RUN — the crate `phaircommander-core` does not exist yet |
++| AC-M1-56 | NFR-06 | `cargo test -p phaircommander-ops --test symlink_copy_and_delete -- --exact` with a symbolic link inside the copied tree. | The copy contains a symbolic link and not the target of the link. The delete removes the link and the target file still exists. | automated | NOT RUN — the crate `phaircommander-ops` does not exist yet |
++| AC-M1-57 | NFR-07 | `cargo test -p phaircommander-ops --test secure_delete_levels -- --exact`. | The three levels Clear, Purge and Destroy exist. Clear overwrites the content before the file is removed. The level can be selected by the user. | automated | NOT RUN — the crate `phaircommander-ops` does not exist yet |
++| AC-M1-58 | NFR-08 | `cargo run -p phaircommander-desktop`; open the delete dialog and read the text. | The dialog names the level that is used and states that overwriting is not reliable on flash media. The same statement appears in the user guide. | manual | NOT RUN — no crate exists in the repository yet |
++| AC-M1-59 | NFR-09 | `cargo test -p phaircommander-ops --test delete_goes_to_trash -- --exact`. | A deletion without the explicit "secure deletion" option places the file in the trash of the operating system. The test asserts that the file is in the trash and no longer in the working directory. | automated | NOT RUN — the crate `phaircommander-ops` does not exist yet |
++| AC-M1-60 | NFR-18 | `cargo bench -p phaircommander-core --bench directory_list -- --warm-up-time 1 --measurement-time 5`. | The measured time from reading the directory to the first drawn row is under 100 ms for 10,000 entries. The benchmark fails when the threshold is exceeded. | automated | NOT RUN — no crate exists in the repository yet |
++| AC-M1-61 | NFR-19 | `cargo bench -p phaircommander-core --bench directory_switch -- --warm-up-time 1 --measurement-time 5`. | The measured time for a directory change with a loaded listing is under 16 ms. | automated | NOT RUN — no crate exists in the repository yet |
++| AC-M1-62 | NFR-20 | `cargo bench -p phaircommander-ui --bench key_to_paint -- --warm-up-time 1 --measurement-time 5`. | The measured time from a key event to the painted reaction is under 50 ms. | automated | NOT RUN — the crate `phaircommander-ui` does not exist yet |
++| AC-M1-63 | NFR-21 | `cargo bench -p phaircommander-desktop --bench startup -- --warm-up-time 1 --measurement-time 5` on macOS. | The measured time from the process start to the operable surface is under 800 ms in a warm run. | automated | NOT RUN — the crate `phaircommander-desktop` does not exist yet |
++| AC-M1-64 | NFR-22 | `cargo bench -p phaircommander-ui --bench idle_memory -- --warm-up-time 1 --measurement-time 5` with two panes open. | The resident memory in idle is under 120 MB. | automated | NOT RUN — the crate `phaircommander-ui` does not exist yet |
++| AC-M1-65 | NFR-23 | `cargo bench -p phaircommander-ops --bench sequential_copy -- --warm-up-time 1 --measurement-time 5` plus an external measurement of the raw bandwidth with `dd`. | The copy reaches at least 80 % of the measured sequential read and write bandwidth. | automated | NOT RUN — the crate `phaircommander-ops` does not exist yet |
++| AC-M1-66 | NFR-25 | `cargo bench -p phaircommander-archive --bench archive_listing -- --warm-up-time 1 --measurement-time 5`. | The listing of an archive with 5,000 entries takes under 500 ms. | automated | NOT RUN — the crate `phaircommander-archive` does not exist yet |
++| AC-M1-67 | NFR-26 | `cargo test -p phaircommander-ops --test no_blocking_operation -- --exact`. | No operation that can take longer than 50 ms runs on the thread that draws the surface. The test asserts that the surface thread stays responsive during a copy. | automated | NOT RUN — no crate exists in the repository yet |
++| AC-M1-68 | NFR-27 | `cargo test -p phaircommander-ops --test job_progress_and_cancel -- --exact`. | The job reports a progress value and a rate during the operation. A cancel ends the operation and the job ends in the state cancelled. | automated | NOT RUN — the crate `phaircommander-ops` does not exist yet |
++| AC-M1-69 | NFR-28 | `cargo test -p phaircommander-ui --test focus_order -- --exact` with the focus moving only by keyboard. | Every interactive element can be reached by keyboard, the focus is visible and the order is the same in two consecutive runs. | automated | NOT RUN — the crate `phaircommander-ui` does not exist yet |
 +
 +---
 +
@@ -921,27 +921,27 @@ index 0000000..c718344
 +
 +| ID | FR-ID | How to Verify | Pass Condition | Type | Evidence |
 +|---|---|---|---|---|---|
-+| AC-M2-01 | FR-04 | `cargo run -p phocommander-desktop`; look at the start window and the menu. | No banner, no recommendation column, no message service and no onboarding tour is shown. The first screen is the two-panel workspace. | manual | NOT RUN — no crate exists in the repository yet |
-+| AC-M2-02 | FR-05 | `cargo run -p phocommander-desktop`; inspect the settings and the search and connection lists. | The settings contain no entry without a use, the search result list contains no sponsored entry, the connection list contains no entry that the user did not create. | manual | NOT RUN — no crate exists in the repository yet |
-+| AC-M2-03 | FR-10 | `cargo run -p phocommander-desktop`; disconnect the mouse and perform a copy, a rename, a view, a panel switch and a quit. | All five operations succeed without any input device other than the keyboard. No operation needs a click. | manual | NOT RUN — no crate exists in the repository yet |
-+| AC-M2-04 | FR-12 | `cargo run -p phocommander-desktop`; type a path into the input line and a pattern into the filter field. | The input line jumps to the typed path and the filter field narrows the list while it is typed. Both work without a mouse. | manual | NOT RUN — no crate exists in the repository yet |
-+| AC-M2-05 | FR-16 | `cargo test -p phocommander-ui --test tabs_keep_their_state -- --exact`. | Two tabs of one pane hold two different paths. Switching between them restores path, sorting and display settings of each tab. | automated | NOT RUN — the crate `phocommander-ui` does not exist yet |
-+| AC-M2-06 | FR-17 | `cargo test -p phocommander-ui --test tab_move_between_panes -- --exact`. | A tab moved from the left pane to the right pane keeps its path and its sorting. The move is possible with the keyboard. | automated | NOT RUN — the crate `phocommander-ui` does not exist yet |
-+| AC-M2-07 | FR-18 | `cargo test -p phocommander-ui --test tree_view_persists -- --exact`. | The directory tree can be switched on per pane. Leaving a directory and coming back shows the same view type as before. | automated | NOT RUN — the crate `phocommander-ui` does not exist yet |
-+| AC-M2-08 | FR-19 | `cargo run -p phocommander-desktop`; switch on the quick view and mark a file. | The content of the marked file is shown in the third area and the file is not opened in the viewer. | manual | NOT RUN — no crate exists in the repository yet |
-+| AC-M2-09 | FR-51 | `cargo test -p phocommander-viewer --test pdf_text_layer -- --exact` with a PDF with three pages. | The text of each page is extracted and the page navigation moves between the pages. | automated | NOT RUN — the crate `phocommander-viewer` does not exist yet |
-+| AC-M2-10 | FR-52 | `cargo test -p phocommander-viewer --test syntax_highlighting -- --exact` with a source file in Rust and one in Python. | The output contains the tokens of the language and not a single flat text block. | automated | NOT RUN — the crate `phocommander-viewer` does not exist yet |
-+| AC-M2-11 | FR-67 | `cargo test -p phocommander-ops --test directory_comparison -- --exact` with two directories that differ in content, in date and in size. | The comparison reports exactly the three differences. Each difference names the file and the kind of difference. | automated | NOT RUN — the crate `phocommander-ops` does not exist yet |
-+| AC-M2-12 | FR-70 | `cargo test -p phocommander-ui --test favourites -- --exact`. | A folder favourite is stored and callable from the icon bar and from a keybinding. The application favourite opens the same folder. | automated | NOT RUN — the crate `phocommander-ui` does not exist yet |
-+| AC-M2-13 | FR-71 | `cargo test -p phocommander-ui --test file_drop -- --exact`; add a file to the file drop from two different directories and open the file drop. | Both files are listed in the file drop. The file drop shows the origin directory of each file. The test asserts that both files are present. | automated | NOT RUN — the crate `phocommander-ui` does not exist yet |
-+| AC-M2-14 | FR-73 | `cargo test -p phocommander-ui --test input_line -- --exact`. | A path typed into the input line opens that directory in the active pane. A shell command typed into it is executed and its output appears in the output window. | automated | NOT RUN — the crate `phocommander-ui` does not exist yet |
-+| AC-M2-15 | FR-74 | `cargo test -p phocommander-ui --test command_history -- --exact`. | Ctrl+Down walks through the history of the input line. The output of the last command is visible in the output window. | automated | NOT RUN — the crate `phocommander-ui` does not exist yet |
-+| AC-M2-16 | FR-75 | `cargo run -p phocommander-desktop` on macOS and on Windows; look at the menu. | On macOS the menu sits in the system menu bar and About, Services, Hide and Quit sit in their expected places. On Windows the menu sits in the window. | manual | NOT RUN — no crate exists in the repository yet |
-+| AC-M2-17 | FR-124 | `cargo test -p phocommander-config --test import_export -- --exact`. | An exported configuration file can be imported on another machine and yields the same settings. The imported file passes the schema validation. | automated | NOT RUN — the crate `phocommander-config` does not exist yet |
-+| AC-M2-18 | NFR-29 | `cargo test -p phocommander-ui --test contrast -- --exact`; the test reads the theme colours and computes the contrast ratio. | The ratio of the text colour to the background is at least 4.5:1 in the light and in the dark theme. The ratio of the focus frame to the background is at least 3:1. | automated | NOT RUN — the crate `phocommander-ui` does not exist yet |
-+| AC-M2-19 | NFR-30 | `cargo run -p phocommander-desktop` with the system setting "reduce motion" switched on. | No animation is played. The test of the animation state reports 0 running animations. | manual | NOT RUN — no crate exists in the repository yet |
-+| AC-M2-20 | NFR-31 | `cargo run -p phocommander-desktop` with VoiceOver switched on; navigate the file list with the screen reader. | Every element of the file list is announced with its name and its state. The focus is announced when it moves. | manual | NOT RUN — no crate exists in the repository yet |
-+| AC-M2-21 | NFR-35 | `cargo test -p phocommander-ui --test translations -- --exact`; the test collects the translation keys of the German and the English table. | Both tables contain the same set of keys; the count of missing keys is 0 in both directions. No surface text is a hardcoded string in the code. | automated | NOT RUN — the crate `phocommander-ui` does not exist yet |
++| AC-M2-01 | FR-04 | `cargo run -p phaircommander-desktop`; look at the start window and the menu. | No banner, no recommendation column, no message service and no onboarding tour is shown. The first screen is the two-panel workspace. | manual | NOT RUN — no crate exists in the repository yet |
++| AC-M2-02 | FR-05 | `cargo run -p phaircommander-desktop`; inspect the settings and the search and connection lists. | The settings contain no entry without a use, the search result list contains no sponsored entry, the connection list contains no entry that the user did not create. | manual | NOT RUN — no crate exists in the repository yet |
++| AC-M2-03 | FR-10 | `cargo run -p phaircommander-desktop`; disconnect the mouse and perform a copy, a rename, a view, a panel switch and a quit. | All five operations succeed without any input device other than the keyboard. No operation needs a click. | manual | NOT RUN — no crate exists in the repository yet |
++| AC-M2-04 | FR-12 | `cargo run -p phaircommander-desktop`; type a path into the input line and a pattern into the filter field. | The input line jumps to the typed path and the filter field narrows the list while it is typed. Both work without a mouse. | manual | NOT RUN — no crate exists in the repository yet |
++| AC-M2-05 | FR-16 | `cargo test -p phaircommander-ui --test tabs_keep_their_state -- --exact`. | Two tabs of one pane hold two different paths. Switching between them restores path, sorting and display settings of each tab. | automated | NOT RUN — the crate `phaircommander-ui` does not exist yet |
++| AC-M2-06 | FR-17 | `cargo test -p phaircommander-ui --test tab_move_between_panes -- --exact`. | A tab moved from the left pane to the right pane keeps its path and its sorting. The move is possible with the keyboard. | automated | NOT RUN — the crate `phaircommander-ui` does not exist yet |
++| AC-M2-07 | FR-18 | `cargo test -p phaircommander-ui --test tree_view_persists -- --exact`. | The directory tree can be switched on per pane. Leaving a directory and coming back shows the same view type as before. | automated | NOT RUN — the crate `phaircommander-ui` does not exist yet |
++| AC-M2-08 | FR-19 | `cargo run -p phaircommander-desktop`; switch on the quick view and mark a file. | The content of the marked file is shown in the third area and the file is not opened in the viewer. | manual | NOT RUN — no crate exists in the repository yet |
++| AC-M2-09 | FR-51 | `cargo test -p phaircommander-viewer --test pdf_text_layer -- --exact` with a PDF with three pages. | The text of each page is extracted and the page navigation moves between the pages. | automated | NOT RUN — the crate `phaircommander-viewer` does not exist yet |
++| AC-M2-10 | FR-52 | `cargo test -p phaircommander-viewer --test syntax_highlighting -- --exact` with a source file in Rust and one in Python. | The output contains the tokens of the language and not a single flat text block. | automated | NOT RUN — the crate `phaircommander-viewer` does not exist yet |
++| AC-M2-11 | FR-67 | `cargo test -p phaircommander-ops --test directory_comparison -- --exact` with two directories that differ in content, in date and in size. | The comparison reports exactly the three differences. Each difference names the file and the kind of difference. | automated | NOT RUN — the crate `phaircommander-ops` does not exist yet |
++| AC-M2-12 | FR-70 | `cargo test -p phaircommander-ui --test favourites -- --exact`. | A folder favourite is stored and callable from the icon bar and from a keybinding. The application favourite opens the same folder. | automated | NOT RUN — the crate `phaircommander-ui` does not exist yet |
++| AC-M2-13 | FR-71 | `cargo test -p phaircommander-ui --test file_drop -- --exact`; add a file to the file drop from two different directories and open the file drop. | Both files are listed in the file drop. The file drop shows the origin directory of each file. The test asserts that both files are present. | automated | NOT RUN — the crate `phaircommander-ui` does not exist yet |
++| AC-M2-14 | FR-73 | `cargo test -p phaircommander-ui --test input_line -- --exact`. | A path typed into the input line opens that directory in the active pane. A shell command typed into it is executed and its output appears in the output window. | automated | NOT RUN — the crate `phaircommander-ui` does not exist yet |
++| AC-M2-15 | FR-74 | `cargo test -p phaircommander-ui --test command_history -- --exact`. | Ctrl+Down walks through the history of the input line. The output of the last command is visible in the output window. | automated | NOT RUN — the crate `phaircommander-ui` does not exist yet |
++| AC-M2-16 | FR-75 | `cargo run -p phaircommander-desktop` on macOS and on Windows; look at the menu. | On macOS the menu sits in the system menu bar and About, Services, Hide and Quit sit in their expected places. On Windows the menu sits in the window. | manual | NOT RUN — no crate exists in the repository yet |
++| AC-M2-17 | FR-124 | `cargo test -p phaircommander-config --test import_export -- --exact`. | An exported configuration file can be imported on another machine and yields the same settings. The imported file passes the schema validation. | automated | NOT RUN — the crate `phaircommander-config` does not exist yet |
++| AC-M2-18 | NFR-29 | `cargo test -p phaircommander-ui --test contrast -- --exact`; the test reads the theme colours and computes the contrast ratio. | The ratio of the text colour to the background is at least 4.5:1 in the light and in the dark theme. The ratio of the focus frame to the background is at least 3:1. | automated | NOT RUN — the crate `phaircommander-ui` does not exist yet |
++| AC-M2-19 | NFR-30 | `cargo run -p phaircommander-desktop` with the system setting "reduce motion" switched on. | No animation is played. The test of the animation state reports 0 running animations. | manual | NOT RUN — no crate exists in the repository yet |
++| AC-M2-20 | NFR-31 | `cargo run -p phaircommander-desktop` with VoiceOver switched on; navigate the file list with the screen reader. | Every element of the file list is announced with its name and its state. The focus is announced when it moves. | manual | NOT RUN — no crate exists in the repository yet |
++| AC-M2-21 | NFR-35 | `cargo test -p phaircommander-ui --test translations -- --exact`; the test collects the translation keys of the German and the English table. | Both tables contain the same set of keys; the count of missing keys is 0 in both directions. No surface text is a hardcoded string in the code. | automated | NOT RUN — the crate `phaircommander-ui` does not exist yet |
 +
 +---
 +
@@ -1009,7 +1009,7 @@ index 0000000..3c7dcb4
 --- /dev/null
 +++ b/docs/REQUIREMENTS-IDS.md
 @@ -0,0 +1,373 @@
-+# Requirement catalogue — Phocommander
++# Requirement catalogue — PhairCommander
 +
 +This document decomposes [`docs/REQUIREMENTS.md`](REQUIREMENTS.md) into stable requirement
 +IDs. The specification is the binding source; this catalogue is the index into it.
@@ -1206,7 +1206,7 @@ index 0000000..3c7dcb4
 +| FR-102 | SMB signing is required when the server supports it | Netzwerk- und Cloud-Zugriffe > SMB-Sicherheitsregeln | M6 | Must | automated (integration test) |
 +| FR-103 | SMB transport encryption is preferred and the credentials never lie in the configuration file | Netzwerk- und Cloud-Zugriffe > SMB-Sicherheitsregeln | M6 | Must | automated (integration test) |
 +| FR-104 | A connection attempt against a server that offers only SMB1 or only NTLMv1 fails with an understandable message | Netzwerk- und Cloud-Zugriffe > SMB-Sicherheitsregeln | M6 | Must | automated (integration test) |
-+| FR-105 | Phocommander runs no own intermediary server; every login runs directly between the application and the provider and the refresh token lies in the keychain | Netzwerk- und Cloud-Zugriffe > Cloud-Zugriff | M7 | Must | automated (dependency scan) |
++| FR-105 | PhairCommander runs no own intermediary server; every login runs directly between the application and the provider and the refresh token lies in the keychain | Netzwerk- und Cloud-Zugriffe > Cloud-Zugriff | M7 | Must | automated (dependency scan) |
 +| FR-106 | Credentials lie in the keychain of the operating system; on platforms without a keychain the application falls back to the app sandbox and points out that the data is then not protected by the operating system | Netzwerk- und Cloud-Zugriffe > Verbindungsdaten und Protokollierung | M6 | Must | manual (operational test) |
 +| FR-107 | Connections are managed in a list the user created; connection names, server addresses and user names are personal data and do not appear in the log | Netzwerk- und Cloud-Zugriffe > Verbindungsdaten und Protokollierung | M6 | Must | automated (integration test) |
 +| FR-108 | The log names protocol, timestamp, result and duration, never the server and never the user | Netzwerk- und Cloud-Zugriffe > Verbindungsdaten und Protokollierung | M6 | Must | automated (integration test) |
@@ -1245,7 +1245,7 @@ index 0000000..3c7dcb4
 +| FR-131 | The Android version works in SAF mode without the special permission and offers full access as a clearly marked optional extension | Plattform-Matrix > Android | M4 | Must | manual (operational test) |
 +| FR-132 | Android declares MANAGE_EXTERNAL_STORAGE in the manifest, explains the core functionality and asks the user to enable the permission | Plattform-Matrix > Android | M4 | Must | manual (document review) |
 +| FR-133 | The Windows manifest sets longPathAware and path length errors are phrased understandably | Plattform-Matrix > Windows, Linux und BSD | M3 | Must | automated (integration test) |
-+| FR-134 | The case in which the explorer does not show a file that Phocommander shows is caught and reported understandably | Plattform-Matrix > Windows, Linux und BSD | M3 | Should | manual (operational test) |
++| FR-134 | The case in which the explorer does not show a file that PhairCommander shows is caught and reported understandably | Plattform-Matrix > Windows, Linux und BSD | M3 | Should | manual (operational test) |
 +| FR-135 | Linux and BSD share the code path; Wayland is preferred and X11 is the fallback | Plattform-Matrix > Windows, Linux und BSD | M3 | Must | automated (CI gate) |
 +| FR-136 | The build on FreeBSD and NetBSD is checked in the CI; the functional tests are carried out manually | Plattform-Matrix > Windows, Linux und BSD | M3 | Must | automated (CI gate) |
 +| FR-137 | The TV build declares no touchscreen requirement, sets CATEGORY_LEANBACK_LAUNCHER and carries a 320 by 180 pixel banner | Eingabemodelle und Bedienkontexte > Fire TV und Google TV | M8 | Must | manual (document review) |
@@ -1388,7 +1388,7 @@ index 0000000..bdd5e78
 --- /dev/null
 +++ b/docs/templates/M0-ACCEPTANCE.md
 @@ -0,0 +1,129 @@
-+# M0 Acceptance — Phocommander
++# M0 Acceptance — PhairCommander
 +
 +> Template. Copy this file to `docs/acceptance/M0-ACCEPTANCE.md`, fill every
 +> placeholder in square brackets, and delete this quote block.
@@ -2200,7 +2200,7 @@ index 0000000..33b6793
 +    parser.add_argument(
 +        "--schema",
 +        type=Path,
-+        default=root / "crates" / "phocommander-config" / "src" / "schema.rs",
++        default=root / "crates" / "phaircommander-config" / "src" / "schema.rs",
 +    )
 +    arguments = parser.parse_args()
 +
@@ -2575,7 +2575,7 @@ index 0000000..0b72bed
 @@ -0,0 +1,627 @@
 +# Übergabe — M0: zentrale Konfigurationsdatei und Anforderungskatalog
 +
-+**Rolle:** Product Manager · **Projekt:** Phocommander · **Repository:** `/workspace/phocommander`
++**Rolle:** Product Manager · **Projekt:** PhairCommander · **Repository:** `/workspace/phaircommander`
 +**Datum:** 24.10.2026 · **Bindende Grundlage:** `docs/REQUIREMENTS.md` (Fassung 1.1, 963 Zeilen)
 +**Sprache:** dieses Dokument auf Deutsch, alle Repository-Inhalte auf Englisch
 +
@@ -2654,7 +2654,7 @@ index 0000000..0b72bed
 +
 +Der vollständige Wortlaut der Datei — jede Sektion mit einem Kommentar in Satzform, jeder Schalter mit eigenem Kommentar — liegt in `config/defaults.toml`. Die Datei wurde nicht in dieses Übergabedokument dupliziert, weil sie dort ein lebendes, gepflegtes Artefakt bleiben soll und nicht eine eingefrorene Kopie.
 +
-+**Regeln für `schema_version`:** Die Zahl wird bei inkompatiblen Änderungen erhöht. Beim Start migriert Phocommander eine ältere Datei und legt das Original als `.bak` daneben (FR-123, AC-M0-18). Eine Erhöhung ist nur zulässig, wenn eine Migrationsfunktion existiert — die Migrationsregel selbst ist noch zu entscheiden (offener Punkt 7).
++**Regeln für `schema_version`:** Die Zahl wird bei inkompatiblen Änderungen erhöht. Beim Start migriert PhairCommander eine ältere Datei und legt das Original als `.bak` daneben (FR-123, AC-M0-18). Eine Erhöhung ist nur zulässig, wenn eine Migrationsfunktion existiert — die Migrationsregel selbst ist noch zu entscheiden (offener Punkt 7).
 +
 +---
 +
@@ -2686,7 +2686,7 @@ index 0000000..0b72bed
 +
 +```
 +$ python3 scripts/check-config-schema.py
-+config    : .../phocommander/config
++config    : .../phaircommander/config
 +files     : 7
 +           config/defaults.toml
 +           config/keymap.toml
@@ -2708,13 +2708,13 @@ index 0000000..0b72bed
 +exit code: 0
 +```
 +
-+Der letzte Check vergleicht die Datei feldweise mit dem Rust-Schema in `crates/phocommander-config/src/schema.rs` (das parallel von einem anderen Teammitglied entstanden ist): kein Schlüssel der Datei ist dem Schema unbekannt, und kein Skalarfeld des Schemas fehlt in der Vorlage.
++Der letzte Check vergleicht die Datei feldweise mit dem Rust-Schema in `crates/phaircommander-config/src/schema.rs` (das parallel von einem anderen Teammitglied entstanden ist): kein Schlüssel der Datei ist dem Schema unbekannt, und kein Skalarfeld des Schemas fehlt in der Vorlage.
 +
 +### 3.3 Aktions-ID-Abgleich
 +
 +```
 +$ python3 scripts/check-action-ids.py
-+keymap    : .../phocommander/config/keymap.toml
++keymap    : .../phaircommander/config/keymap.toml
 +actions   : 35 action IDs, 1 surface action
 +bindings  : 34 from the key table of the specification, 1 derived (panel.prev_tab)
 +
@@ -2743,8 +2743,8 @@ index 0000000..0b72bed
 +
 +```
 +$ python3 scripts/check-requirement-ids.py
-+catalogue : .../phocommander/docs/REQUIREMENTS-IDS.md
-+spec      : .../phocommander/docs/REQUIREMENTS.md
++catalogue : .../phaircommander/docs/REQUIREMENTS-IDS.md
++spec      : .../phaircommander/docs/REQUIREMENTS.md
 +rows      : 208 (167 FR, 41 NFR)
 +
 +OK    catalogue is readable and has rows
@@ -2764,10 +2764,10 @@ index 0000000..0b72bed
 +
 +### 3.5 Integrationstest gegen die echte Konfigurationsdatei
 +
-+Der Workspace des Repositorys ließ sich zum Zeitpunkt der Übergabe nicht bauen (`platform/phocommander-platform` fehlt, `crates/phocommander-keymap` hat noch kein Target — beides Arbeit anderer Teammitglieder). Um meine Datei trotzdem gegen das **echte** Rust-Schema zu prüfen, wurde das Crate `phocommander-config` in einem isolierten Workspace unter `/workspace/verify-config` (außerhalb des Repositorys, ohne Eingriff in den Build des Projekts) mit einem Integrationstest versehen, der die echte Datei `config/defaults.toml` von der Platte liest und mit dem strikten Loader parst (`deny_unknown_fields`):
++Der Workspace des Repositorys ließ sich zum Zeitpunkt der Übergabe nicht bauen (`platform/phaircommander-platform` fehlt, `crates/phaircommander-keymap` hat noch kein Target — beides Arbeit anderer Teammitglieder). Um meine Datei trotzdem gegen das **echte** Rust-Schema zu prüfen, wurde das Crate `phaircommander-config` in einem isolierten Workspace unter `/workspace/verify-config` (außerhalb des Repositorys, ohne Eingriff in den Build des Projekts) mit einem Integrationstest versehen, der die echte Datei `config/defaults.toml` von der Platte liest und mit dem strikten Loader parst (`deny_unknown_fields`):
 +
 +```
-+$ cd /workspace/verify-config && cargo test -p phocommander-config --test loads_repository_template
++$ cd /workspace/verify-config && cargo test -p phaircommander-config --test loads_repository_template
 +running 2 tests
 +test palette_references_survive_the_round_trip ... ok
 +test repository_template_loads_with_the_strict_loader ... ok
@@ -2781,7 +2781,7 @@ index 0000000..0b72bed
 +
 +| Gegenstand | Grund | Reproduktion |
 +|---|---|---|
-+| `cargo test --workspace` | Der Workspace lässt sich nicht laden: `platform/phocommander-platform/Cargo.toml` fehlt, `crates/phocommander-keymap/Cargo.toml` hat kein Target. Beides Arbeit anderer Teammitglieder, nicht Teil dieses Auftrags. | `cargo test --workspace` |
++| `cargo test --workspace` | Der Workspace lässt sich nicht laden: `platform/phaircommander-platform/Cargo.toml` fehlt, `crates/phaircommander-keymap/Cargo.toml` hat kein Target. Beides Arbeit anderer Teammitglieder, nicht Teil dieses Auftrags. | `cargo test --workspace` |
 +| `cargo deny check`, `cargo audit`, `cargo fmt --check`, `cargo clippy` | Gleicher Grund — der Workspace lädt nicht. | s.o. |
 +| Alle 131 Abnahmekriterien mit Rust-Bezug | Die genannten Crates existieren noch nicht. Sie stehen in `docs/ACCEPTANCE-CRITERIA.md` mit dem Zusatz `NOT RUN — the crate <name> does not exist yet`. | siehe `docs/ACCEPTANCE-CRITERIA.md` |
 +| Performance-, Speicher- und Pixelmessungen | Keine lauffähige Anwendung vorhanden. | — |
@@ -2789,7 +2789,7 @@ index 0000000..0b72bed
 +
 +### 3.7 Zwei Befunde am parallel entstandenen Keymap-Crate
 +
-+Während der Arbeit sind `crates/phocommander-keymap` und die Integrationstests entstanden. Beide beziehen sich auf **meine** Dateien. Zwei Punkte sind dort offen; beide sind gemessen, nicht vermutet.
++Während der Arbeit sind `crates/phaircommander-keymap` und die Integrationstests entstanden. Beide beziehen sich auf **meine** Dateien. Zwei Punkte sind dort offen; beide sind gemessen, nicht vermutet.
 +
 +**(a) Die Konflikterkennung des Crates kennt die Oberfläche nicht.** Die Spezifikation belegt `F3` mit drei Funktionen auf drei Oberflächen: „F3 im Betrachter sucht weiter, Shift+F3 sucht rückwärts — durchgängig, auch in den Einzelfenstern des Mehrfach-Umbenennungsdialogs, wo F3 und Shift+F3 den Konfliktsprung steuern". Das Crate vergleicht die Bindungen **innerhalb einer Kontexttabelle**, ohne das erste Segment der Aktions-ID als Oberfläche zu werten. Gemessen mit dem Crate selbst (isolierter Workspace, Test `reports_shipped_conflicts`):
 +
@@ -2807,10 +2807,10 @@ index 0000000..0b72bed
 +**(b) `tests/integration/keymap_bindings.rs` parst das Dokument mit der falschen API.** Der Test liest die Datei mit `source.parse::<toml::Value>()`. In `toml` 1.x parst `Value::from_str` einen **Wert**, kein Dokument; das Dokument liest `toml::Table::from_str`. Gemessen mit beiden Dateien des Repositorys:
 +
 +```
-+/workspace/phocommander/config/defaults.toml: toml::Value FAILED: TOML parse error at line 1, column 1
-+/workspace/phocommander/config/defaults.toml: toml::Table ok, 11 top level keys
-+/workspace/phocommander/config/keymap.toml: toml::Value FAILED: TOML parse error at line 1, column 1
-+/workspace/phocommander/config/keymap.toml: toml::Table ok, 1 top level keys
++/workspace/phaircommander/config/defaults.toml: toml::Value FAILED: TOML parse error at line 1, column 1
++/workspace/phaircommander/config/defaults.toml: toml::Table ok, 11 top level keys
++/workspace/phaircommander/config/keymap.toml: toml::Value FAILED: TOML parse error at line 1, column 1
++/workspace/phaircommander/config/keymap.toml: toml::Table ok, 1 top level keys
 +```
 +
 +Der Fehler tritt bei **beiden** Dateien auf, unabhängig vom Inhalt: er ist ein Fehler im Aufruf, nicht in der Datei. Mit `toml::Table` liest der Test meine Datei einwandfrei ein.
@@ -2927,7 +2927,7 @@ index 0000000..0b72bed
 +| FR-102 | SMB signing is required when the server supports it | M6 | Must | automated (integration test) |
 +| FR-103 | SMB transport encryption is preferred and the credentials never lie in the configuration file | M6 | Must | automated (integration test) |
 +| FR-104 | A connection attempt against a server that offers only SMB1 or only NTLMv1 fails with an understandable message | M6 | Must | automated (integration test) |
-+| FR-105 | Phocommander runs no own intermediary server; every login runs directly between the application and the provider and the refresh token lies in the keychain | M7 | Must | automated (dependency scan) |
++| FR-105 | PhairCommander runs no own intermediary server; every login runs directly between the application and the provider and the refresh token lies in the keychain | M7 | Must | automated (dependency scan) |
 +| FR-106 | Credentials lie in the keychain of the operating system; on platforms without a keychain the application falls back to the app sandbox and points out that the data is then not protected by the operating system | M6 | Must | manual (operational test) |
 +| FR-107 | Connections are managed in a list the user created; connection names, server addresses and user names are personal data and do not appear in the log | M6 | Must | automated (integration test) |
 +| FR-108 | The log names protocol, timestamp, result and duration, never the server and never the user | M6 | Must | automated (integration test) |
@@ -2956,7 +2956,7 @@ index 0000000..0b72bed
 +| FR-131 | The Android version works in SAF mode without the special permission and offers full access as a clearly marked optional extension | M4 | Must | manual (operational test) |
 +| FR-132 | Android declares MANAGE_EXTERNAL_STORAGE in the manifest, explains the core functionality and asks the user to enable the permission | M4 | Must | manual (document review) |
 +| FR-133 | The Windows manifest sets longPathAware and path length errors are phrased understandably | M3 | Must | automated (integration test) |
-+| FR-134 | The case in which the explorer does not show a file that Phocommander shows is caught and reported understandably | M3 | Should | manual (operational test) |
++| FR-134 | The case in which the explorer does not show a file that PhairCommander shows is caught and reported understandably | M3 | Should | manual (operational test) |
 +| FR-135 | Linux and BSD share the code path; Wayland is preferred and X11 is the fallback | M3 | Must | automated (CI gate) |
 +| FR-136 | The build on FreeBSD and NetBSD is checked in the CI; the functional tests are carried out manually | M3 | Must | automated (CI gate) |
 +| FR-137 | The TV build declares no touchscreen requirement, sets CATEGORY_LEANBACK_LAUNCHER and carries a 320 by 180 pixel banner | M8 | Must | manual (document review) |
@@ -3076,11 +3076,11 @@ index 0000000..0b72bed
 +```
 +
 +```
-+| AC-M1-14 | FR-31 | `cargo test -p phocommander-core --test rename_rule_order -- --exact`. | The test asserts that the placeholder result is the input of the replace step and that the counter result is the final name. | automated | NOT RUN — the crate `phocommander-core` does not exist yet |
++| AC-M1-14 | FR-31 | `cargo test -p phaircommander-core --test rename_rule_order -- --exact`. | The test asserts that the placeholder result is the input of the replace step and that the counter result is the final name. | automated | NOT RUN — the crate `phaircommander-core` does not exist yet |
 +```
 +
 +```
-+| AC-M2-15 | FR-75 | `cargo run -p phocommander-desktop` on macOS and on Windows; look at the menu. | On macOS the menu sits in the system menu bar and About, Services, Hide and Quit sit in their expected places. On Windows the menu sits in the window. | manual | NOT RUN — no crate exists in the repository yet |
++| AC-M2-15 | FR-75 | `cargo run -p phaircommander-desktop` on macOS and on Windows; look at the menu. | On macOS the menu sits in the system menu bar and About, Services, Hide and Quit sit in their expected places. On Windows the menu sits in the window. | manual | NOT RUN — no crate exists in the repository yet |
 +```
 +
 +### 5.4 Textbaustein für eine Abnahmezeile im Abnahmedokument
@@ -3113,9 +3113,9 @@ index 0000000..0b72bed
 +| W4 | `Systemarchitektur > Crate-Struktur` | Der Verzeichnisbaum führt `config/` **zweimal** auf: einmal mit `defaults.toml` und `keymap.toml`, einmal mit „Vorgaben: defaults.toml, keymap.toml, Vorlagen/". Das `Vorlagen/`-Segment ist die einzige Erwähnung des Vorlagenverzeichnisses in der Spezifikation. | Kein funktionaler Widerspruch. Die Vorlagen liegen unter `config/templates/` und sind damit von der zweiten Baumzeile gedeckt. Reine Redigierempfehlung. |
 +| W5 | `Systemarchitektur > Konfigurationsdatei` | „Der Aktionskatalog liegt in `config/keymap.toml` und wird von der Konfigurationsdatei referenziert" — im Schema der Konfigurationsdatei existiert **kein** Schlüssel, der diese Referenz ausdrückt. Der Abschnitt `[keymap]` enthält nur Overrides einzelner Aktionen. | Die Datei folgt dem Schema der Spezifikation unverändert; der Bezug wird im Kommentar des Abschnitts `[keymap]` in Worten hergestellt. **Owner-Entscheidung nötig** (offener Punkt 7). |
 +| W6 | `Repository- und Dokumentationsorganisation > Ablagestruktur` | Der Doku-Baum kennt `docs/REQUIREMENTS-IDS.md` und `docs/ACCEPTANCE-CRITERIA.md` nicht — sie entstanden mit diesem Auftrag. | `docs/REQUIREMENTS.md` wurde auftragsgemäß nicht verändert. Die Nachtragung in `docs/WHERE_TO_CHANGE.md` und im Baum ist Aufgabe des Documentation Lead (offener Punkt 8). |
-+| W7 | `crates/phocommander-keymap/src/bindings.rs` (fremdes Crate, parallel entstanden) | Die Konflikterkennung vergleicht die Bindungen innerhalb einer Kontexttabelle, ohne die Oberfläche zu werten. `F3` ist auf drei Oberflächen belegt (Panel, Betrachter, Umbenennungsdialog) — das legt die Spezifikation ausdrücklich so fest. Folge: die Datei, die der Spezifikation folgt, wird als widersprüchlich gemeldet (5 Meldungen, gemessen in Abschnitt 3.7). | **Befund am fremden Crate, kein Fehler in der Datei.** Die Erkennung muss nach Oberfläche gruppieren (erstes Segment der Aktions-ID). Zusätzlich ist der eigene Unit-Test des Crates rot, weil die Erkennung einen Eintrag pro Aktion statt pro Taste liefert. |
++| W7 | `crates/phaircommander-keymap/src/bindings.rs` (fremdes Crate, parallel entstanden) | Die Konflikterkennung vergleicht die Bindungen innerhalb einer Kontexttabelle, ohne die Oberfläche zu werten. `F3` ist auf drei Oberflächen belegt (Panel, Betrachter, Umbenennungsdialog) — das legt die Spezifikation ausdrücklich so fest. Folge: die Datei, die der Spezifikation folgt, wird als widersprüchlich gemeldet (5 Meldungen, gemessen in Abschnitt 3.7). | **Befund am fremden Crate, kein Fehler in der Datei.** Die Erkennung muss nach Oberfläche gruppieren (erstes Segment der Aktions-ID). Zusätzlich ist der eigene Unit-Test des Crates rot, weil die Erkennung einen Eintrag pro Aktion statt pro Taste liefert. |
 +| W8 | `tests/integration/keymap_bindings.rs` (fremder Test, parallel entstanden) | Der Test liest die Datei mit `source.parse::<toml::Value>()`. In `toml` 1.x parst `Value::from_str` einen Wert, kein Dokument; beide Dateien des Repositorys scheitern damit (gemessen in Abschnitt 3.7). | **Befund am fremden Test, kein Fehler in der Datei.** `toml::Table::from_str` liest beide Dateien einwandfrei. |
-+| W9 | `crates/phocommander-config/src/values.rs` (fremdes Crate, parallel entstanden) | `Language::default()` ist `De`, das Schema der Spezifikation und `config/defaults.toml` verlangen `"system"`. Der eigene Test des Crates (`values::tests::defaults_match_the_shipped_default_file`) schlägt deshalb fehl: `left: De, right: System`. Ebenso `values::tests::every_value_has_a_unique_spelling`: die Schreibweisen müssen je Enum eindeutig sein, nicht über alle Enums hinweg — „system", „require" und „prefer" kollidieren zu Recht über Enums. | **Befund am fremden Crate, kein Fehler in meiner Datei.** Die Korrektur (`#[default] System` und eine Prüfung je Enum) gehört dem Rust Architect. Nachweis in Abschnitt 3.5 und 7.3. |
++| W9 | `crates/phaircommander-config/src/values.rs` (fremdes Crate, parallel entstanden) | `Language::default()` ist `De`, das Schema der Spezifikation und `config/defaults.toml` verlangen `"system"`. Der eigene Test des Crates (`values::tests::defaults_match_the_shipped_default_file`) schlägt deshalb fehl: `left: De, right: System`. Ebenso `values::tests::every_value_has_a_unique_spelling`: die Schreibweisen müssen je Enum eindeutig sein, nicht über alle Enums hinweg — „system", „require" und „prefer" kollidieren zu Recht über Enums. | **Befund am fremden Crate, kein Fehler in meiner Datei.** Die Korrektur (`#[default] System` und eine Prüfung je Enum) gehört dem Rust Architect. Nachweis in Abschnitt 3.5 und 7.3. |
 +
 +Zur Einordnung: W1 bis W3 sind echte Unstimmigkeiten der Spezifikation, die eine ID-Zuweisung nicht auflösen kann. W4 bis W6 sind redigierbare Lücken ohne Verhaltensfolge. W7, W8 und W9 sind Befunde außerhalb meines Zuständigkeitsbereichs; alle drei betreffen Kisten und Tests, die parallel entstanden sind, und alle drei müssen vor der M0-Abnahme behoben werden, weil sonst ein roter Testlauf im Gate steht. **In keinem der drei Fälle liegt der Fehler in den Dateien dieses Auftrags** — das ist jeweils gemessen, nicht behauptet.
 +
@@ -3148,7 +3148,7 @@ index 0000000..0b72bed
 +|---|---|
 +| Kein Commit, kein Push, kein Tag | Vorgabe des Auftrags. **Hinweis:** Während meiner Arbeit haben andere Teammitglieder zwei Commits erstellt (`b88a27c`, `5af10fb`), die meine Dateien enthalten. Ich habe selbst nichts committet; die Commits gehören nicht mir. |
 +| `docs/REQUIREMENTS.md` nicht verändert | Vorgabe des Auftrags. Alle Widersprüche stehen in Abschnitt 6 und brauchen eine Entscheidung, keine stille Korrektur. |
-+| Kein Rust-Code geschrieben | Nicht Teil dieses Auftrags. Das Crate `phocommander-config` und die Prüfskripte der anderen Teammitglieder sind fremde Arbeit; ich habe sie nur gelesen und meine Datei gegen sie geprüft. |
++| Kein Rust-Code geschrieben | Nicht Teil dieses Auftrags. Das Crate `phaircommander-config` und die Prüfskripte der anderen Teammitglieder sind fremde Arbeit; ich habe sie nur gelesen und meine Datei gegen sie geprüft. |
 +| `docs/WHERE_TO_CHANGE.md` und `README.md` nicht ergänzt | Beide Dateien wurden parallel von anderen Teammitgliedern geändert; eine gleichzeitige Bearbeitung hätte den Konflikt wahrscheinlich gemacht. Der Nachtrag ist als offener Punkt 8 erfasst. |
 +| `docs/KEYMAP.md` nicht geschrieben | Das Dokument existiert bereits (parallel entstanden) und ist mit `config/keymap.toml` konsistent — geprüft, nicht überschrieben. |
 +| Keine Leistungs-, Speicher- oder Pixelmessung | Es gibt keine lauffähige Anwendung. |
@@ -3183,7 +3183,7 @@ index 0000000..0b72bed
 +
 +```bash
 +export PATH=$HOME/.cargo/bin:$PATH
-+cd /workspace/phocommander
++cd /workspace/phaircommander
 +
 +# TOML-Parsing jeder Datei
 +for f in config/defaults.toml config/keymap.toml config/templates/*.toml; do
@@ -3196,7 +3196,7 @@ index 0000000..0b72bed
 +python3 scripts/check-requirement-ids.py
 +
 +# Integrationstest gegen das echte Rust-Schema
-+cd /workspace/verify-config && cargo test -p phocommander-config --test loads_repository_template
++cd /workspace/verify-config && cargo test -p phaircommander-config --test loads_repository_template
 +```
 +
 +**Prüfsummen des Auftrags:** 7/7 Konfigurationsprüfungen, 9/9 Aktions-ID-Prüfungen, 8/8 ID-Konsistenzprüfungen, 7/7 TOML-Dateien gültig, 2/2 Rust-Integrationstests gegen die echte `config/defaults.toml` bestanden, 1/1 unabhängiges Fremdskript (`scripts/check-keymap-consistency.py`) bestanden, 3 Befunde am parallel entstandenen Code gemessen.

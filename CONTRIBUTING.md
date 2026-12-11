@@ -1,6 +1,6 @@
-# Contributing to Phocommander
+# Contributing to PhairCommander
 
-Thank you for looking at Phocommander. This guide describes the path from an idea to a
+Thank you for looking at PhairCommander. This guide describes the path from an idea to a
 merged pull request. It is short — the detailed rules for code, tests and documentation
 live in [`AGENTS.md`](AGENTS.md), and the scope of the project lives in
 [`docs/REQUIREMENTS.md`](docs/REQUIREMENTS.md).
@@ -180,7 +180,7 @@ command, or with "not measured, here is how".
 
 ## 8. Licensing
 
-Phocommander is licensed under `AGPL-3.0-or-later` — see [`LICENSE`](LICENSE) — with the additional
+PhairCommander is licensed under `AGPL-3.0-or-later` — see [`LICENSE`](LICENSE) — with the additional
 permission for the Apple App Store, see
 [`LICENSE-APP-STORE-EXCEPTION.md`](LICENSE-APP-STORE-EXCEPTION.md). A contribution is only
 accepted if it comes under that licence **including** that permission: the permission of

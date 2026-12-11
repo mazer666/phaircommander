@@ -198,7 +198,7 @@ no crate may depend on a sibling crate of the same level. This is checked
 mechanically — a script reads the `Cargo.toml` files and exits with code 1 on a
 violation — so "I only added a small dependency" is not an excuse.
 
-`phocommander-core` stays free of UI dependencies. No windows, no egui, no
+`phaircommander-core` stays free of UI dependencies. No windows, no egui, no
 platform-specific APIs. That is what makes it testable everywhere.
 
 Viewer and archive formats are registered through a trait. A new format is a new

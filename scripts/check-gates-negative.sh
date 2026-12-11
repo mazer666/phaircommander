@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 #
-# Phocommander — negative test of the QA gates.
+# PhairCommander — negative test of the QA gates.
 #
 # WHAT: this script breaks each gate on purpose, shows the gate going red,
 #       restores the state and shows the gate going green again.
@@ -44,7 +44,7 @@
 set -uo pipefail
 
 REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-SCRATCH="$(mktemp -d "${TMPDIR:-/tmp}/phocommander-gate-test-XXXXXX")"
+SCRATCH="$(mktemp -d "${TMPDIR:-/tmp}/phaircommander-gate-test-XXXXXX")"
 failures=0
 gates=0
 WITH_CARGO=1
@@ -140,7 +140,7 @@ make_copy() {
 }
 
 echo "=============================================================="
-echo "Phocommander — negative test of the QA gates"
+echo "PhairCommander — negative test of the QA gates"
 echo "=============================================================="
 echo "repository : $REPO_ROOT"
 echo "scratch    : $SCRATCH"
@@ -254,8 +254,8 @@ echo
 echo "=============================================================="
 echo "Gate 4 — crate boundaries: scripts/check-crate-boundaries.sh"
 echo "=============================================================="
-TARGET_FILE="$REPO_ROOT/crates/phocommander-core/Cargo.toml"
-RESTORE_FILE="$SCRATCH/phocommander-core-Cargo.toml"
+TARGET_FILE="$REPO_ROOT/crates/phaircommander-core/Cargo.toml"
+RESTORE_FILE="$SCRATCH/phaircommander-core-Cargo.toml"
 RESTORE_LOCK="$SCRATCH/Cargo.lock"
 cp "$TARGET_FILE" "$RESTORE_FILE"
 if [ -f "$REPO_ROOT/Cargo.lock" ]; then
@@ -269,7 +269,7 @@ path = Path(sys.argv[1])
 text = path.read_text(encoding="utf-8")
 text = text.replace(
     "[dependencies]",
-    "[dependencies]\nphocommander-keymap = { path = \"../phocommander-keymap\" }",
+    "[dependencies]\nphaircommander-keymap = { path = \"../phaircommander-keymap\" }",
     1,
 )
 path.write_text(text, encoding="utf-8")
@@ -471,11 +471,11 @@ echo "=============================================================="
 echo "Gate 9 — keymap consistency: scripts/check-keymap-consistency.py"
 echo "=============================================================="
 mkdir -p "$SCRATCH/keymap/scripts" "$SCRATCH/keymap/docs" "$SCRATCH/keymap/config"
-mkdir -p "$SCRATCH/keymap/crates/phocommander-ui/src/keymap_view"
+mkdir -p "$SCRATCH/keymap/crates/phaircommander-ui/src/keymap_view"
 cp "$REPO_ROOT/scripts/check-keymap-consistency.py" "$SCRATCH/keymap/scripts/"
 cp "$REPO_ROOT/scripts/generate-keymap-defaults.py" "$SCRATCH/keymap/scripts/"
-cp "$REPO_ROOT/crates/phocommander-ui/src/keymap_view/defaults.rs" \
-   "$SCRATCH/keymap/crates/phocommander-ui/src/keymap_view/"
+cp "$REPO_ROOT/crates/phaircommander-ui/src/keymap_view/defaults.rs" \
+   "$SCRATCH/keymap/crates/phaircommander-ui/src/keymap_view/"
 cp "$REPO_ROOT/docs/REQUIREMENTS.md" "$REPO_ROOT/docs/KEYMAP.md" "$SCRATCH/keymap/docs/"
 cp "$REPO_ROOT/config/keymap.toml" "$SCRATCH/keymap/config/"
 echo "9.1 negative run (the binding of the copy action does not match the key table of the specification):"
@@ -501,7 +501,7 @@ report "the gate is green on the keymap of the repository" 0 "$positive"
 echo
 
 echo "9.3 negative run (the defaults of the code do not match the file):"
-python3 - "$SCRATCH/keymap/crates/phocommander-ui/src/keymap_view/defaults.rs" <<'PYTHON'
+python3 - "$SCRATCH/keymap/crates/phaircommander-ui/src/keymap_view/defaults.rs" <<'PYTHON'
 import sys
 from pathlib import Path
 path = Path(sys.argv[1])
@@ -519,8 +519,8 @@ show "DEVIATION|^RESULT|defaults of the code" "$SCRATCH/keymap-defaults-negative
 report "the gate is red when the defaults of the code do not match the file" 1 "$negative"
 echo
 echo "9.4 positive run (the defaults of the repository):"
-cp "$REPO_ROOT/crates/phocommander-ui/src/keymap_view/defaults.rs" \
-   "$SCRATCH/keymap/crates/phocommander-ui/src/keymap_view/defaults.rs"
+cp "$REPO_ROOT/crates/phaircommander-ui/src/keymap_view/defaults.rs" \
+   "$SCRATCH/keymap/crates/phaircommander-ui/src/keymap_view/defaults.rs"
 python3 "$SCRATCH/keymap/scripts/check-keymap-consistency.py" > "$SCRATCH/keymap-defaults-positive.log" 2>&1
 positive=$?
 show "^RESULT" "$SCRATCH/keymap-defaults-positive.log"
@@ -576,7 +576,7 @@ if [ "$WITH_CARGO" -eq 0 ]; then
 fi
 
 COPY="$(make_copy)"
-COPY_FILE="$COPY/crates/phocommander-core/src/checksum.rs"
+COPY_FILE="$COPY/crates/phaircommander-core/src/checksum.rs"
 cp "$COPY_FILE" "$SCRATCH/checksum.rs"
 
 echo "=============================================================="
@@ -630,14 +630,14 @@ PYTHON
 #       not prove that every crate of the workspace is free of lints, and
 #       the lint of the whole workspace does not fit into the memory of the
 #       sandbox beside the build that the script itself makes.
-(cd "$COPY" && "$REPO/scripts/cargo.sh" clippy -p phocommander-core --all-targets --locked -- -D warnings < /dev/null) > "$SCRATCH/clippy-negative.log" 2>&1
+(cd "$COPY" && "$REPO/scripts/cargo.sh" clippy -p phaircommander-core --all-targets --locked -- -D warnings < /dev/null) > "$SCRATCH/clippy-negative.log" 2>&1
 negative=$?
 show "len_zero|^error" "$SCRATCH/clippy-negative.log"
 report "the gate is red on a lint of clippy" "nonzero" "$negative"
 echo
 cp "$SCRATCH/checksum.rs" "$COPY_FILE"
 echo "12.2 positive run (the lint is removed again):"
-(cd "$COPY" && "$REPO/scripts/cargo.sh" clippy -p phocommander-core --all-targets --locked -- -D warnings < /dev/null) > "$SCRATCH/clippy-positive.log" 2>&1
+(cd "$COPY" && "$REPO/scripts/cargo.sh" clippy -p phaircommander-core --all-targets --locked -- -D warnings < /dev/null) > "$SCRATCH/clippy-positive.log" 2>&1
 positive=$?
 show "len_zero|^error" "$SCRATCH/clippy-positive.log"
 report "the gate is green again" 0 "$positive"
@@ -671,14 +671,14 @@ PYTHON
 #       red — it does not prove that every crate of the workspace compiles,
 #       and the whole workspace does not fit into the memory of the sandbox
 #       beside the build that the script itself makes.
-(cd "$COPY" && "$REPO/scripts/cargo.sh" test -p phocommander-integration-tests --test config_defaults --locked < /dev/null) > "$SCRATCH/test-negative.log" 2>&1
+(cd "$COPY" && "$REPO/scripts/cargo.sh" test -p phaircommander-integration-tests --test config_defaults --locked < /dev/null) > "$SCRATCH/test-negative.log" 2>&1
 negative=$?
 show "the QA gate probe fails on purpose|test result: FAILED|^error" "$SCRATCH/test-negative.log"
 report "the gate is red when a test fails" "nonzero" "$negative"
 echo
 cp "$SCRATCH/config_defaults.rs" "$TEST_FILE"
 echo "13.2 positive run (the test is repaired):"
-(cd "$COPY" && "$REPO/scripts/cargo.sh" test -p phocommander-integration-tests --test config_defaults --locked < /dev/null) > "$SCRATCH/test-positive.log" 2>&1
+(cd "$COPY" && "$REPO/scripts/cargo.sh" test -p phaircommander-integration-tests --test config_defaults --locked < /dev/null) > "$SCRATCH/test-positive.log" 2>&1
 positive=$?
 show "test result: ok|^error|failed to run" "$SCRATCH/test-positive.log"
 report "the gate is green again" 0 "$positive"
@@ -696,7 +696,7 @@ edition = "2024"
 license = "GPL-3.0-only"
 TOML
 echo "//! A probe that carries a copyleft licence." > "$SCRATCH/copyleft/src/lib.rs"
-CORE_MANIFEST="$COPY/crates/phocommander-core/Cargo.toml"
+CORE_MANIFEST="$COPY/crates/phaircommander-core/Cargo.toml"
 cp "$CORE_MANIFEST" "$SCRATCH/core-Cargo.toml"
 cp "$COPY/Cargo.lock" "$SCRATCH/copy-Cargo.lock"
 echo "14.1 negative run (a copyleft dependency enters the dependency graph):"
@@ -741,9 +741,9 @@ echo "=============================================================="
 echo "Gate 16 — localisation: scripts/check-i18n-keys.py"
 echo "=============================================================="
 echo "16.1 negative run (a key is missing in the French catalogue):"
-cp "$COPY/crates/phocommander-i18n/locales/fr/panel.ftl" "$SCRATCH/fr-panel.ftl"
-printf '\n# The key that is missing for the test.\n' >> "$COPY/crates/phocommander-i18n/locales/fr/panel.ftl"
-python3 - "$COPY/crates/phocommander-i18n/locales/fr/panel.ftl" <<'PYTHON'
+cp "$COPY/crates/phaircommander-i18n/locales/fr/panel.ftl" "$SCRATCH/fr-panel.ftl"
+printf '\n# The key that is missing for the test.\n' >> "$COPY/crates/phaircommander-i18n/locales/fr/panel.ftl"
+python3 - "$COPY/crates/phaircommander-i18n/locales/fr/panel.ftl" <<'PYTHON'
 import sys, pathlib
 path = pathlib.Path(sys.argv[1])
 text = path.read_text(encoding="utf-8")
@@ -759,7 +759,7 @@ negative=$?
 show "fr|missing|FAIL" "$SCRATCH/i18n-keys-negative.log"
 report "the gate is red on a missing translation" "nonzero" "$negative"
 echo
-cp "$SCRATCH/fr-panel.ftl" "$COPY/crates/phocommander-i18n/locales/fr/panel.ftl"
+cp "$SCRATCH/fr-panel.ftl" "$COPY/crates/phaircommander-i18n/locales/fr/panel.ftl"
 echo "16.2 positive run (the catalogues are complete again):"
 (cd "$COPY" && python3 scripts/check-i18n-keys.py) > "$SCRATCH/i18n-keys-positive.log" 2>&1
 positive=$?
@@ -771,8 +771,8 @@ echo "=============================================================="
 echo "Gate 17 — hardcoded texts: scripts/check-i18n-hardcoded.py"
 echo "=============================================================="
 echo "17.1 negative run (a text is written down in the source):"
-cp "$COPY/crates/phocommander-ui/src/preview.rs" "$SCRATCH/preview.rs"
-python3 - "$COPY/crates/phocommander-ui/src/preview.rs" <<'PYTHON'
+cp "$COPY/crates/phaircommander-ui/src/preview.rs" "$SCRATCH/preview.rs"
+python3 - "$COPY/crates/phaircommander-ui/src/preview.rs" <<'PYTHON'
 import sys, pathlib
 path = pathlib.Path(sys.argv[1])
 text = path.read_text(encoding="utf-8")
@@ -801,7 +801,7 @@ negative=$?
 show "Visible texts|FAIL" "$SCRATCH/i18n-hardcoded-negative.log"
 report "the gate is red on a text that is written down in the source" "nonzero" "$negative"
 echo
-cp "$SCRATCH/preview.rs" "$COPY/crates/phocommander-ui/src/preview.rs"
+cp "$SCRATCH/preview.rs" "$COPY/crates/phaircommander-ui/src/preview.rs"
 echo "17.2 positive run (the text is removed again):"
 (cd "$COPY" && python3 scripts/check-i18n-hardcoded.py) > "$SCRATCH/i18n-hardcoded-positive.log" 2>&1
 positive=$?
@@ -843,9 +843,9 @@ echo "=============================================================="
 echo "Gate 19 — the commands of the surface: scripts/check-commands.py"
 echo "=============================================================="
 echo "19.1 negative run (a command is produced and never carried out):"
-cp "$COPY/apps/phocommander-desktop/src/execute/mod.rs" "$SCRATCH/execute-mod.rs"
-cp "$COPY/apps/phocommander-desktop/src/desktop.rs" "$SCRATCH/desktop.rs"
-python3 - "$COPY/apps/phocommander-desktop/src/execute/mod.rs" "$COPY/apps/phocommander-desktop/src/desktop.rs" <<'PYTHON'
+cp "$COPY/apps/phaircommander-desktop/src/execute/mod.rs" "$SCRATCH/execute-mod.rs"
+cp "$COPY/apps/phaircommander-desktop/src/desktop.rs" "$SCRATCH/desktop.rs"
+python3 - "$COPY/apps/phaircommander-desktop/src/execute/mod.rs" "$COPY/apps/phaircommander-desktop/src/desktop.rs" <<'PYTHON'
 import sys, pathlib
 # Der Zweig, der den Befehl traegt, wird entfernt — der Befehl wird
 # erzeugt, und niemand fuehrt ihn aus. Das gilt fuer beide Orte, die
@@ -875,8 +875,8 @@ negative=$?
 show "FEHLER|RESULT" "$SCRATCH/commands-negative.log"
 report "the gate is red when a command leads nowhere" 1 "$negative"
 echo
-cp "$SCRATCH/execute-mod.rs" "$COPY/apps/phocommander-desktop/src/execute/mod.rs"
-cp "$SCRATCH/desktop.rs" "$COPY/apps/phocommander-desktop/src/desktop.rs"
+cp "$SCRATCH/execute-mod.rs" "$COPY/apps/phaircommander-desktop/src/execute/mod.rs"
+cp "$SCRATCH/desktop.rs" "$COPY/apps/phaircommander-desktop/src/desktop.rs"
 echo "19.2 positive run (the command is carried out again):"
 (cd "$COPY" && python3 scripts/check-commands.py) > "$SCRATCH/commands-positive.log" 2>&1
 positive=$?
@@ -887,8 +887,8 @@ echo
 echo "Gate 20 — the functions that nobody calls: scripts/check-dead-code.py"
 echo "=============================================================="
 echo "20.1 negative run (a function is called nowhere):"
-cp "$COPY/crates/phocommander-ui/src/app.rs" "$SCRATCH/app.rs"
-python3 - "$COPY/crates/phocommander-ui/src/app.rs" <<'PYTHON'
+cp "$COPY/crates/phaircommander-ui/src/app.rs" "$SCRATCH/app.rs"
+python3 - "$COPY/crates/phaircommander-ui/src/app.rs" <<'PYTHON'
 import sys, pathlib
 path = pathlib.Path(sys.argv[1])
 text = path.read_text(encoding="utf-8")
@@ -903,7 +903,7 @@ negative=$?
 show "FRAGE|RESULT" "$SCRATCH/dead-code-negative.log"
 report "the gate is red when a function is called nowhere" 1 "$negative"
 echo
-cp "$SCRATCH/app.rs" "$COPY/crates/phocommander-ui/src/app.rs"
+cp "$SCRATCH/app.rs" "$COPY/crates/phaircommander-ui/src/app.rs"
 echo "20.2 positive run (the function is called again):"
 (cd "$COPY" && python3 scripts/check-dead-code.py) > "$SCRATCH/dead-code-positive.log" 2>&1
 positive=$?

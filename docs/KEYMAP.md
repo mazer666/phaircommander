@@ -1,6 +1,6 @@
 # Keymap — the complete binding reference
 
-Phocommander is operated in five input contexts. **The binding is to actions, not to
+PhairCommander is operated in five input contexts. **The binding is to actions, not to
 devices**: every operable function has a stable action ID, the input layer translates
 a key press, a click, a swipe or a controller trigger into that ID, and the interface
 never asks where the input came from.
@@ -116,9 +116,9 @@ platform's configuration directory:
 
 | Platform | Location |
 |---|---|
-| macOS | `~/Library/Application Support/Phocommander/keymap.toml` |
-| Windows | `%APPDATA%\Phocommander\keymap.toml` |
-| Linux, BSD | `$XDG_CONFIG_HOME/phocommander/keymap.toml` (by default `~/.config/phocommander/keymap.toml`) |
+| macOS | `~/Library/Application Support/PhairCommander/keymap.toml` |
+| Windows | `%APPDATA%\PhairCommander\keymap.toml` |
+| Linux, BSD | `$XDG_CONFIG_HOME/phaircommander/keymap.toml` (by default `~/.config/phaircommander/keymap.toml`) |
 | Android, iPadOS | The application sandbox of the app |
 
 ### Override a single binding in the central configuration file
@@ -191,7 +191,7 @@ context = "auto"
   belongs in the action palette there, or it is not available on a remote control.
 - Changing a binding means changing three places in the same commit:
   `config/keymap.toml`, this document, and — if the action itself is new — the
-  action catalogue in `crates/phocommander-keymap/`.
+  action catalogue in `crates/phaircommander-keymap/`.
 
 ---
 

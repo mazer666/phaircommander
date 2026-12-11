@@ -1,8 +1,8 @@
-# cargo-deny configuration for Phocommander.
+# cargo-deny configuration for PhairCommander.
 #
 # WHAT: the licence, advisory, duplicate-version and source rules that every
 #       dependency of this project has to pass.
-# WHY: Phocommander is distributed under "AGPL-3.0-or-later" with the
+# WHY: PhairCommander is distributed under "AGPL-3.0-or-later" with the
 #      additional permission of section 7 for the Apple App Store, and must
 #      stay buildable and redistributable (ADR-0007). The tool version is pinned because
 #      cargo-deny interprets the very same file differently depending on its

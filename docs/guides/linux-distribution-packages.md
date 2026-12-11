@@ -10,7 +10,7 @@ build one.
 | Family | The package of the distribution | The tool that builds it | The command |
 |---|---|---|---|
 | Debian, Ubuntu | `deb` | `dpkg-buildpackage` with the `dh` build system of debhelper | `dpkg-buildpackage -b -us -uc` |
-| Fedora, RHEL, openSUSE | `rpm` | `rpmbuild` | `rpmbuild -ba phocommander.spec` |
+| Fedora, RHEL, openSUSE | `rpm` | `rpmbuild` | `rpmbuild -ba phaircommander.spec` |
 | Arch | `pacman` package | `makepkg` | `makepkg -si` |
 | Alpine | `apk` | `abuild` | `abuild -r` |
 
@@ -27,9 +27,9 @@ needs exactly these:
 | File | What it is |
 |---|---|
 | The archive of the sources | The repository at the tag of the release, with `Cargo.lock`. |
-| `assets/io.github.mazer666.phocommander.desktop` | The desktop entry. |
-| `assets/phocommander.svg`, `assets/phocommander.png` | The icon. |
-| `assets/io.github.mazer666.phocommander.metainfo.xml` | The description for the software centre. |
+| `assets/io.github.mazer666.phaircommander.desktop` | The desktop entry. |
+| `assets/phaircommander.svg`, `assets/phaircommander.png` | The icon. |
+| `assets/io.github.mazer666.phaircommander.metainfo.xml` | The description for the software centre. |
 | `LICENSE-MIT`, `LICENSE-APACHE` | The licences, `MIT OR Apache-2.0`. |
 | The sum of the archive | The checksum that the package manager of the distribution checks. |
 
@@ -41,11 +41,11 @@ sources of the release. The project does not hand over a binary that was built s
 Every distribution installs the same files:
 
 ```text
-/usr/bin/phocommander-desktop
-/usr/share/applications/io.github.mazer666.phocommander.desktop
-/usr/share/icons/hicolor/scalable/apps/io.github.mazer666.phocommander.svg
-/usr/share/icons/hicolor/512x512/apps/io.github.mazer666.phocommander.png
-/usr/share/doc/phocommander/README.md        (the name of the distribution)
+/usr/bin/phaircommander-desktop
+/usr/share/applications/io.github.mazer666.phaircommander.desktop
+/usr/share/icons/hicolor/scalable/apps/io.github.mazer666.phaircommander.svg
+/usr/share/icons/hicolor/512x512/apps/io.github.mazer666.phaircommander.png
+/usr/share/doc/phaircommander/README.md        (the name of the distribution)
 ```
 
 And installs nothing else:
@@ -54,14 +54,14 @@ And installs nothing else:
 |---|---|
 | No service, no daemon, no socket for the system | The program is a program that the user starts. Nothing starts when the user logs in. |
 | No autostart entry in `~/.config/autostart` or in `/etc/xdg/autostart` | The program does not start itself. |
-| No file in `/etc` | The configuration belongs to the user and lives in `~/.config/phocommander`. |
+| No file in `/etc` | The configuration belongs to the user and lives in `~/.config/phaircommander`. |
 | No policy of polkit, no helper with higher rights | The program never asks for administrator rights. |
 | No update service | An update is a download that the user starts (FR-02). |
 | No telemetry client | Nothing is collected (FR-03). |
 
 Because there is no service and no autostart entry, the removal of the package is complete:
 the package manager removes the files, and the configuration of the user stays in
-`~/.config/phocommander` — it is the data of the user and not part of the package.
+`~/.config/phaircommander` — it is the data of the user and not part of the package.
 
 ## The recipes
 
@@ -81,20 +81,20 @@ debian/install
 `debian/control`:
 
 ```text
-Source: phocommander
+Source: phaircommander
 Section: utils
 Priority: optional
-Maintainer: Phocommander <packages@phocommander.invalid>
+Maintainer: PhairCommander <packages@phaircommander.invalid>
 Build-Depends: debhelper-compat (= 13), cargo, rustc
 Standards-Version: 4.6.2
-Homepage: https://github.com/mazer666/phocommander
+Homepage: https://github.com/mazer666/phaircommander
 Rules-Requires-Root: no
 
-Package: phocommander
+Package: phaircommander
 Architecture: any
 Depends: ${shlibs:Depends}, ${misc:Depends}
 Description: Two-pane file manager with a built-in viewer
- Phocommander shows two directory panels side by side and works on them:
+ PhairCommander shows two directory panels side by side and works on them:
  copying, moving, renaming and deleting files. The viewer for images, texts
  and archives is part of the program.
  .
@@ -114,31 +114,31 @@ Description: Two-pane file manager with a built-in viewer
 `debian/install`:
 
 ```text
-target/release/phocommander-desktop usr/bin
-assets/io.github.mazer666.phocommander.desktop usr/share/applications
-assets/phocommander.svg usr/share/icons/hicolor/scalable/apps
-assets/phocommander.png usr/share/icons/hicolor/512x512/apps
+target/release/phaircommander-desktop usr/bin
+assets/io.github.mazer666.phaircommander.desktop usr/share/applications
+assets/phaircommander.svg usr/share/icons/hicolor/scalable/apps
+assets/phaircommander.png usr/share/icons/hicolor/512x512/apps
 ```
 
 The build and the installation:
 
 ```bash
 dpkg-buildpackage -b -us -uc
-sudo apt install ./phocommander_0.1.0-1_amd64.deb
-sudo apt remove phocommander
+sudo apt install ./phaircommander_0.1.0-1_amd64.deb
+sudo apt remove phaircommander
 ```
 
 ### Fedora, RHEL and openSUSE
 
-`phocommander.spec`:
+`phaircommander.spec`:
 
 ```spec
-Name:           phocommander
+Name:           phaircommander
 Version:        0.1.0
 Release:        1%{?dist}
 Summary:        Two-pane file manager with a built-in viewer
 License:        MIT OR Apache-2.0
-URL:            https://github.com/mazer666/phocommander
+URL:            https://github.com/mazer666/phaircommander
 Source0:        %{name}-%{version}.tar.gz
 
 BuildRequires:  cargo
@@ -146,7 +146,7 @@ BuildRequires:  rust
 BuildRequires:  desktop-file-utils
 
 %description
-Phocommander shows two directory panels side by side and works on them:
+PhairCommander shows two directory panels side by side and works on them:
 copying, moving, renaming and deleting files. The viewer for images, texts
 and archives is part of the program.
 
@@ -160,18 +160,18 @@ collects nothing.
 cargo build --release --locked
 
 %install
-install -Dm755 target/release/phocommander-desktop %{buildroot}%{_bindir}/phocommander-desktop
-install -Dm644 assets/io.github.mazer666.phocommander.desktop %{buildroot}%{_datadir}/applications/io.github.mazer666.phocommander.desktop
-install -Dm644 assets/phocommander.svg %{buildroot}%{_datadir}/icons/hicolor/scalable/apps/io.github.mazer666.phocommander.svg
-install -Dm644 assets/phocommander.png %{buildroot}%{_datadir}/icons/hicolor/512x512/apps/io.github.mazer666.phocommander.png
+install -Dm755 target/release/phaircommander-desktop %{buildroot}%{_bindir}/phaircommander-desktop
+install -Dm644 assets/io.github.mazer666.phaircommander.desktop %{buildroot}%{_datadir}/applications/io.github.mazer666.phaircommander.desktop
+install -Dm644 assets/phaircommander.svg %{buildroot}%{_datadir}/icons/hicolor/scalable/apps/io.github.mazer666.phaircommander.svg
+install -Dm644 assets/phaircommander.png %{buildroot}%{_datadir}/icons/hicolor/512x512/apps/io.github.mazer666.phaircommander.png
 
 %files
 %license LICENSE-MIT LICENSE-APACHE
 %doc README.md
-%{_bindir}/phocommander-desktop
-%{_datadir}/applications/io.github.mazer666.phocommander.desktop
-%{_datadir}/icons/hicolor/scalable/apps/io.github.mazer666.phocommander.svg
-%{_datadir}/icons/hicolor/512x512/apps/io.github.mazer666.phocommander.png
+%{_bindir}/phaircommander-desktop
+%{_datadir}/applications/io.github.mazer666.phaircommander.desktop
+%{_datadir}/icons/hicolor/scalable/apps/io.github.mazer666.phaircommander.svg
+%{_datadir}/icons/hicolor/512x512/apps/io.github.mazer666.phaircommander.png
 
 %changelog
 ```
@@ -179,9 +179,9 @@ install -Dm644 assets/phocommander.png %{buildroot}%{_datadir}/icons/hicolor/512
 The build and the installation:
 
 ```bash
-rpmbuild -ba phocommander.spec
-sudo dnf install phocommander-0.1.0-1.fc*.rpm
-sudo dnf remove phocommander
+rpmbuild -ba phaircommander.spec
+sudo dnf install phaircommander-0.1.0-1.fc*.rpm
+sudo dnf remove phaircommander
 ```
 
 ### Arch
@@ -189,16 +189,16 @@ sudo dnf remove phocommander
 `PKGBUILD`:
 
 ```bash
-pkgname=phocommander
+pkgname=phaircommander
 pkgver=0.1.0
 pkgrel=1
 pkgdesc="Two-pane file manager with a built-in viewer"
 arch=('x86_64' 'aarch64')
-url="https://github.com/mazer666/phocommander"
+url="https://github.com/mazer666/phaircommander"
 license=('MIT' 'Apache')
 depends=('xorg-server')
 makedepends=('cargo' 'rust')
-source=("https://github.com/mazer666/phocommander/archive/v$pkgver.tar.gz")
+source=("https://github.com/mazer666/phaircommander/archive/v$pkgver.tar.gz")
 sha256sums=('...')
 
 build() {
@@ -206,10 +206,10 @@ build() {
 }
 
 package() {
-	install -Dm755 target/release/phocommander-desktop "$pkgdir/usr/bin/phocommander-desktop"
-	install -Dm644 assets/io.github.mazer666.phocommander.desktop "$pkgdir/usr/share/applications/io.github.mazer666.phocommander.desktop"
-	install -Dm644 assets/phocommander.svg "$pkgdir/usr/share/icons/hicolor/scalable/apps/io.github.mazer666.phocommander.svg"
-	install -Dm644 assets/phocommander.png "$pkgdir/usr/share/icons/hicolor/512x512/apps/io.github.mazer666.phocommander.png"
+	install -Dm755 target/release/phaircommander-desktop "$pkgdir/usr/bin/phaircommander-desktop"
+	install -Dm644 assets/io.github.mazer666.phaircommander.desktop "$pkgdir/usr/share/applications/io.github.mazer666.phaircommander.desktop"
+	install -Dm644 assets/phaircommander.svg "$pkgdir/usr/share/icons/hicolor/scalable/apps/io.github.mazer666.phaircommander.svg"
+	install -Dm644 assets/phaircommander.png "$pkgdir/usr/share/icons/hicolor/512x512/apps/io.github.mazer666.phaircommander.png"
 }
 ```
 
@@ -217,7 +217,7 @@ The build and the installation:
 
 ```bash
 makepkg -si
-sudo pacman -R phocommander
+sudo pacman -R phaircommander
 ```
 
 ### Alpine
@@ -225,12 +225,12 @@ sudo pacman -R phocommander
 `APKBUILD`:
 
 ```bash
-pkgname=phocommander
+pkgname=phaircommander
 pkgver=0.1.0
 pkgrel=0
 pkgdesc="Two-pane file manager with a built-in viewer"
 arch="x86_64 aarch64"
-url="https://github.com/mazer666/phocommander"
+url="https://github.com/mazer666/phaircommander"
 license="MIT Apache-2.0"
 depends="rust cargo"
 makedepends=""
@@ -240,10 +240,10 @@ build() {
 }
 
 package() {
-	install -Dm755 target/release/phocommander-desktop "$pkgdir/usr/bin/phocommander-desktop"
-	install -Dm644 assets/io.github.mazer666.phocommander.desktop "$pkgdir/usr/share/applications/io.github.mazer666.phocommander.desktop"
-	install -Dm644 assets/phocommander.svg "$pkgdir/usr/share/icons/hicolor/scalable/apps/io.github.mazer666.phocommander.svg"
-	install -Dm644 assets/phocommander.png "$pkgdir/usr/share/icons/hicolor/512x512/apps/io.github.mazer666.phocommander.png"
+	install -Dm755 target/release/phaircommander-desktop "$pkgdir/usr/bin/phaircommander-desktop"
+	install -Dm644 assets/io.github.mazer666.phaircommander.desktop "$pkgdir/usr/share/applications/io.github.mazer666.phaircommander.desktop"
+	install -Dm644 assets/phaircommander.svg "$pkgdir/usr/share/icons/hicolor/scalable/apps/io.github.mazer666.phaircommander.svg"
+	install -Dm644 assets/phaircommander.png "$pkgdir/usr/share/icons/hicolor/512x512/apps/io.github.mazer666.phaircommander.png"
 }
 ```
 
@@ -251,8 +251,8 @@ The build and the installation:
 
 ```bash
 abuild -r
-sudo apk add ./phocommander-0.1.0-r0.apk
-sudo apk del phocommander
+sudo apk add ./phaircommander-0.1.0-r0.apk
+sudo apk del phaircommander
 ```
 
 ## The signature
@@ -266,7 +266,7 @@ What the project publishes beside the sources is the checksum of the archive. It
 provenance of the release that the distributor builds from:
 
 ```bash
-sha256sum phocommander-0.1.0.tar.gz
+sha256sum phaircommander-0.1.0.tar.gz
 ```
 
 A distributor who builds a package from the release verifies that sum before the build, and the

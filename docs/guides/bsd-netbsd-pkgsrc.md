@@ -1,4 +1,4 @@
-# The package of Phocommander for NetBSD
+# The package of PhairCommander for NetBSD
 
 The program is installed on NetBSD by a package of the pkgsrc tree — the same tree that builds
 the packages of NetBSD itself. The package is a directory with a `Makefile`, a `distinfo`, a
@@ -11,7 +11,7 @@ project of its own.
 ## The place of the package in the tree
 
 ```text
-graphics/phocommander/
+graphics/phaircommander/
 ├── Makefile            the build of the package
 ├── cargo-depends.mk    the list of the crates of the program
 ├── distinfo            the names and the sums of the fetched files
@@ -26,14 +26,14 @@ question.
 ## The Makefile
 
 ```make
-DISTNAME=	phocommander-0.1.0
+DISTNAME=	phaircommander-0.1.0
 CATEGORIES=	graphics
 MASTER_SITES=	${MASTER_SITE_GITHUB:=mazer666/}
-GITHUB_PROJECT=	phocommander
+GITHUB_PROJECT=	phaircommander
 GITHUB_TAG=	v${PKGVERSION_NOREV}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	https://github.com/mazer666/phocommander
+HOMEPAGE=	https://github.com/mazer666/phaircommander
 COMMENT=	Two-pane file manager with a built-in viewer
 LICENSE=	mit apache-2.0
 
@@ -55,16 +55,16 @@ INSTALLATION_DIRS=	bin share/applications share/metainfo \
 # installs it. The package installs the files itself, because the desktop
 # entry, the icon and the description belong to the program as well.
 do-install:
-	${INSTALL_PROGRAM} ${WRKSRC}/target/release/phocommander-desktop \
-		${DESTDIR}${PREFIX}/bin/phocommander-desktop
-	${INSTALL_DATA} ${WRKSRC}/assets/io.github.mazer666.phocommander.desktop \
+	${INSTALL_PROGRAM} ${WRKSRC}/target/release/phaircommander-desktop \
+		${DESTDIR}${PREFIX}/bin/phaircommander-desktop
+	${INSTALL_DATA} ${WRKSRC}/assets/io.github.mazer666.phaircommander.desktop \
 		${DESTDIR}${PREFIX}/share/applications
-	${INSTALL_DATA} ${WRKSRC}/assets/io.github.mazer666.phocommander.metainfo.xml \
+	${INSTALL_DATA} ${WRKSRC}/assets/io.github.mazer666.phaircommander.metainfo.xml \
 		${DESTDIR}${PREFIX}/share/metainfo
-	${INSTALL_DATA} ${WRKSRC}/assets/phocommander.svg \
-		${DESTDIR}${PREFIX}/share/icons/hicolor/scalable/apps/io.github.mazer666.phocommander.svg
-	${INSTALL_DATA} ${WRKSRC}/assets/phocommander.png \
-		${DESTDIR}${PREFIX}/share/icons/hicolor/512x512/apps/io.github.mazer666.phocommander.png
+	${INSTALL_DATA} ${WRKSRC}/assets/phaircommander.svg \
+		${DESTDIR}${PREFIX}/share/icons/hicolor/scalable/apps/io.github.mazer666.phaircommander.svg
+	${INSTALL_DATA} ${WRKSRC}/assets/phaircommander.png \
+		${DESTDIR}${PREFIX}/share/icons/hicolor/512x512/apps/io.github.mazer666.phaircommander.png
 
 .include "../../lang/rust/cargo.mk"
 .include "../../mk/bsd.pkg.mk"
@@ -78,7 +78,7 @@ The list of the crates is not written by hand. The tree writes it from the `Carg
 program:
 
 ```bash
-cd /usr/pkgsrc/graphics/phocommander
+cd /usr/pkgsrc/graphics/phaircommander
 make extract
 make print-cargo-depends > cargo-depends.mk
 ```
@@ -102,7 +102,7 @@ make makesum
 `DESCR` — the description that `pkg_search` and the software centre of the system show:
 
 ```text
-Phocommander is a two-pane file manager: two directory panels side by side, and
+PhairCommander is a two-pane file manager: two directory panels side by side, and
 the operations that work on them — copying, moving, renaming, deleting. The
 viewer for images, texts and archives is part of the program.
 
@@ -113,11 +113,11 @@ nothing.
 `PLIST` — the list of the files that the package installs:
 
 ```text
-bin/phocommander-desktop
-share/applications/io.github.mazer666.phocommander.desktop
-share/icons/hicolor/512x512/apps/io.github.mazer666.phocommander.png
-share/icons/hicolor/scalable/apps/io.github.mazer666.phocommander.svg
-share/metainfo/io.github.mazer666.phocommander.metainfo.xml
+bin/phaircommander-desktop
+share/applications/io.github.mazer666.phaircommander.desktop
+share/icons/hicolor/512x512/apps/io.github.mazer666.phaircommander.png
+share/icons/hicolor/scalable/apps/io.github.mazer666.phaircommander.svg
+share/metainfo/io.github.mazer666.phaircommander.metainfo.xml
 ```
 
 ## How the user installs the package, and how they remove it
@@ -125,38 +125,38 @@ share/metainfo/io.github.mazer666.phocommander.metainfo.xml
 The built package is installed with `pkg_add`:
 
 ```bash
-sudo pkg_add phocommander-0.1.0.tgz
+sudo pkg_add phaircommander-0.1.0.tgz
 ```
 
 A user who works with the tree itself installs it from there:
 
 ```bash
-cd /usr/pkgsrc/graphics/phocommander
+cd /usr/pkgsrc/graphics/phaircommander
 sudo pkg_install
 ```
 
 The removal:
 
 ```bash
-sudo pkg_delete phocommander
+sudo pkg_delete phaircommander
 ```
 
 The configuration of the application stays in the profile of the user, in
-`~/.config/phocommander` — it is the data of the user and not part of the package.
+`~/.config/phaircommander` — it is the data of the user and not part of the package.
 
 ## What the package contains, and what it does not
 
 | In the package | |
 |---|---|
-| `bin/phocommander-desktop` | The program. |
-| `share/applications/io.github.mazer666.phocommander.desktop` | The desktop entry: the name in the menu of the system. |
-| `share/icons/hicolor/…/io.github.mazer666.phocommander.*` | The icon. |
-| `share/metainfo/io.github.mazer666.phocommander.metainfo.xml` | The description for the software centre. |
+| `bin/phaircommander-desktop` | The program. |
+| `share/applications/io.github.mazer666.phaircommander.desktop` | The desktop entry: the name in the menu of the system. |
+| `share/icons/hicolor/…/io.github.mazer666.phaircommander.*` | The icon. |
+| `share/metainfo/io.github.mazer666.phaircommander.metainfo.xml` | The description for the software centre. |
 
 | Not in the package | Why |
 |---|---|
 | No service, no daemon, no script in `/etc/rc.d` | The program is a program that the user starts. Nothing starts when the user logs in. |
-| No file in `/etc` | The configuration belongs to the user and lives in `~/.config/phocommander`. |
+| No file in `/etc` | The configuration belongs to the user and lives in `~/.config/phaircommander`. |
 | No setuid program, no helper with higher rights | The program never asks for administrator rights. |
 | No update service | An update is a download that the user starts. |
 | No telemetry client | Nothing is collected (FR-03). |
@@ -170,7 +170,7 @@ installs anything.
 What the project publishes beside the sources is the checksum of the archive of the release:
 
 ```bash
-sha256sum phocommander-0.1.0.tar.gz
+sha256sum phaircommander-0.1.0.tar.gz
 ```
 
 The sum binds the sources to the build, and the signature of the tree binds the package to the

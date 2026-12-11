@@ -12,8 +12,8 @@
 //!
 //! EXAMPLE:
 //! ```no_run
-//! use phocommander_testkit::counting::CountingFileSystem;
-//! use phocommander_ops::fake_fs::FakeFileSystem;
+//! use phaircommander_testkit::counting::CountingFileSystem;
+//! use phaircommander_ops::fake_fs::FakeFileSystem;
 //!
 //! let counting = CountingFileSystem::new(FakeFileSystem::new());
 //! assert_eq!(counting.read_bytes(), 0);
@@ -23,8 +23,8 @@ use std::path::Path;
 use std::sync::Arc;
 use std::sync::atomic::{AtomicU64, Ordering};
 
-use phocommander_ops::error::OpError;
-use phocommander_ops::port::{CopyResult, DirEntry, FileInfo, FileSystem};
+use phaircommander_ops::error::OpError;
+use phaircommander_ops::port::{CopyResult, DirEntry, FileInfo, FileSystem};
 
 /// The bytes that the file system has read.
 #[derive(Debug, Clone, Default)]

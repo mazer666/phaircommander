@@ -16,7 +16,7 @@
 //!       The measurement is taken on the raw file system access, because that
 //!       is the part no implementation can make faster: the entries have to be
 //!       read from the disk. It is therefore the floor that the listing of
-//!       `phocommander-core` has to reach, and the reference against which
+//!       `phaircommander-core` has to reach, and the reference against which
 //!       the product measurement is compared once the directory model of the
 //!       core crate exists.
 //!
@@ -26,7 +26,7 @@
 //!
 //! EXAMPLE:
 //! ```text
-//! cargo bench -p phocommander-integration-tests --bench directory_listing
+//! cargo bench -p phaircommander-integration-tests --bench directory_listing
 //! ```
 
 use std::fs;
@@ -61,7 +61,7 @@ impl BenchmarkDirectory {
     /// Creates a directory with `ENTRY_COUNT` files and subdirectories.
     fn create() -> Self {
         let path = std::env::temp_dir().join(format!(
-            "phocommander-bench-{}-{}",
+            "phaircommander-bench-{}-{}",
             std::process::id(),
             ENTRY_COUNT
         ));
@@ -71,7 +71,7 @@ impl BenchmarkDirectory {
         }
         for index in 0..ENTRY_COUNT {
             let name = path.join(format!("entry-{index:05}.dat"));
-            if let Err(error) = fs::write(&name, b"phocommander benchmark payload") {
+            if let Err(error) = fs::write(&name, b"phaircommander benchmark payload") {
                 panic!("the benchmark file {name:?} could not be written: {error}");
             }
         }

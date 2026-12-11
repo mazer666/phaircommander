@@ -12,7 +12,7 @@ WHY: the specification (requirement FR-05) asks that every text of the
       because the source is the only place where such a text can hide.
 EXAMPLE:
     python3 scripts/check-i18n-hardcoded.py
-    python3 scripts/check-i18n-hardcoded.py --path crates/phocommander-ui/src
+    python3 scripts/check-i18n-hardcoded.py --path crates/phaircommander-ui/src
 
 The script exits with code 0 when the interface layer holds no visible text
 and with code 1 when it holds at least one. It prints one line per finding.
@@ -40,7 +40,7 @@ from pathlib import Path
 #       text of the interface. The specification (section 8.4) names the
 #       labels, the messages and the error messages of the interface — not
 #       the report of the start.
-DEFAULT_PATHS = ("crates/phocommander-ui/src",)
+DEFAULT_PATHS = ("crates/phaircommander-ui/src",)
 
 # A string literal that carries a text a user could read: a letter, a space
 # and a letter. The pattern is deliberately simple — a sentence, a word with a
@@ -59,8 +59,8 @@ ALLOWED = (
     "application/json",
     "text/xml",
     "charset=utf-8",
-    "phocommander",
-    "Phocommander",
+    "phaircommander",
+    "PhairCommander",
     "en-US",
     "de-DE",
     "de-CH",

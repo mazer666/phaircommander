@@ -29,7 +29,7 @@ A crate returns the error type that describes its own failures. The composition 
 application — turns them into what the user sees.
 
 ```rust
-// in phocommander-core
+// in phaircommander-core
 #[derive(Debug, thiserror::Error)]
 pub enum Error {
     NoConfigDirectory,
@@ -126,7 +126,7 @@ the protocols produce. The table above names three; the real number will be larg
 
 ## Alternatives Considered
 -
-**One error enum for the whole project in `phocommander-core`.** Rejected: under the
+**One error enum for the whole project in `phaircommander-core`.** Rejected: under the
 strict boundary rule of ADR-0001 the core would have to name the failures of crates that may
 not depend on it, and every crate would have to depend on the core to use the enum — the
 forbidden sibling dependency.

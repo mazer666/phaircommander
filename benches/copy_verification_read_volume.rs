@@ -20,18 +20,18 @@
 //!
 //! EXAMPLE:
 //! ```text
-//! cargo bench -p phocommander-integration-tests --bench copy_verification_read_volume
+//! cargo bench -p phaircommander-integration-tests --bench copy_verification_read_volume
 //! ```
 
 use std::hint::black_box;
 use std::path::PathBuf;
 
 use criterion::{Criterion, criterion_group, criterion_main};
-use phocommander_ops::copy::{CopyMode, CopyPolicy, copy_one_file};
-use phocommander_ops::edit::JobControl;
-use phocommander_ops::fake_fs::FakeFileSystem;
-use phocommander_ops::progress::{JobContext, ProgressSink, ProgressUpdate};
-use phocommander_testkit::counting::CountingFileSystem;
+use phaircommander_ops::copy::{CopyMode, CopyPolicy, copy_one_file};
+use phaircommander_ops::edit::JobControl;
+use phaircommander_ops::fake_fs::FakeFileSystem;
+use phaircommander_ops::progress::{JobContext, ProgressSink, ProgressUpdate};
+use phaircommander_testkit::counting::CountingFileSystem;
 
 /// The size of the file that is copied, in bytes.
 const FILE_SIZE: usize = 4 * 1024 * 1024;

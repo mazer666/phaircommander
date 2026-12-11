@@ -1,4 +1,4 @@
-# The portable variant of Phocommander
+# The portable variant of PhairCommander
 
 The portable variant runs from a USB stick, on a machine that belongs to somebody else, without
 an installation. It is the same executable as the installed program: the mode is decided by the
@@ -11,21 +11,21 @@ The requirements that describe it are FR-22m to FR-22q of the specification and 
 
 The variant is **not a second build**. It is the executable of the desktop build, plus the file
 `portable.txt` beside it. The code that decides the mode is in the platform crate:
-[`../../platform/phocommander-platform/src/portable.rs`](../../platform/phocommander-platform/src/portable.rs).
+[`../../platform/phaircommander-platform/src/portable.rs`](../../platform/phaircommander-platform/src/portable.rs).
 The name of the marker file is a constant of that module, `PORTABLE_MARKER_FILE_NAME`, and the
 name of the configuration directory beside the executable is `PORTABLE_CONFIG_DIRECTORY_NAME`.
 
 The build is the build of the desktop program:
 
 ```bash
-./scripts/cargo.sh build --release -p phocommander-desktop --target x86_64-pc-windows-msvc
+./scripts/cargo.sh build --release -p phaircommander-desktop --target x86_64-pc-windows-msvc
 ```
 
 The directory that becomes the portable copy:
 
 ```text
-Phocommander-0.1.0-x64-portable/
-├── phocommander-desktop.exe     the program
+PhairCommander-0.1.0-x64-portable/
+├── phaircommander-desktop.exe     the program
 └── portable.txt                  the marker of the portable mode
 ```
 
@@ -33,17 +33,17 @@ The marker is an empty file. Its name is what matters, not its content — a use
 directory to a stick should not have to know anything about it.
 
 ```powershell
-$portable = "Phocommander-0.1.0-x64-portable"
+$portable = "PhairCommander-0.1.0-x64-portable"
 New-Item -ItemType Directory -Force -Path $portable | Out-Null
-Copy-Item "target\x86_64-pc-windows-msvc\release\phocommander-desktop.exe" $portable
+Copy-Item "target\x86_64-pc-windows-msvc\release\phaircommander-desktop.exe" $portable
 New-Item -ItemType File -Force -Path "$portable\portable.txt" | Out-Null
-Compress-Archive -Path $portable -DestinationPath "Phocommander-0.1.0-x64-portable.zip"
+Compress-Archive -Path $portable -DestinationPath "PhairCommander-0.1.0-x64-portable.zip"
 ```
 
 The checksum of the archive is published with the release:
 
 ```bash
-sha256sum Phocommander-0.1.0-x64-portable.zip
+sha256sum PhairCommander-0.1.0-x64-portable.zip
 ```
 
 ## How the user installs the variant, and how they remove it
@@ -52,17 +52,17 @@ There is no installation. The user unpacks the archive wherever they want — on
 folder of the desktop, in a network drive — and starts the program.
 
 ```powershell
-Expand-Archive -Path Phocommander-0.1.0-x64-portable.zip -DestinationPath D:\Werkzeug
-D:\Werkzeug\Phocommander-0.1.0-x64-portable\phocommander-desktop.exe
+Expand-Archive -Path PhairCommander-0.1.0-x64-portable.zip -DestinationPath D:\Werkzeug
+D:\Werkzeug\PhairCommander-0.1.0-x64-portable\phaircommander-desktop.exe
 ```
 
-The program writes its configuration into the directory `Phocommander` beside the executable:
+The program writes its configuration into the directory `PhairCommander` beside the executable:
 
 ```text
-D:\Werkzeug\Phocommander-0.1.0-x64-portable\
-├── phocommander-desktop.exe
+D:\Werkzeug\PhairCommander-0.1.0-x64-portable\
+├── phaircommander-desktop.exe
 ├── portable.txt
-└── Phocommander\               the configuration, written by the program
+└── PhairCommander\               the configuration, written by the program
     ├── config.toml
     └── keymap.toml
 ```
@@ -76,9 +76,9 @@ system when they choose to delete rather than to move to the trash.
 
 | In the variant | |
 |---|---|
-| `phocommander-desktop.exe` | The program — the same file as in the MSIX package, the same signed file. |
+| `phaircommander-desktop.exe` | The program — the same file as in the MSIX package, the same signed file. |
 | `portable.txt` | The marker. Its presence is the whole declaration. |
-| `Phocommander/` | The configuration, written by the program at run time, not by the build. |
+| `PhairCommander/` | The configuration, written by the program at run time, not by the build. |
 
 | Not in the variant | Why |
 |---|---|
@@ -99,7 +99,7 @@ policy looks at, and a portable copy is exactly the case that such a policy watc
 executable of an unknown source on a removable drive.
 
 ```powershell
-signtool verify /pa /v "phocommander-desktop.exe"
+signtool verify /pa /v "phaircommander-desktop.exe"
 ```
 
 The signing happens once, on the executable of the release. The MSIX package and the portable

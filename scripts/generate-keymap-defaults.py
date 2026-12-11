@@ -2,7 +2,7 @@
 """Erzeugt die Standardbindungen des Codes aus der Konfigurationsdatei.
 
 WHAT: liest `config/keymap.toml` und schreibt
-      `crates/phocommander-ui/src/keymap_view/defaults.rs`.
+      `crates/phaircommander-ui/src/keymap_view/defaults.rs`.
 WHY: die Bindungen der Kontexte stehen in der Datei, die der Benutzer
       bearbeitet. Damit die Anwendung auch ohne diese Datei bedienbar bleibt,
       trägt der Code dieselben Bindungen als Vorgabe. Die Datei überschreibt
@@ -28,7 +28,7 @@ from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 KEYMAP_TOML = REPO_ROOT / "config" / "keymap.toml"
-TARGET = REPO_ROOT / "crates" / "phocommander-ui" / "src" / "keymap_view" / "defaults.rs"
+TARGET = REPO_ROOT / "crates" / "phaircommander-ui" / "src" / "keymap_view" / "defaults.rs"
 
 # Die Reihenfolge der Kontexte. Sie ist die Reihenfolge, in der die
 # Vorgaben im Code stehen.
@@ -98,7 +98,7 @@ def render() -> str:
         "///",
         "/// EXAMPLE:",
         "/// ```no_run",
-        "/// use phocommander_ui::keymap_view::defaults::default_bindings;",
+        "/// use phaircommander_ui::keymap_view::defaults::default_bindings;",
         "///",
         "/// let bindings = default_bindings();",
         "/// assert!(!bindings.is_empty());",

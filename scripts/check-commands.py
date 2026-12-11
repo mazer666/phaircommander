@@ -30,12 +30,12 @@ from pathlib import Path
 REPO_ROOT = Path(__file__).resolve().parent.parent
 
 # The file that names the commands.
-COMMANDS = REPO_ROOT / "crates" / "phocommander-ui" / "src" / "commands.rs"
+COMMANDS = REPO_ROOT / "crates" / "phaircommander-ui" / "src" / "commands.rs"
 
 # The places where the surface produces a command.
 PRODUCERS = (
-    REPO_ROOT / "crates" / "phocommander-ui" / "src" / "app.rs",
-    REPO_ROOT / "crates" / "phocommander-ui" / "src" / "app",
+    REPO_ROOT / "crates" / "phaircommander-ui" / "src" / "app.rs",
+    REPO_ROOT / "crates" / "phaircommander-ui" / "src" / "app",
 )
 
 # The places that carry the commands out.
@@ -46,8 +46,8 @@ PRODUCERS = (
 #       carries it out. Both places count — a command that nobody carries
 #       out is a command that leads nowhere.
 CONSUMERS = (
-    REPO_ROOT / "apps" / "phocommander-desktop" / "src" / "execute",
-    REPO_ROOT / "apps" / "phocommander-desktop" / "src" / "desktop.rs",
+    REPO_ROOT / "apps" / "phaircommander-desktop" / "src" / "execute",
+    REPO_ROOT / "apps" / "phaircommander-desktop" / "src" / "desktop.rs",
 )
 CONSUMER = CONSUMERS[0]
 
@@ -140,7 +140,7 @@ def read_handled_actions() -> set[str]:
           is open. Both places count.
     """
     gefunden: set[str] = set()
-    for datei in (REPO_ROOT / "crates" / "phocommander-ui" / "src" / "app.rs").parent.rglob("*.rs"):
+    for datei in (REPO_ROOT / "crates" / "phaircommander-ui" / "src" / "app.rs").parent.rglob("*.rs"):
         gefunden |= set(HANDLING.findall(datei.read_text(encoding="utf-8")))
     return gefunden
 
@@ -153,7 +153,7 @@ def read_grouped_actions() -> set[str]:
           would have to grow with every tab. The arm counts as a handling
           of every action whose name follows the pattern.
     """
-    text = (REPO_ROOT / "crates" / "phocommander-ui" / "src" / "app.rs").read_text(
+    text = (REPO_ROOT / "crates" / "phaircommander-ui" / "src" / "app.rs").read_text(
         encoding="utf-8"
     )
     gefunden: set[str] = set()
@@ -215,7 +215,7 @@ def main() -> int:
     # The actions of the catalogue: every one of them has to be carried out
     # or to be named in the list of the later milestones.
     aktionen = (
-        REPO_ROOT / "crates" / "phocommander-ui" / "src" / "actions.rs"
+        REPO_ROOT / "crates" / "phaircommander-ui" / "src" / "actions.rs"
     ).read_text(encoding="utf-8")
     alle = re.findall(r'id: "([a-z][a-z0-9_.]*)"', aktionen)
     for name in alle:

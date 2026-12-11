@@ -4,7 +4,7 @@ index 0000000..ffdc5d3
 --- /dev/null
 +++ b/.cargo/config.toml
 @@ -0,0 +1,9 @@
-+# Cargo configuration of the Phocommander workspace.
++# Cargo configuration of the PhairCommander workspace.
 +#
 +# WHAT: the alias that makes the build helpers reachable as `cargo xtask`.
 +# WHY: the checks of the project are collected in one place, so that the
@@ -13,13 +13,13 @@ index 0000000..ffdc5d3
 +
 +[alias]
 +xtask = "run --package xtask --"
-diff --git a/apps/phocommander-android/Cargo.toml b/apps/phocommander-android/Cargo.toml
+diff --git a/apps/phaircommander-android/Cargo.toml b/apps/phaircommander-android/Cargo.toml
 new file mode 100644
 index 0000000..386fa87
 --- /dev/null
-+++ b/apps/phocommander-android/Cargo.toml
++++ b/apps/phaircommander-android/Cargo.toml
 @@ -0,0 +1,28 @@
-+# The Android application of Phocommander.
++# The Android application of PhairCommander.
 +#
 +# WHAT: the Rust library that the Gradle project of the Android application
 +#       loads.
@@ -29,8 +29,8 @@ index 0000000..386fa87
 +# EXAMPLE: the Gradle project arrives in milestone M4.
 +
 +[package]
-+name = "phocommander-android"
-+description = "The Android library of Phocommander."
++name = "phaircommander-android"
++description = "The Android library of PhairCommander."
 +version.workspace = true
 +edition.workspace = true
 +rust-version.workspace = true
@@ -47,13 +47,13 @@ index 0000000..386fa87
 +
 +[lints]
 +workspace = true
-diff --git a/apps/phocommander-android/src/lib.rs b/apps/phocommander-android/src/lib.rs
+diff --git a/apps/phaircommander-android/src/lib.rs b/apps/phaircommander-android/src/lib.rs
 new file mode 100644
 index 0000000..eb44c14
 --- /dev/null
-+++ b/apps/phocommander-android/src/lib.rs
++++ b/apps/phaircommander-android/src/lib.rs
 @@ -0,0 +1,35 @@
-+//! The Android library of Phocommander.
++//! The Android library of PhairCommander.
 +//!
 +//! WHAT: the Rust library that the Gradle project of the Android application
 +//!       loads. Milestone M0 contains the crate and this architecture note;
@@ -86,26 +86,26 @@ index 0000000..eb44c14
 +//! EXAMPLE:
 +//! ```no_run
 +//! // Milestone M4 will look like this:
-+//! // phocommander_android::list_saf_root(&tree_uri)?;
++//! // phaircommander_android::list_saf_root(&tree_uri)?;
 +//! ```
-diff --git a/apps/phocommander-desktop/Cargo.toml b/apps/phocommander-desktop/Cargo.toml
+diff --git a/apps/phaircommander-desktop/Cargo.toml b/apps/phaircommander-desktop/Cargo.toml
 new file mode 100644
 index 0000000..5f1d082
 --- /dev/null
-+++ b/apps/phocommander-desktop/Cargo.toml
++++ b/apps/phaircommander-desktop/Cargo.toml
 @@ -0,0 +1,33 @@
-+# The desktop application of Phocommander.
++# The desktop application of PhairCommander.
 +#
 +# WHAT: the entry point of the macOS, the Windows, the Linux and the BSD
 +#       build.
 +# WHY: milestone M0 builds the workspace, the crate boundaries and the gates.
 +#       The window arrives in milestone M1, so the program reports what
 +#       exists today instead of pretending to be a file manager.
-+# EXAMPLE: `cargo run -p phocommander-desktop`
++# EXAMPLE: `cargo run -p phaircommander-desktop`
 +
 +[package]
-+name = "phocommander-desktop"
-+description = "The desktop application of Phocommander for macOS, Windows, Linux and BSD."
++name = "phaircommander-desktop"
++description = "The desktop application of PhairCommander for macOS, Windows, Linux and BSD."
 +version.workspace = true
 +edition.workspace = true
 +rust-version.workspace = true
@@ -114,8 +114,8 @@ index 0000000..5f1d082
 +publish = false
 +
 +[dependencies]
-+phocommander-config = { path = "../../crates/phocommander-config" }
-+phocommander-platform = { path = "../../platform/phocommander-platform" }
++phaircommander-config = { path = "../../crates/phaircommander-config" }
++phaircommander-platform = { path = "../../platform/phaircommander-platform" }
 +
 +[dev-dependencies]
 +# The application is the composition root of the workspace: it is the only
@@ -123,17 +123,17 @@ index 0000000..5f1d082
 +# time, because no crate below `crates/` may depend on a sibling. The
 +# integration test that holds the canonical limits and the shipped
 +# configuration file against each other therefore lives here.
-+phocommander-core = { path = "../../crates/phocommander-core" }
++phaircommander-core = { path = "../../crates/phaircommander-core" }
 +
 +[lints]
 +workspace = true
-diff --git a/apps/phocommander-desktop/src/main.rs b/apps/phocommander-desktop/src/main.rs
+diff --git a/apps/phaircommander-desktop/src/main.rs b/apps/phaircommander-desktop/src/main.rs
 new file mode 100644
 index 0000000..f62e933
 --- /dev/null
-+++ b/apps/phocommander-desktop/src/main.rs
++++ b/apps/phaircommander-desktop/src/main.rs
 @@ -0,0 +1,34 @@
-+//! The desktop application of Phocommander.
++//! The desktop application of PhairCommander.
 +//!
 +//! WHAT: the entry point of the macOS, the Windows, the Linux and the BSD
 +//!       build. Milestone M0 builds the workspace, the crate boundaries and
@@ -144,39 +144,39 @@ index 0000000..f62e933
 +//!       configuration schema — and stops. It does not open a window it
 +//!       cannot fill, because a file manager that shows nothing is worse
 +//!       than a program that says what it is.
-+//! EXAMPLE: `cargo run -p phocommander-desktop`
++//! EXAMPLE: `cargo run -p phaircommander-desktop`
 +
 +fn main() {
-+    println!("Phocommander - milestone M0: the workspace foundation.");
++    println!("PhairCommander - milestone M0: the workspace foundation.");
 +    println!(
 +        "host platform: {} (primary key: {})",
-+        phocommander_platform::host_platform().name(),
-+        phocommander_platform::primary_modifier(),
++        phaircommander_platform::host_platform().name(),
++        phaircommander_platform::primary_modifier(),
 +    );
 +
-+    match phocommander_platform::config_directory() {
++    match phaircommander_platform::config_directory() {
 +        Ok(path) => println!("configuration directory: {}", path.display()),
 +        Err(error) => println!("configuration directory: not available ({error})"),
 +    }
 +
 +    println!(
 +        "configuration schema version: {}",
-+        phocommander_config::SUPPORTED_SCHEMA_VERSION,
++        phaircommander_config::SUPPORTED_SCHEMA_VERSION,
 +    );
 +    println!("The two-panel window arrives in milestone M1.");
 +
 +    std::process::exit(0);
 +}
-diff --git a/apps/phocommander-desktop/tests/core_limits.rs b/apps/phocommander-desktop/tests/core_limits.rs
+diff --git a/apps/phaircommander-desktop/tests/core_limits.rs b/apps/phaircommander-desktop/tests/core_limits.rs
 new file mode 100644
 index 0000000..e26d015
 --- /dev/null
-+++ b/apps/phocommander-desktop/tests/core_limits.rs
++++ b/apps/phaircommander-desktop/tests/core_limits.rs
 @@ -0,0 +1,113 @@
 +//! Integration test: the canonical limits of the core crate and the shipped
 +//! configuration file.
 +//!
-+//! WHAT: the limits that `phocommander_core` publishes as constants are
++//! WHAT: the limits that `phaircommander_core` publishes as constants are
 +//!       compared with the values that the shipped configuration file carries
 +//!       for the same limits.
 +//! WHY: the specification demands that every limit is written down exactly
@@ -192,13 +192,13 @@ index 0000000..e26d015
 +//!       other. That is the role the application has in this workspace.
 +//! EXAMPLE:
 +//! ```text
-+//! cargo test -p phocommander-desktop --test core_limits
++//! cargo test -p phaircommander-desktop --test core_limits
 +//! ```
 +
 +use std::path::{Path, PathBuf};
 +
-+use phocommander_config::load_file;
-+use phocommander_core::{
++use phaircommander_config::load_file;
++use phaircommander_core::{
 +    MAX_ARCHIVE_ENTRIES, MAX_EXTRACTED_BYTES, MAX_VIEWER_FILE_SIZE, MAX_VIEWER_TEXT_SIZE,
 +};
 +
@@ -286,13 +286,13 @@ index 0000000..e26d015
 +        Err(error) => panic!("the shipped configuration file {path:?} was refused: {error}"),
 +    }
 +}
-diff --git a/apps/phocommander-ios/Cargo.toml b/apps/phocommander-ios/Cargo.toml
+diff --git a/apps/phaircommander-ios/Cargo.toml b/apps/phaircommander-ios/Cargo.toml
 new file mode 100644
 index 0000000..00e2062
 --- /dev/null
-+++ b/apps/phocommander-ios/Cargo.toml
++++ b/apps/phaircommander-ios/Cargo.toml
 @@ -0,0 +1,28 @@
-+# The iPadOS application of Phocommander.
++# The iPadOS application of PhairCommander.
 +#
 +# WHAT: the Rust library that the Xcode project of the iPadOS application
 +#       loads.
@@ -302,8 +302,8 @@ index 0000000..00e2062
 +# EXAMPLE: the Xcode project arrives in milestone M5.
 +
 +[package]
-+name = "phocommander-ios"
-+description = "The iPadOS library of Phocommander."
++name = "phaircommander-ios"
++description = "The iPadOS library of PhairCommander."
 +version.workspace = true
 +edition.workspace = true
 +rust-version.workspace = true
@@ -320,13 +320,13 @@ index 0000000..00e2062
 +
 +[lints]
 +workspace = true
-diff --git a/apps/phocommander-ios/src/lib.rs b/apps/phocommander-ios/src/lib.rs
+diff --git a/apps/phaircommander-ios/src/lib.rs b/apps/phaircommander-ios/src/lib.rs
 new file mode 100644
 index 0000000..d3a6957
 --- /dev/null
-+++ b/apps/phocommander-ios/src/lib.rs
++++ b/apps/phaircommander-ios/src/lib.rs
 @@ -0,0 +1,34 @@
-+//! The iPadOS library of Phocommander.
++//! The iPadOS library of PhairCommander.
 +//!
 +//! WHAT: the Rust library that the Xcode project of the iPadOS application
 +//!       loads. Milestone M0 contains the crate and this architecture note;
@@ -358,15 +358,15 @@ index 0000000..d3a6957
 +//! EXAMPLE:
 +//! ```no_run
 +//! // Milestone M5 will look like this:
-+//! // phocommander_ios::resolve_bookmark(&data)?;
++//! // phaircommander_ios::resolve_bookmark(&data)?;
 +//! ```
-diff --git a/crates/phocommander-archive/Cargo.toml b/crates/phocommander-archive/Cargo.toml
+diff --git a/crates/phaircommander-archive/Cargo.toml b/crates/phaircommander-archive/Cargo.toml
 new file mode 100644
 index 0000000..3637855
 --- /dev/null
-+++ b/crates/phocommander-archive/Cargo.toml
++++ b/crates/phaircommander-archive/Cargo.toml
 @@ -0,0 +1,24 @@
-+# The archive adapter of Phocommander.
++# The archive adapter of PhairCommander.
 +#
 +# WHAT: the hardened resolution of the untrusted names an archive contains.
 +# WHY: an archive is untrusted input. A name like `../../etc/passwd` must
@@ -374,10 +374,10 @@ index 0000000..3637855
 +#       Windows must never be written either. The container readers arrive in
 +#       milestone M1; the name resolution is here from the start, because
 +#       every reader has to use it.
-+# EXAMPLE: `let path = phocommander_archive::resolve_entry_name("docs/readme.md")?;`
++# EXAMPLE: `let path = phaircommander_archive::resolve_entry_name("docs/readme.md")?;`
 +
 +[package]
-+name = "phocommander-archive"
++name = "phaircommander-archive"
 +description = "Archive adapters and the hardened resolution of archive entry names."
 +version.workspace = true
 +edition.workspace = true
@@ -390,11 +390,11 @@ index 0000000..3637855
 +
 +[lints]
 +workspace = true
-diff --git a/crates/phocommander-archive/src/entry_name.rs b/crates/phocommander-archive/src/entry_name.rs
+diff --git a/crates/phaircommander-archive/src/entry_name.rs b/crates/phaircommander-archive/src/entry_name.rs
 new file mode 100644
 index 0000000..cb28871
 --- /dev/null
-+++ b/crates/phocommander-archive/src/entry_name.rs
++++ b/crates/phaircommander-archive/src/entry_name.rs
 @@ -0,0 +1,365 @@
 +//! The hardened resolution of the names an archive contains.
 +//!
@@ -410,9 +410,9 @@ index 0000000..cb28871
 +//!       and the reserved device names of Windows.
 +//! EXAMPLE:
 +//! ```no_run
-+//! use phocommander_archive::resolve_entry_name;
++//! use phaircommander_archive::resolve_entry_name;
 +//!
-+//! # fn main() -> Result<(), phocommander_archive::EntryNameError> {
++//! # fn main() -> Result<(), phaircommander_archive::EntryNameError> {
 +//! // a normal name is kept as it is
 +//! let path = resolve_entry_name("photos/2026/sunset.jpg")?;
 +//! assert_eq!(path.components().count(), 3);
@@ -485,9 +485,9 @@ index 0000000..cb28871
 +///
 +/// EXAMPLE:
 +/// ```no_run
-+/// use phocommander_archive::resolve_entry_name;
++/// use phaircommander_archive::resolve_entry_name;
 +///
-+/// # fn main() -> Result<(), phocommander_archive::EntryNameError> {
++/// # fn main() -> Result<(), phaircommander_archive::EntryNameError> {
 +/// let path = resolve_entry_name("docs/readme.md")?;
 +/// assert!(path.is_relative());
 +/// assert_eq!(path.file_name().map(|name| name.to_string_lossy().to_string()), Some("readme.md".to_string()));
@@ -761,13 +761,13 @@ index 0000000..cb28871
 +        assert!(result.is_ok());
 +    }
 +}
-diff --git a/crates/phocommander-archive/src/lib.rs b/crates/phocommander-archive/src/lib.rs
+diff --git a/crates/phaircommander-archive/src/lib.rs b/crates/phaircommander-archive/src/lib.rs
 new file mode 100644
 index 0000000..32e59dd
 --- /dev/null
-+++ b/crates/phocommander-archive/src/lib.rs
++++ b/crates/phaircommander-archive/src/lib.rs
 @@ -0,0 +1,27 @@
-+//! The archive adapters of Phocommander.
++//! The archive adapters of PhairCommander.
 +//!
 +//! WHAT: the hardened resolution of the names an archive contains
 +//!       ([`entry_name`]). The container readers — ZIP, TAR and 7z — arrive in
@@ -781,9 +781,9 @@ index 0000000..32e59dd
 +//!       it.
 +//! EXAMPLE:
 +//! ```no_run
-+//! use phocommander_archive::resolve_entry_name;
++//! use phaircommander_archive::resolve_entry_name;
 +//!
-+//! # fn main() -> Result<(), phocommander_archive::EntryNameError> {
++//! # fn main() -> Result<(), phaircommander_archive::EntryNameError> {
 +//! let path = resolve_entry_name("docs/readme.md")?;
 +//! assert_eq!(path.to_string_lossy(), "docs/readme.md");
 +//! assert!(resolve_entry_name("../escape.txt").is_err());
@@ -794,13 +794,13 @@ index 0000000..32e59dd
 +pub mod entry_name;
 +
 +pub use entry_name::{EntryNameError, MAX_ENTRY_NAME_BYTES, resolve_entry_name};
-diff --git a/crates/phocommander-config/src/loader.rs b/crates/phocommander-config/src/loader.rs
+diff --git a/crates/phaircommander-config/src/loader.rs b/crates/phaircommander-config/src/loader.rs
 new file mode 100644
 index 0000000..5cc2001
 --- /dev/null
-+++ b/crates/phocommander-config/src/loader.rs
++++ b/crates/phaircommander-config/src/loader.rs
 @@ -0,0 +1,379 @@
-+//! Reading the configuration file of Phocommander.
++//! Reading the configuration file of PhairCommander.
 +//!
 +//! WHAT: the functions that turn a TOML document into a [`Config`] and the
 +//!       errors they report.
@@ -810,7 +810,7 @@ index 0000000..5cc2001
 +//!       used, so a broken file can never lead to a half-configured program.
 +//! EXAMPLE:
 +//! ```no_run
-+//! use phocommander_config::{load_file, ConfigError};
++//! use phaircommander_config::{load_file, ConfigError};
 +//!
 +//! # fn main() -> Result<(), ConfigError> {
 +//! let config = load_file("config/defaults.toml")?;
@@ -884,11 +884,11 @@ index 0000000..5cc2001
 +///
 +/// EXAMPLE:
 +/// ```no_run
-+/// use phocommander_config::parse_toml;
++/// use phaircommander_config::parse_toml;
 +///
-+/// # fn main() -> Result<(), phocommander_config::ConfigError> {
++/// # fn main() -> Result<(), phaircommander_config::ConfigError> {
 +/// let config = parse_toml("schema_version = 1\n[panels]\noverwrite_policy = \"never\"\n")?;
-+/// assert_eq!(config.panels.overwrite_policy, phocommander_config::OverwritePolicy::Never);
++/// assert_eq!(config.panels.overwrite_policy, phaircommander_config::OverwritePolicy::Never);
 +/// # Ok(())
 +/// # }
 +/// ```
@@ -906,9 +906,9 @@ index 0000000..5cc2001
 +///
 +/// EXAMPLE:
 +/// ```no_run
-+/// use phocommander_config::load_file;
++/// use phaircommander_config::load_file;
 +///
-+/// # fn main() -> Result<(), phocommander_config::ConfigError> {
++/// # fn main() -> Result<(), phaircommander_config::ConfigError> {
 +/// let config = load_file("config/defaults.toml")?;
 +/// println!("schema version {}", config.schema_version);
 +/// # Ok(())
@@ -1179,11 +1179,11 @@ index 0000000..5cc2001
 +        );
 +    }
 +}
-diff --git a/crates/phocommander-config/src/values.rs b/crates/phocommander-config/src/values.rs
+diff --git a/crates/phaircommander-config/src/values.rs b/crates/phaircommander-config/src/values.rs
 new file mode 100644
 index 0000000..81ef401
 --- /dev/null
-+++ b/crates/phocommander-config/src/values.rs
++++ b/crates/phaircommander-config/src/values.rs
 @@ -0,0 +1,386 @@
 +//! The values a setting can take.
 +//!
@@ -1195,7 +1195,7 @@ index 0000000..81ef401
 +//!       the value out behaves like the shipped default file.
 +//! EXAMPLE:
 +//! ```no_run
-+//! use phocommander_config::Theme;
++//! use phaircommander_config::Theme;
 +//!
 +//! assert_eq!(Theme::default().as_str(), "system");
 +//! ```
@@ -1571,11 +1571,11 @@ index 0000000..81ef401
 +        assert_ne!(OverwritePolicy::default(), OverwritePolicy::Always);
 +    }
 +}
-diff --git a/crates/phocommander-config/tests/shipped_defaults.rs b/crates/phocommander-config/tests/shipped_defaults.rs
+diff --git a/crates/phaircommander-config/tests/shipped_defaults.rs b/crates/phaircommander-config/tests/shipped_defaults.rs
 new file mode 100644
 index 0000000..f81da5a
 --- /dev/null
-+++ b/crates/phocommander-config/tests/shipped_defaults.rs
++++ b/crates/phaircommander-config/tests/shipped_defaults.rs
 @@ -0,0 +1,68 @@
 +//! Integration test: the configuration file that ships with the repository and
 +//! the schema of the configuration crate.
@@ -1591,10 +1591,10 @@ index 0000000..f81da5a
 +//!       machine.
 +//! EXAMPLE:
 +//! ```text
-+//! cargo test -p phocommander-config --test shipped_defaults
++//! cargo test -p phaircommander-config --test shipped_defaults
 +//! ```
 +
-+use phocommander_config::{Config, parse_toml};
++use phaircommander_config::{Config, parse_toml};
 +
 +/// The configuration file that ships with the repository.
 +///
@@ -1645,13 +1645,13 @@ index 0000000..f81da5a
 +    assert_eq!(config.archives.max_extracted_bytes, Some(2_147_483_648));
 +    assert_eq!(config.archives.max_entries, Some(100_000));
 +}
-diff --git a/crates/phocommander-keymap/Cargo.toml b/crates/phocommander-keymap/Cargo.toml
+diff --git a/crates/phaircommander-keymap/Cargo.toml b/crates/phaircommander-keymap/Cargo.toml
 new file mode 100644
 index 0000000..f7e70c5
 --- /dev/null
-+++ b/crates/phocommander-keymap/Cargo.toml
++++ b/crates/phaircommander-keymap/Cargo.toml
 @@ -0,0 +1,26 @@
-+# The action catalogue and the key bindings of Phocommander.
++# The action catalogue and the key bindings of PhairCommander.
 +#
 +# WHAT: the stable identifiers of the commands of the application, the input
 +#       contexts they belong to and the key combinations that trigger them.
@@ -1659,11 +1659,11 @@ index 0000000..f7e70c5
 +#       triggered. A keyboard, a mouse, a finger, a television remote control
 +#       and a gamepad all deliver the same action identifier, so the same
 +#       command works on every platform without a second implementation.
-+# EXAMPLE: `let action = phocommander_keymap::ActionId::new("panel.copy")?;`
++# EXAMPLE: `let action = phaircommander_keymap::ActionId::new("panel.copy")?;`
 +
 +[package]
-+name = "phocommander-keymap"
-+description = "Action catalogue, input contexts and key bindings of Phocommander."
++name = "phaircommander-keymap"
++description = "Action catalogue, input contexts and key bindings of PhairCommander."
 +version.workspace = true
 +edition.workspace = true
 +rust-version.workspace = true
@@ -1677,11 +1677,11 @@ index 0000000..f7e70c5
 +
 +[lints]
 +workspace = true
-diff --git a/crates/phocommander-keymap/src/bindings.rs b/crates/phocommander-keymap/src/bindings.rs
+diff --git a/crates/phaircommander-keymap/src/bindings.rs b/crates/phaircommander-keymap/src/bindings.rs
 new file mode 100644
 index 0000000..e593778
 --- /dev/null
-+++ b/crates/phocommander-keymap/src/bindings.rs
++++ b/crates/phaircommander-keymap/src/bindings.rs
 @@ -0,0 +1,334 @@
 +//! The key bindings of one input context.
 +//!
@@ -1696,9 +1696,9 @@ index 0000000..e593778
 +//! EXAMPLE:
 +//! ```no_run
 +//! use std::collections::BTreeMap;
-+//! use phocommander_keymap::{Bindings, Context};
++//! use phaircommander_keymap::{Bindings, Context};
 +//!
-+//! # fn main() -> Result<(), phocommander_keymap::BindingError> {
++//! # fn main() -> Result<(), phaircommander_keymap::BindingError> {
 +//! let mut table = BTreeMap::new();
 +//! table.insert("panel.copy".to_string(), "F5".to_string());
 +//!
@@ -1738,9 +1738,9 @@ index 0000000..e593778
 +    /// EXAMPLE:
 +    /// ```no_run
 +    /// use std::collections::BTreeMap;
-+    /// use phocommander_keymap::{Bindings, Context};
++    /// use phaircommander_keymap::{Bindings, Context};
 +    ///
-+    /// # fn main() -> Result<(), phocommander_keymap::BindingError> {
++    /// # fn main() -> Result<(), phaircommander_keymap::BindingError> {
 +    /// let mut table = BTreeMap::new();
 +    /// table.insert("panel.copy".to_string(), "F5".to_string());
 +    /// let bindings = Bindings::from_table(Context::Keyboard, &table)?;
@@ -1768,9 +1768,9 @@ index 0000000..e593778
 +    ///
 +    /// EXAMPLE:
 +    /// ```no_run
-+    /// use phocommander_keymap::{ActionId, Bindings, Context};
++    /// use phaircommander_keymap::{ActionId, Bindings, Context};
 +    ///
-+    /// # fn main() -> Result<(), phocommander_keymap::BindingError> {
++    /// # fn main() -> Result<(), phaircommander_keymap::BindingError> {
 +    /// let mut bindings = Bindings::new(Context::Keyboard);
 +    /// bindings.bind(ActionId::new("panel.copy")?, "F5")?;
 +    /// assert!(bindings.bind(ActionId::new("panel.view")?, "").is_err());
@@ -1822,9 +1822,9 @@ index 0000000..e593778
 +    ///
 +    /// EXAMPLE:
 +    /// ```no_run
-+    /// use phocommander_keymap::{ActionId, Bindings, Context};
++    /// use phaircommander_keymap::{ActionId, Bindings, Context};
 +    ///
-+    /// # fn main() -> Result<(), phocommander_keymap::BindingError> {
++    /// # fn main() -> Result<(), phaircommander_keymap::BindingError> {
 +    /// let mut bindings = Bindings::new(Context::Keyboard);
 +    /// bindings.bind(ActionId::new("panel.copy")?, "F5")?;
 +    /// bindings.bind(ActionId::new("file.copy")?, "F5")?;
@@ -2017,13 +2017,13 @@ index 0000000..e593778
 +        assert_eq!(bindings.len(), 0);
 +    }
 +}
-diff --git a/crates/phocommander-keymap/src/catalog.rs b/crates/phocommander-keymap/src/catalog.rs
+diff --git a/crates/phaircommander-keymap/src/catalog.rs b/crates/phaircommander-keymap/src/catalog.rs
 new file mode 100644
 index 0000000..d74db29
 --- /dev/null
-+++ b/crates/phocommander-keymap/src/catalog.rs
++++ b/crates/phaircommander-keymap/src/catalog.rs
 @@ -0,0 +1,318 @@
-+//! The action catalogue of Phocommander.
++//! The action catalogue of PhairCommander.
 +//!
 +//! WHAT: the stable identifier of a command ([`ActionId`]) and the input
 +//!       contexts ([`Context`]) in which a command can be triggered.
@@ -2034,9 +2034,9 @@ index 0000000..d74db29
 +//!       the configuration file and into the documentation.
 +//! EXAMPLE:
 +//! ```no_run
-+//! use phocommander_keymap::{ActionId, Context};
++//! use phaircommander_keymap::{ActionId, Context};
 +//!
-+//! # fn main() -> Result<(), phocommander_keymap::ActionIdError> {
++//! # fn main() -> Result<(), phaircommander_keymap::ActionIdError> {
 +//! let action = ActionId::new("panel.copy")?;
 +//! assert_eq!(action.as_str(), "panel.copy");
 +//! assert_eq!(Context::Dpad.config_name(), "dpad");
@@ -2130,9 +2130,9 @@ index 0000000..d74db29
 +    ///
 +    /// EXAMPLE:
 +    /// ```no_run
-+    /// use phocommander_keymap::ActionId;
++    /// use phaircommander_keymap::ActionId;
 +    ///
-+    /// # fn main() -> Result<(), phocommander_keymap::ActionIdError> {
++    /// # fn main() -> Result<(), phaircommander_keymap::ActionIdError> {
 +    /// assert!(ActionId::new("panel.copy").is_ok());
 +    /// assert!(ActionId::new("panel..copy").is_err());
 +    /// # Ok(())
@@ -2341,13 +2341,13 @@ index 0000000..d74db29
 +        assert_eq!(Context::from_config_name("gamepad"), None);
 +    }
 +}
-diff --git a/crates/phocommander-keymap/src/keymap.rs b/crates/phocommander-keymap/src/keymap.rs
+diff --git a/crates/phaircommander-keymap/src/keymap.rs b/crates/phaircommander-keymap/src/keymap.rs
 new file mode 100644
 index 0000000..a2db0ce
 --- /dev/null
-+++ b/crates/phocommander-keymap/src/keymap.rs
++++ b/crates/phaircommander-keymap/src/keymap.rs
 @@ -0,0 +1,187 @@
-+//! The complete keymap of Phocommander.
++//! The complete keymap of PhairCommander.
 +//!
 +//! WHAT: the bindings of every input context ([`Keymap`]).
 +//! WHY: the same key combination may be used in different contexts — `F5`
@@ -2358,9 +2358,9 @@ index 0000000..a2db0ce
 +//! EXAMPLE:
 +//! ```no_run
 +//! use std::collections::BTreeMap;
-+//! use phocommander_keymap::{Context, Keymap};
++//! use phaircommander_keymap::{Context, Keymap};
 +//!
-+//! # fn main() -> Result<(), phocommander_keymap::BindingError> {
++//! # fn main() -> Result<(), phaircommander_keymap::BindingError> {
 +//! let mut keyboard = BTreeMap::new();
 +//! keyboard.insert("panel.copy".to_string(), "F5".to_string());
 +//!
@@ -2378,7 +2378,7 @@ index 0000000..a2db0ce
 +use crate::bindings::{BindingConflict, BindingError, Bindings};
 +use crate::catalog::{ActionId, Context};
 +
-+/// The complete keymap of Phocommander.
++/// The complete keymap of PhairCommander.
 +#[derive(Debug, Clone, PartialEq, Eq, Default)]
 +pub struct Keymap {
 +    contexts: BTreeMap<Context, Bindings>,
@@ -2400,9 +2400,9 @@ index 0000000..a2db0ce
 +    /// EXAMPLE:
 +    /// ```no_run
 +    /// use std::collections::BTreeMap;
-+    /// use phocommander_keymap::{Context, Keymap};
++    /// use phaircommander_keymap::{Context, Keymap};
 +    ///
-+    /// # fn main() -> Result<(), phocommander_keymap::BindingError> {
++    /// # fn main() -> Result<(), phaircommander_keymap::BindingError> {
 +    /// let mut keyboard = BTreeMap::new();
 +    /// keyboard.insert("panel.copy".to_string(), "F5".to_string());
 +    ///
@@ -2534,13 +2534,13 @@ index 0000000..a2db0ce
 +        assert!(keymap.conflicts().is_empty());
 +    }
 +}
-diff --git a/crates/phocommander-keymap/src/lib.rs b/crates/phocommander-keymap/src/lib.rs
+diff --git a/crates/phaircommander-keymap/src/lib.rs b/crates/phaircommander-keymap/src/lib.rs
 new file mode 100644
 index 0000000..7f01251
 --- /dev/null
-+++ b/crates/phocommander-keymap/src/lib.rs
++++ b/crates/phaircommander-keymap/src/lib.rs
 @@ -0,0 +1,30 @@
-+//! The action catalogue and the key bindings of Phocommander.
++//! The action catalogue and the key bindings of PhairCommander.
 +//!
 +//! WHAT: the stable identifiers of the commands of the application
 +//!       ([`catalog`]), the key bindings of one context ([`bindings`]) and the
@@ -2553,9 +2553,9 @@ index 0000000..7f01251
 +//!       reported here, where it can be found.
 +//! EXAMPLE:
 +//! ```no_run
-+//! use phocommander_keymap::{ActionId, Context};
++//! use phaircommander_keymap::{ActionId, Context};
 +//!
-+//! # fn main() -> Result<(), phocommander_keymap::ActionIdError> {
++//! # fn main() -> Result<(), phaircommander_keymap::ActionIdError> {
 +//! let action = ActionId::new("panel.copy")?;
 +//! assert_eq!(action.as_str(), "panel.copy");
 +//! assert_eq!(Context::Dpad.config_name(), "dpad");
@@ -2570,13 +2570,13 @@ index 0000000..7f01251
 +pub use bindings::{BindingConflict, BindingError, Bindings};
 +pub use catalog::{ActionId, ActionIdError, Context};
 +pub use keymap::Keymap;
-diff --git a/crates/phocommander-ops/Cargo.toml b/crates/phocommander-ops/Cargo.toml
+diff --git a/crates/phaircommander-ops/Cargo.toml b/crates/phaircommander-ops/Cargo.toml
 new file mode 100644
 index 0000000..8865530
 --- /dev/null
-+++ b/crates/phocommander-ops/Cargo.toml
++++ b/crates/phaircommander-ops/Cargo.toml
 @@ -0,0 +1,22 @@
-+# The file operations of Phocommander.
++# The file operations of PhairCommander.
 +#
 +# WHAT: the crate that will copy, move, rename and delete files.
 +# WHY: the operations run in the background, in a job queue, so that the
@@ -2586,8 +2586,8 @@ index 0000000..8865530
 +# EXAMPLE: the public API arrives in milestone M1.
 +
 +[package]
-+name = "phocommander-ops"
-+description = "File operations and the job queue of Phocommander."
++name = "phaircommander-ops"
++description = "File operations and the job queue of PhairCommander."
 +version.workspace = true
 +edition.workspace = true
 +rust-version.workspace = true
@@ -2598,13 +2598,13 @@ index 0000000..8865530
 +
 +[lints]
 +workspace = true
-diff --git a/crates/phocommander-ops/src/lib.rs b/crates/phocommander-ops/src/lib.rs
+diff --git a/crates/phaircommander-ops/src/lib.rs b/crates/phaircommander-ops/src/lib.rs
 new file mode 100644
 index 0000000..757a9b6
 --- /dev/null
-+++ b/crates/phocommander-ops/src/lib.rs
++++ b/crates/phaircommander-ops/src/lib.rs
 @@ -0,0 +1,22 @@
-+//! The file operations of Phocommander.
++//! The file operations of PhairCommander.
 +//!
 +//! WHAT: the crate that owns copying, moving, renaming and deleting files
 +//!       and the job queue that runs them in the background.
@@ -2623,16 +2623,16 @@ index 0000000..757a9b6
 +//! EXAMPLE:
 +//! ```no_run
 +//! // Milestone M1 will look like this:
-+//! // let job = phocommander_ops::Job::copy(source, destination);
++//! // let job = phaircommander_ops::Job::copy(source, destination);
 +//! // queue.enqueue(job)?;
 +//! ```
-diff --git a/crates/phocommander-remote/Cargo.toml b/crates/phocommander-remote/Cargo.toml
+diff --git a/crates/phaircommander-remote/Cargo.toml b/crates/phaircommander-remote/Cargo.toml
 new file mode 100644
 index 0000000..4b68a26
 --- /dev/null
-+++ b/crates/phocommander-remote/Cargo.toml
++++ b/crates/phaircommander-remote/Cargo.toml
 @@ -0,0 +1,22 @@
-+# The network sources of Phocommander.
++# The network sources of PhairCommander.
 +#
 +# WHAT: the crate that will offer directories that live on another machine.
 +# WHY: a remote source is not a second kind of file manager, it is another
@@ -2642,8 +2642,8 @@ index 0000000..4b68a26
 +# EXAMPLE: the public API arrives in milestone M6.
 +
 +[package]
-+name = "phocommander-remote"
-+description = "Network sources — SFTP, FTP, SMB, WebDAV and S3 — of Phocommander."
++name = "phaircommander-remote"
++description = "Network sources — SFTP, FTP, SMB, WebDAV and S3 — of PhairCommander."
 +version.workspace = true
 +edition.workspace = true
 +rust-version.workspace = true
@@ -2654,13 +2654,13 @@ index 0000000..4b68a26
 +
 +[lints]
 +workspace = true
-diff --git a/crates/phocommander-remote/src/lib.rs b/crates/phocommander-remote/src/lib.rs
+diff --git a/crates/phaircommander-remote/src/lib.rs b/crates/phaircommander-remote/src/lib.rs
 new file mode 100644
 index 0000000..8af1e29
 --- /dev/null
-+++ b/crates/phocommander-remote/src/lib.rs
++++ b/crates/phaircommander-remote/src/lib.rs
 @@ -0,0 +1,24 @@
-+//! The network sources of Phocommander.
++//! The network sources of PhairCommander.
 +//!
 +//! WHAT: the crate that offers directories which live on another machine —
 +//!       SFTP, FTP, SMB, WebDAV and S3-compatible object storage.
@@ -2682,26 +2682,26 @@ index 0000000..8af1e29
 +//! EXAMPLE:
 +//! ```no_run
 +//! // Milestone M6 will look like this:
-+//! // let entries = phocommander_remote::list(&connection)?;
++//! // let entries = phaircommander_remote::list(&connection)?;
 +//! ```
-diff --git a/crates/phocommander-ui/Cargo.toml b/crates/phocommander-ui/Cargo.toml
+diff --git a/crates/phaircommander-ui/Cargo.toml b/crates/phaircommander-ui/Cargo.toml
 new file mode 100644
 index 0000000..ac9910b
 --- /dev/null
-+++ b/crates/phocommander-ui/Cargo.toml
++++ b/crates/phaircommander-ui/Cargo.toml
 @@ -0,0 +1,23 @@
-+# The user interface of Phocommander.
++# The user interface of PhairCommander.
 +#
 +# WHAT: the crate that draws the two panels, the theme and the dialogs.
 +# WHY: the user interface is the only crate that knows about egui. It keeps
 +#       the state of a directory list outside of the immediate mode context,
 +#       so that a list with a hundred thousand entries does not have to be
 +#       rebuilt in every frame.
-+# EXAMPLE: `let visuals = phocommander_ui::visuals(Theme::Dark, false);`
++# EXAMPLE: `let visuals = phaircommander_ui::visuals(Theme::Dark, false);`
 +
 +[package]
-+name = "phocommander-ui"
-+description = "The egui user interface of Phocommander."
++name = "phaircommander-ui"
++description = "The egui user interface of PhairCommander."
 +version.workspace = true
 +edition.workspace = true
 +rust-version.workspace = true
@@ -2713,13 +2713,13 @@ index 0000000..ac9910b
 +
 +[lints]
 +workspace = true
-diff --git a/crates/phocommander-ui/src/lib.rs b/crates/phocommander-ui/src/lib.rs
+diff --git a/crates/phaircommander-ui/src/lib.rs b/crates/phaircommander-ui/src/lib.rs
 new file mode 100644
 index 0000000..66a3c90
 --- /dev/null
-+++ b/crates/phocommander-ui/src/lib.rs
++++ b/crates/phaircommander-ui/src/lib.rs
 @@ -0,0 +1,27 @@
-+//! The user interface of Phocommander.
++//! The user interface of PhairCommander.
 +//!
 +//! WHAT: the crate that draws the two panels, the theme and the dialogs with
 +//!       egui.
@@ -2737,7 +2737,7 @@ index 0000000..66a3c90
 +//!
 +//! EXAMPLE:
 +//! ```no_run
-+//! use phocommander_ui::{visuals, Theme};
++//! use phaircommander_ui::{visuals, Theme};
 +//!
 +//! let visuals = visuals(Theme::Dark, false);
 +//! assert!(visuals.dark_mode);
@@ -2746,13 +2746,13 @@ index 0000000..66a3c90
 +pub mod theme;
 +
 +pub use theme::{Theme, visuals};
-diff --git a/crates/phocommander-ui/src/theme.rs b/crates/phocommander-ui/src/theme.rs
+diff --git a/crates/phaircommander-ui/src/theme.rs b/crates/phaircommander-ui/src/theme.rs
 new file mode 100644
 index 0000000..87ac4a6
 --- /dev/null
-+++ b/crates/phocommander-ui/src/theme.rs
++++ b/crates/phaircommander-ui/src/theme.rs
 @@ -0,0 +1,134 @@
-+//! The theme of Phocommander.
++//! The theme of PhairCommander.
 +//!
 +//! WHAT: the colour scheme the user chose and the egui visuals that belong
 +//!       to it.
@@ -2762,7 +2762,7 @@ index 0000000..87ac4a6
 +//!       application can talk about "dark" instead of about colour values.
 +//! EXAMPLE:
 +//! ```no_run
-+//! use phocommander_ui::{visuals, Theme};
++//! use phaircommander_ui::{visuals, Theme};
 +//!
 +//! assert!(visuals(Theme::Dark, false).dark_mode);
 +//! assert!(!visuals(Theme::Light, true).dark_mode);
@@ -2815,7 +2815,7 @@ index 0000000..87ac4a6
 +///
 +/// EXAMPLE:
 +/// ```no_run
-+/// use phocommander_ui::{visuals, Theme};
++/// use phaircommander_ui::{visuals, Theme};
 +///
 +/// assert!(visuals(Theme::System, true).dark_mode);
 +/// assert!(!visuals(Theme::System, false).dark_mode);
@@ -2886,13 +2886,13 @@ index 0000000..87ac4a6
 +        assert_eq!(sorted.len(), spellings.len());
 +    }
 +}
-diff --git a/crates/phocommander-viewer/Cargo.toml b/crates/phocommander-viewer/Cargo.toml
+diff --git a/crates/phaircommander-viewer/Cargo.toml b/crates/phaircommander-viewer/Cargo.toml
 new file mode 100644
 index 0000000..b6e33fb
 --- /dev/null
-+++ b/crates/phocommander-viewer/Cargo.toml
++++ b/crates/phaircommander-viewer/Cargo.toml
 @@ -0,0 +1,21 @@
-+# The file viewer of Phocommander.
++# The file viewer of PhairCommander.
 +#
 +# WHAT: the crate that will show the content of a file inside the application.
 +# WHY: the viewer is what makes the application a tool and not only a file
@@ -2901,8 +2901,8 @@ index 0000000..b6e33fb
 +# EXAMPLE: the public API arrives in milestone M1.
 +
 +[package]
-+name = "phocommander-viewer"
-+description = "Viewer registry and format adapters of Phocommander."
++name = "phaircommander-viewer"
++description = "Viewer registry and format adapters of PhairCommander."
 +version.workspace = true
 +edition.workspace = true
 +rust-version.workspace = true
@@ -2913,13 +2913,13 @@ index 0000000..b6e33fb
 +
 +[lints]
 +workspace = true
-diff --git a/crates/phocommander-viewer/src/lib.rs b/crates/phocommander-viewer/src/lib.rs
+diff --git a/crates/phaircommander-viewer/src/lib.rs b/crates/phaircommander-viewer/src/lib.rs
 new file mode 100644
 index 0000000..3419010
 --- /dev/null
-+++ b/crates/phocommander-viewer/src/lib.rs
++++ b/crates/phaircommander-viewer/src/lib.rs
 @@ -0,0 +1,22 @@
-+//! The file viewer of Phocommander.
++//! The file viewer of PhairCommander.
 +//!
 +//! WHAT: the crate that shows the content of a file inside the application —
 +//!       text, hexadecimal dump, images, the content of an archive and the
@@ -2939,7 +2939,7 @@ index 0000000..3419010
 +//! EXAMPLE:
 +//! ```no_run
 +//! // Milestone M1 will look like this:
-+//! // let content = phocommander_viewer::show(&path)?;
++//! // let content = phaircommander_viewer::show(&path)?;
 +//! ```
 diff --git a/docs/adr/ADR-0001-cargo-workspace-and-module-boundaries.md b/docs/adr/ADR-0001-cargo-workspace-and-module-boundaries.md
 new file mode 100644
@@ -2965,7 +2965,7 @@ index 0000000..54def17
 +Two facts make the rule less obvious than it looks.
 +
 +First, the rule as written forbids every dependency between two crates of the same level,
-+including a dependency on `phocommander-core`. The sibling project Photocraft, whose pattern
++including a dependency on `phaircommander-core`. The sibling project Photocraft, whose pattern
 +the specification cites as the model, does the opposite: `crates/algo` depends on
 +`crates/geom` and `crates/color`, and 24 of its 27 crates depend on at least one sibling. The
 +requirement catalogue of this project reproduces the strict wording in FR-116.
@@ -2974,7 +2974,7 @@ index 0000000..54def17
 +depend on a sibling, then no two crates may share a type, a helper function or a constant.
 +Everything shared has to travel as data through the composition root — the application — or it
 +has to exist twice. The architecture page of this repository states in rule 2 that "the shared
-+part belongs in `phocommander-core`", which is exactly the dependency the strict rule forbids.
++part belongs in `phaircommander-core`", which is exactly the dependency the strict rule forbids.
 +The rule and the guidance contradict each other, and the contradiction has to be resolved
 +before M1 writes the first line of real code.
 +
@@ -3012,7 +3012,7 @@ index 0000000..54def17
 +composition root, and the composition root is the application:
 +
 +- a limit that more than one crate has to agree on is written down exactly once, in
-+  `phocommander-core::config`, and reaches the other crates as a value that the application
++  `phaircommander-core::config`, and reaches the other crates as a value that the application
 +  passes to them;
 +- a type that crosses a crate boundary is a plain `std` type (`Path`, `PathBuf`, `String`,
 +  `u64`) or a value that the application maps between the crates that own it;
@@ -3022,7 +3022,7 @@ index 0000000..54def17
 +**4. The contradiction between the strict rule and the architecture page is recorded here
 +and not resolved by the architect.** Two ways out exist, and the choice belongs to the owner:
 +
-+- **Option A — one named exception.** `phocommander-core` becomes the vocabulary crate: every
++- **Option A — one named exception.** `phaircommander-core` becomes the vocabulary crate: every
 +  other crate may depend on it, and no crate may depend on any other sibling. The gate gets
 +  one additional allowed edge, the specification keeps its wording, and the architecture page
 +  becomes correct.
@@ -3035,7 +3035,7 @@ index 0000000..54def17
 +### Positive
 +-
 +The rule is a machine rule. `scripts/check-crate-boundaries.sh` proves it: the negative test
-+builds a dependency of `phocommander-core` on `phocommander-ui`, the gate reports the
++builds a dependency of `phaircommander-core` on `phaircommander-ui`, the gate reports the
 +violation and exits with code 1, the dependency is removed and the gate exits with code 0.
 +-
 +The core stays testable on every platform, because it depends on nothing but `thiserror`.
@@ -3054,7 +3054,7 @@ index 0000000..54def17
 +-
 +The strict rule makes the flat structure expensive: a type that is needed in two crates must
 +either be a `std` type, or be mapped in the application. For a value such as the conflict
-+policy this means that `phocommander-config` and `phocommander-ops` will each define their
++policy this means that `phaircommander-config` and `phaircommander-ops` will each define their
 +own enum for the same file format until the owner decides about Option A.
 +-
 +Until the decision is taken, the architecture page of this repository contradicts the gate.
@@ -3064,7 +3064,7 @@ index 0000000..54def17
 +dependency. The test kit therefore lives in the package `tests`, outside the level.
 +-
 +The rule as written also forbids a cycle-free but harmless dependency such as
-+`phocommander-ops` → `phocommander-core`, which Photocraft uses in 24 of its 27 crates.
++`phaircommander-ops` → `phaircommander-core`, which Photocraft uses in 24 of its 27 crates.
 +
 +## Alternatives Considered
 +-
@@ -3115,7 +3115,7 @@ index 0000000..9c334f4
 +
 +**1. One abstraction, one method that matters.** The core asks a source for the content of a
 +directory, and a source answers with a list of entries. The interface lives in
-+`phocommander-core`, because the core is the only level that every other level may use.
++`phaircommander-core`, because the core is the only level that every other level may use.
 +
 +```rust
 +/// One entry of a directory, as the core sees it.
@@ -3194,7 +3194,7 @@ index 0000000..9c334f4
 +distinction into a runtime check instead of into the type.
 +-
 +ADR-0001 makes this expensive: the trait and the `Entry` type live in
-+`phocommander-core`, and no other crate may depend on `phocommander-core` under the strict
++`phaircommander-core`, and no other crate may depend on `phaircommander-core` under the strict
 +reading of the boundary rule. The interface is therefore, for the moment, a decision on
 +paper. It becomes code as soon as the owner has decided about Option A of ADR-0001 — or the
 +composition root has to pass the trait object around, which is possible but clumsy.
@@ -3254,7 +3254,7 @@ index 0000000..1e4ae83
 +application — turns them into what the user sees.
 +
 +```rust
-+// in phocommander-core
++// in phaircommander-core
 +#[derive(Debug, thiserror::Error)]
 +pub enum Error {
 +    NoConfigDirectory,
@@ -3350,7 +3350,7 @@ index 0000000..1e4ae83
 +
 +## Alternatives Considered
 +-
-+**One error enum for the whole project in `phocommander-core`.** Rejected: under the
++**One error enum for the whole project in `phaircommander-core`.** Rejected: under the
 +strict boundary rule of ADR-0001 the core would have to name the failures of crates that may
 +not depend on it, and every crate would have to depend on the core to use the enum — the
 +forbidden sibling dependency.
@@ -3412,7 +3412,7 @@ index 0000000..7d9fc05
 +the library; the decision about *where* something is written comes from this project.
 +
 +**2. Every target path is resolved by one function, and only by that function.**
-+`phocommander_archive::resolve_entry_name` turns the untrusted name of an entry into a
++`phaircommander_archive::resolve_entry_name` turns the untrusted name of an entry into a
 +relative path. It refuses:
 +
 +| Refused | Because |
@@ -3444,7 +3444,7 @@ index 0000000..7d9fc05
 +the adapter of M1 and is recorded here so that every adapter makes the same choice.
 +
 +**5. Three limits, and they are read from one place.** The canonical values live in
-+`phocommander-core::config` and reach the adapter as values:
++`phaircommander-core::config` and reach the adapter as values:
 +
 +| Limit | Value | What it stops |
 +|---|---|---|
@@ -3530,24 +3530,24 @@ index 0000000..7d9fc05
 +-
 +**A different `zip` version with a newer fix.** The pin is `9.0.5`; the resolved version is
 +`9.1.0`. A newer version is acceptable — the pin is a minimum, not an exact version.
-diff --git a/platform/phocommander-platform/Cargo.toml b/platform/phocommander-platform/Cargo.toml
+diff --git a/platform/phaircommander-platform/Cargo.toml b/platform/phaircommander-platform/Cargo.toml
 new file mode 100644
 index 0000000..05dbe39
 --- /dev/null
-+++ b/platform/phocommander-platform/Cargo.toml
++++ b/platform/phaircommander-platform/Cargo.toml
 @@ -0,0 +1,25 @@
-+# The platform adapters of Phocommander.
++# The platform adapters of PhairCommander.
 +#
-+# WHAT: the adapters between Phocommander and the operating system — the
++# WHAT: the adapters between PhairCommander and the operating system — the
 +#       host platform, the configuration directory, the primary modifier key.
 +# WHY: the six target systems spell the same things differently. The
 +#       differences are collected here, so that the crates above stay free of
 +#       `cfg(target_os)` and can be tested on every platform.
-+# EXAMPLE: `let platform = phocommander_platform::host_platform();`
++# EXAMPLE: `let platform = phaircommander_platform::host_platform();`
 +
 +[package]
-+name = "phocommander-platform"
-+description = "Operating system adapters of Phocommander."
++name = "phaircommander-platform"
++description = "Operating system adapters of PhairCommander."
 +version.workspace = true
 +edition.workspace = true
 +rust-version.workspace = true
@@ -3556,16 +3556,16 @@ index 0000000..05dbe39
 +publish = false
 +
 +[dependencies]
-+phocommander-core = { path = "../../crates/phocommander-core" }
++phaircommander-core = { path = "../../crates/phaircommander-core" }
 +dirs = { workspace = true }
 +
 +[lints]
 +workspace = true
-diff --git a/platform/phocommander-platform/src/host.rs b/platform/phocommander-platform/src/host.rs
+diff --git a/platform/phaircommander-platform/src/host.rs b/platform/phaircommander-platform/src/host.rs
 new file mode 100644
 index 0000000..b27b142
 --- /dev/null
-+++ b/platform/phocommander-platform/src/host.rs
++++ b/platform/phaircommander-platform/src/host.rs
 @@ -0,0 +1,180 @@
 +//! The host platform and the places it uses.
 +//!
@@ -3577,16 +3577,16 @@ index 0000000..b27b142
 +//!       dark?". The differences are written down here once.
 +//! EXAMPLE:
 +//! ```no_run
-+//! use phocommander_platform::{host_platform, primary_modifier};
++//! use phaircommander_platform::{host_platform, primary_modifier};
 +//!
 +//! println!("{} uses {}", host_platform().name(), primary_modifier());
 +//! ```
 +
 +use std::path::PathBuf;
 +
-+use phocommander_core::Error;
++use phaircommander_core::Error;
 +
-+/// The operating system Phocommander runs on.
++/// The operating system PhairCommander runs on.
 +#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
 +pub enum Platform {
 +    /// macOS — the first platform to be delivered.
@@ -3660,17 +3660,17 @@ index 0000000..b27b142
 +    host_platform().primary_modifier()
 +}
 +
-+/// The directory in which Phocommander stores its configuration file.
++/// The directory in which PhairCommander stores its configuration file.
 +///
 +/// WHY: the location follows the conventions of the operating system:
-+/// `~/Library/Application Support/Phocommander` on macOS,
-+/// `%APPDATA%\Phocommander` on Windows and `$XDG_CONFIG_HOME/phocommander`
++/// `~/Library/Application Support/PhairCommander` on macOS,
++/// `%APPDATA%\PhairCommander` on Windows and `$XDG_CONFIG_HOME/phaircommander`
 +/// on Linux and BSD. A platform that reports no such directory is an error
 +/// the application has to report, not a reason to guess a path.
 +///
 +/// EXAMPLE:
 +/// ```no_run
-+/// use phocommander_platform::config_directory;
++/// use phaircommander_platform::config_directory;
 +///
 +/// match config_directory() {
 +///     Ok(path) => println!("configuration in {}", path.display()),
@@ -3680,8 +3680,8 @@ index 0000000..b27b142
 +pub fn config_directory() -> Result<PathBuf, Error> {
 +    let base = dirs::config_dir().ok_or(Error::NoConfigDirectory)?;
 +    let name = match host_platform() {
-+        Platform::MacOs | Platform::Ios | Platform::Windows => "Phocommander",
-+        Platform::Linux | Platform::Bsd | Platform::Android => "phocommander",
++        Platform::MacOs | Platform::Ios | Platform::Windows => "PhairCommander",
++        Platform::Linux | Platform::Bsd | Platform::Android => "phaircommander",
 +    };
 +    Ok(base.join(name))
 +}
@@ -3743,17 +3743,17 @@ index 0000000..b27b142
 +                .file_name()
 +                .map(|name| name.to_string_lossy().to_string())
 +                .unwrap_or_default();
-+            assert!(name == "Phocommander" || name == "phocommander", "{name}");
++            assert!(name == "PhairCommander" || name == "phaircommander", "{name}");
 +        }
 +    }
 +}
-diff --git a/platform/phocommander-platform/src/lib.rs b/platform/phocommander-platform/src/lib.rs
+diff --git a/platform/phaircommander-platform/src/lib.rs b/platform/phaircommander-platform/src/lib.rs
 new file mode 100644
 index 0000000..4e1ed34
 --- /dev/null
-+++ b/platform/phocommander-platform/src/lib.rs
++++ b/platform/phaircommander-platform/src/lib.rs
 @@ -0,0 +1,23 @@
-+//! The platform adapters of Phocommander.
++//! The platform adapters of PhairCommander.
 +//!
 +//! WHAT: the differences between the six target systems — the host platform,
 +//!       the directory of the configuration file, the key that carries the
@@ -3768,7 +3768,7 @@ index 0000000..4e1ed34
 +//!
 +//! EXAMPLE:
 +//! ```no_run
-+//! use phocommander_platform::host_platform;
++//! use phaircommander_platform::host_platform;
 +//!
 +//! println!("{}", host_platform().name());
 +//! ```
@@ -3782,7 +3782,7 @@ index 0000000..ad24d04
 --- /dev/null
 +++ b/scripts/README.md
 @@ -0,0 +1,75 @@
-+# The check scripts of Phocommander
++# The check scripts of PhairCommander
 +
 +Two gates that the CI runs and that a contributor can run locally. Both are
 +plain shell scripts, they need no toolchain of their own and they change
@@ -3816,13 +3816,13 @@ index 0000000..ad24d04
 +
 +```console
 +$ ./scripts/check-crate-boundaries.sh
-+Phocommander - crate boundary gate
++PhairCommander - crate boundary gate
 +rule: apps/* -> platform/* -> crates/*, no crate below crates/ may depend
 +      on another crate below crates/, registry dependencies are not checked
 +
-+OK    apps/phocommander-desktop -> crates/phocommander-config (apps -> crates)
-+OK    apps/phocommander-desktop -> platform/phocommander-platform (apps -> platform)
-+OK    platform/phocommander-platform -> crates/phocommander-core (platform -> crates)
++OK    apps/phaircommander-desktop -> crates/phaircommander-config (apps -> crates)
++OK    apps/phaircommander-desktop -> platform/phaircommander-platform (apps -> platform)
++OK    platform/phaircommander-platform -> crates/phaircommander-core (platform -> crates)
 +
 +3 path dependencies checked, 0 violations
 +```
@@ -3841,7 +3841,7 @@ index 0000000..ad24d04
 +
 +```console
 +$ ./scripts/check-file-size.sh
-+Phocommander - file size gate
++PhairCommander - file size gate
 +soft limit: 400 lines (warning), hard limit: 550 lines (failure)
 +
 +0 files above the soft limit, 0 files above the hard limit
@@ -3865,7 +3865,7 @@ index 0000000..c7d674e
 @@ -0,0 +1,296 @@
 +#!/usr/bin/env bash
 +#
-+# check-crate-boundaries.sh — the dependency direction of the Phocommander
++# check-crate-boundaries.sh — the dependency direction of the PhairCommander
 +# workspace.
 +#
 +# WHAT: reads the Cargo.toml of every workspace member, evaluates every path
@@ -4037,7 +4037,7 @@ index 0000000..c7d674e
 +
 +# --- the check ----------------------------------------------------------------
 +
-+echo "Phocommander - crate boundary gate"
++echo "PhairCommander - crate boundary gate"
 +echo "rule: apps/* -> platform/* -> crates/*, no crate below crates/ may depend"
 +echo "      on another crate below crates/, registry dependencies are not checked"
 +echo ""
@@ -4165,7 +4165,7 @@ index 0000000..0ce7fc9
 --- /dev/null
 +++ b/xtask/Cargo.toml
 @@ -0,0 +1,22 @@
-+# The build helpers of Phocommander.
++# The build helpers of PhairCommander.
 +#
 +# WHAT: a small task runner that is called through `cargo xtask <command>`.
 +# WHY: the workspace has checks that do not belong into cargo itself — the
@@ -4175,7 +4175,7 @@ index 0000000..0ce7fc9
 +
 +[package]
 +name = "xtask"
-+description = "Build helpers of the Phocommander workspace."
++description = "Build helpers of the PhairCommander workspace."
 +version.workspace = true
 +edition.workspace = true
 +rust-version.workspace = true
@@ -4193,7 +4193,7 @@ index 0000000..2e470d1
 --- /dev/null
 +++ b/xtask/src/main.rs
 @@ -0,0 +1,62 @@
-+//! The build helpers of Phocommander.
++//! The build helpers of PhairCommander.
 +//!
 +//! WHAT: the task runner of the workspace. `cargo xtask check` runs
 +//!       `cargo check --workspace` and passes on its exit code.

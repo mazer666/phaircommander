@@ -1,4 +1,4 @@
-# Phocommander — interface profile "clean" (shipped).
+# PhairCommander — interface profile "clean" (shipped).
 #
 # WHAT: this file is the built-in profile `clean`. It is the interface with
 #       the least furniture: the two panels with their path, their file list
@@ -16,9 +16,9 @@
 # credentials (requirement FR-145).
 #
 # Location of the active profile directory:
-#   macOS:      ~/Library/Application Support/Phocommander/profiles/
-#   Windows:    %APPDATA%\Phocommander\profiles\
-#   Linux/BSD:  $XDG_CONFIG_HOME/phocommander/profiles/
+#   macOS:      ~/Library/Application Support/PhairCommander/profiles/
+#   Windows:    %APPDATA%\PhairCommander\profiles\
+#   Linux/BSD:  $XDG_CONFIG_HOME/phaircommander/profiles/
 #   Android:    app sandbox
 #   iPadOS:     app sandbox
 

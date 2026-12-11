@@ -3,7 +3,7 @@
 //!
 //! WHAT: every hostile archive of this file is **built at run time** in a
 //!       temporary directory — no binary file is stored in the repository —
-//!       and is then handed to the hardened extraction of `phocommander_archive`.
+//!       and is then handed to the hardened extraction of `phaircommander_archive`.
 //!       Each test performs the attack and then proves that the defence holds.
 //! WHY:  the specification names the hardening rules H-02 to H-06 and demands a
 //!       negative test for each of them: "For every hardening rule there is a
@@ -24,18 +24,18 @@
 //!
 //! EXAMPLE:
 //! ```text
-//! cargo test -p phocommander-integration-tests --test security_extraction_hardening
+//! cargo test -p phaircommander-integration-tests --test security_extraction_hardening
 //! ```
 
 use std::fs;
 use std::io::Write;
 use std::path::Path;
 
-use phocommander_archive::{
+use phaircommander_archive::{
     ArchiveError, EntryNameError, EntryOutcome, ExtractionOptions, RefusalReason, SkipReason,
     extract_archive, extract_entry,
 };
-use phocommander_testkit::{TempTree, count_files, directory_names};
+use phaircommander_testkit::{TempTree, count_files, directory_names};
 use zip::write::SimpleFileOptions;
 use zip::{CompressionMethod, System, ZipWriter};
 

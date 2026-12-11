@@ -21,7 +21,7 @@
 //! ```
 
 use libfuzzer_sys::fuzz_target;
-use phocommander_ops::template::{RenameInput, RenameRule, ReplaceRule, form_names};
+use phaircommander_ops::template::{RenameInput, RenameRule, ReplaceRule, form_names};
 use std::time::{Duration, UNIX_EPOCH};
 
 /// The rule that the fuzzer builds out of the bytes.

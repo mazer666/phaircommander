@@ -1,6 +1,6 @@
 # Privacy Policy
 
-Phocommander is a local program. It runs on your machine, shows you your files, and
+PhairCommander is a local program. It runs on your machine, shows you your files, and
 does nothing else.
 
 This document states which data is stored, where, how long it stays and how you
@@ -15,12 +15,12 @@ remove it — and, just as importantly, what never leaves your machine.
 | **Telemetry** | None. Not a counter, not a ping, not a crash report. |
 | **Analytics** | None. |
 | **Advertising** | None. No ad SDK, no sponsored placement, no affiliate link. |
-| **Cloud** | None. Phocommander operates no server of its own. |
+| **Cloud** | None. PhairCommander operates no server of its own. |
 | **Usage profiles** | None. No identifier is created for you or about you. |
 | **Registration** | Not needed. Every local function works without an account or a login. |
 | **Third parties** | None. There is no data processor, no subprocessor, no SDK that phones home. |
 
-The only network connection Phocommander ever opens is one **you** started, with a
+The only network connection PhairCommander ever opens is one **you** started, with a
 **server you** named. There is no other path out of the process — and that is checked
 mechanically: the CI gate fails if a crate from a telemetry or analytics category is
 referenced, and a test proves that starting the process opens no network connection.
@@ -29,7 +29,7 @@ referenced, and a test proves that starting the process opens no network connect
 
 ## What is stored
 
-Phocommander writes only what you configure it to write:
+PhairCommander writes only what you configure it to write:
 
 | Data | Where it comes from | Why it exists |
 |---|---|---|
@@ -38,7 +38,7 @@ Phocommander writes only what you configure it to write:
 | **Favourites** — folder and application favourites | Entries you create | So the places you return to are one keystroke away |
 | **Recently opened directories** | Directories you opened, if session restore is enabled (`[general] restore_session`) | So the program opens where you left off instead of at a default location |
 
-That is the complete list. Phocommander does **not** store:
+That is the complete list. PhairCommander does **not** store:
 
 - file contents, file names of files you did not open, or directory listings,
 - a browsing history beyond the "recently opened directories" above,
@@ -54,13 +54,13 @@ One central configuration file, in the location the operating system prescribes:
 
 | Platform | Location |
 |---|---|
-| macOS | `~/Library/Application Support/Phocommander/` |
-| Windows | `%APPDATA%\Phocommander\` |
-| Linux, BSD | `$XDG_CONFIG_HOME/phocommander/` (by default `~/.config/phocommander/`) |
+| macOS | `~/Library/Application Support/PhairCommander/` |
+| Windows | `%APPDATA%\PhairCommander\` |
+| Linux, BSD | `$XDG_CONFIG_HOME/phaircommander/` (by default `~/.config/phaircommander/`) |
 | Android, iPadOS | The application sandbox of the app |
 
 The file is plain TOML and readable with any text editor. It carries a `schema_version`
-field; when the format changes incompatibly, Phocommander migrates the file and keeps
+field; when the format changes incompatibly, PhairCommander migrates the file and keeps
 the original next to it as `.bak`. The `.bak` is yours to delete.
 
 Import and export of a configuration are possible so that you can move your settings
@@ -105,7 +105,7 @@ The secret is never written into the configuration file, and it is never written
 a log file. The keychain is accessed through the `keyring` crate.
 
 On platforms without a system keychain — Android and iPadOS without a Keychain
-extension — Phocommander falls back to the application sandbox and **tells you** that
+extension — PhairCommander falls back to the application sandbox and **tells you** that
 the data is then not protected by the operating system. Silently storing a password
 in a world-readable file would be the one thing worse.
 
@@ -113,7 +113,7 @@ in a world-readable file would be the one thing worse.
 
 ## Log files
 
-Phocommander writes a log for troubleshooting. The log contains the protocol, the
+PhairCommander writes a log for troubleshooting. The log contains the protocol, the
 time, the result and the duration of an operation. It contains **no user names, no
 server names and no IP addresses**. If a field is needed for a bug report, it is
 masked.
@@ -142,21 +142,21 @@ Only when you connect to one, and only what the operation needs.
 - No telemetry, no "usage ping", no heartbeat, no licence check.
 - No other file than the one you operated on.
 - No data to any third party: the connection goes directly between your program and
-  the server you named. Phocommander operates no intermediary server.
+  the server you named. PhairCommander operates no intermediary server.
 
-The server sees an ordinary client. It cannot tell that it is talking to Phocommander
+The server sees an ordinary client. It cannot tell that it is talking to PhairCommander
 rather than to any other file transfer program — there is nothing to tell.
 
 If you use a cloud provider via OAuth 2.0 or an S3-compatible target, the same rule
 applies: the token exchange and the file access happen directly between the program
 and the provider, the refresh token stays in the system keychain, and there is no
-Phocommander server in between.
+PhairCommander server in between.
 
 ---
 
 ## Children
 
-Phocommander is a file manager; it has no user accounts and collects no personal
+PhairCommander is a file manager; it has no user accounts and collects no personal
 data, so it has nothing to collect from or about a child.
 
 ---

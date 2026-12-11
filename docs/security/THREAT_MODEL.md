@@ -1,4 +1,4 @@
-# Phocommander — Threat Model
+# PhairCommander — Threat Model
 
 **Status:** M0 baseline, version 1.0 · **Date:** 24.10.2026 · **Owner:** Security & Privacy
 **Binding source:** [`docs/REQUIREMENTS.md`](../REQUIREMENTS.md) — sections *9 Security and Privacy Plan*, *4.8 Remote sources* and *2 Product Principles*. Where this document and the specification disagree, the specification wins and this document is the defect.
@@ -27,7 +27,7 @@ threat model that marks everything as "done" proves nothing.
 | `accepted` | The risk is knowingly kept. The reason is written down next to it. |
 
 **Current repository state at M0 (24.10.2026):** the workspace contains the crate skeletons and
-the first hardening component (`resolve_entry_name` in `phocommander-archive`), but no archive
+the first hardening component (`resolve_entry_name` in `phaircommander-archive`), but no archive
 reader, no extraction code and no file operation. Therefore no row below may claim
 `implemented` on the strength of code that does not exist yet. The one exception is stated
 explicitly where it occurs: rule H3 is `in progress`, because the lexical half of the path
@@ -47,11 +47,11 @@ acceptance document. "Should work" is not a status. "Not measured" is written as
 
 ### 1.1 The boundary
 
-The trust boundary of Phocommander runs **between the process and the filesystem**:
+The trust boundary of PhairCommander runs **between the process and the filesystem**:
 
 ```
         ┌──────────────────────────────────────────────┐
-        │  Phocommander process (trusted)              │
+        │  PhairCommander process (trusted)              │
         │  core · ops · archive · viewer · remote · ui │
         └───────────────┬──────────────────────────────┘
                         │  ← every byte crossing this line is untrusted
@@ -75,7 +75,7 @@ The attacker is **anyone who can put content in front of the user**. Concretely:
 | The sender of an archive | Chooses entry names, sizes, contents, Unix mode bits, symlink targets, compression ratio | Any archive the user opens, previews or extracts |
 | The author of a file on disk | Chooses the file name, the file size, the content, the symlink structure of the directory tree | Every directory the user lists, copies, searches or previews |
 | A hostile or compromised server | Chooses directory names, file names, reported sizes, timestamps, response size, response timing, protocol version, TLS certificate | Every remote source |
-| A local unprivileged process running as the same user | Writes and replaces files while Phocommander operates | TOCTOU windows, symlink swaps, race conditions |
+| A local unprivileged process running as the same user | Writes and replaces files while PhairCommander operates | TOCTOU windows, symlink swaps, race conditions |
 
 The attacker does **not** need to defeat cryptography, the sandbox or the user. The attacker
 needs the user to double-click one file, or the user to type one server address.
@@ -96,10 +96,10 @@ Two rules follow, and they are the reason the rest of this document exists:
 
 Stating this is part of the threat model; an unbounded scope is not a threat model.
 
-- Compromise of the operating system kernel, of the Phocommander process itself, or of the
-  user account by means unrelated to Phocommander.
+- Compromise of the operating system kernel, of the PhairCommander process itself, or of the
+  user account by means unrelated to PhairCommander.
 - Physical attacks on the host (cold boot, DMA, bus sniffing).
-- Malware that is already running as the user and does not need a Phocommander bug.
+- Malware that is already running as the user and does not need a PhairCommander bug.
 - Legal interception with a trusted root certificate installed in the system trust store —
   the user has already made that decision for every other application on the machine.
 - Denial of service that requires the attacker to already fill the user's disk.
@@ -142,22 +142,22 @@ the rule, not an optional extra.
 | # | Rule | Enforcement point | Negative test (planned) | Status |
 |---|---|---|---|---|
 | H1 | `zip` must be **9.0.5 or newer**. This is the newest published release and it fixes all four RustSec advisories listed below. | `Cargo.toml` (workspace dependency catalogue) | `scripts/check-dependency-pins.sh` asserts `zip >= 9.0.5`; `cargo deny check` fails on any advisory against the locked version | `in progress` — the pin is present (`zip = "9.0.5"`) and the advisory gate runs **green** against the real dependency graph (`advisories ok`, 24.10.2026, see §8.3). The dedicated pin script is not written yet, so a downgrade would only be caught by the advisory gate, not by a dedicated check. |
-| H2 | **Never call `extract()`** from `zip`, `tar` or any other crate. Iterate over the entries and write them yourself. | `crates/phocommander-archive` | `deny_extract_call.rs` — a source-level check that rejects `\.extract\(` in the archive crate; plus `extracts_archive_without_calling_extract` (behavioural) | `planned` |
-| H3 | **Canonicalise every target path and confine it to the destination directory** before the first byte is written. A path that resolves outside the destination is rejected, not repaired. | `crates/phocommander-archive` | `rejects_entry_that_escapes_the_destination`, `rejects_absolute_path_entry`, `rejects_entry_escaping_via_intermediate_symlink` | `in progress` — the **lexical** half exists: `resolve_entry_name` rejects absolute paths, `..` segments, control characters, Windows device names, alternate data streams and over-long names, with negative tests (`cargo test -p phocommander-archive`: 12 unit tests + 3 doc-tests green on 24.10.2026). The **canonicalisation and confinement against the destination directory** is not implemented yet: no `canonicalize` call exists anywhere in the tree, so a symlinked component *inside* the destination is still not detected. |
-| H4 | **Never create a symlink from archive material.** A symlink entry is reported and skipped; the extraction continues with the remaining entries. | `crates/phocommander-archive` | `skips_symlink_entry_instead_of_creating_it`, `symlink_entry_cannot_redirect_a_later_entry` | `planned` |
-| H5 | **Never carry over SUID, SGID or sticky bits.** The mode is masked to `0o644` for files and `0o755` for directories; the owner, group and other write bits are decided by the application, not by the archive. | `crates/phocommander-archive` | `drops_suid_and_sgid_bits_from_extracted_file`, `drops_suid_and_sgid_bits_from_extracted_directory` | `planned` |
-| H6 | **Decompression-bomb limits**: a limit on total extracted bytes, on the number of entries and on the size of a single entry. Exceeding a limit aborts the operation with a readable message. | `crates/phocommander-archive` | `aborts_when_total_size_limit_is_exceeded`, `aborts_when_entry_count_limit_is_exceeded`, `aborts_when_single_entry_size_limit_is_exceeded` | `planned` |
-| H7 | **SMB1 and NTLMv1 are not implemented.** SMB signing and SMB3 transport encryption are requested; a server that only offers SMB1 or NTLMv1 is rejected with a readable message — never "tried and maybe it works". | `crates/phocommander-remote` | `rejects_server_that_only_offers_smb1`, `rejects_server_that_only_offers_ntlmv1`, `requests_smb_signing_when_the_server_supports_it` | `planned` |
-| H8 | **HTTPS certificates are verified strictly. There is no opt-out.** A self-signed certificate may only be stored as a deliberately pinned, PIN-protected exception for exactly one host. | `crates/phocommander-remote` | `rejects_expired_certificate`, `rejects_hostname_mismatch`, `rejects_untrusted_self_signed_certificate`, `accepts_pinned_self_signed_certificate_for_that_host_only` | `planned` |
-| H9 | **Every network operation has a time limit** — connect, per-read and total. A server that never finishes produces a cancellation with a readable message, not a stuck job. | `crates/phocommander-remote` | `times_out_on_a_server_that_never_answers`, `times_out_on_a_server_that_stops_mid_response` | `planned` |
-| H10 | **Credentials live in the OS keychain, never in the configuration file.** The configuration file stores a keychain reference, not a secret. On platforms without a keychain the application falls back to the app sandbox and says so. | `crates/phocommander-remote`, `platform/phocommander-platform` | `configuration_file_contains_no_password`, `credential_round_trip_through_keyring` | `planned` |
-| H11 | **Symlinks are copied as symlinks, never dereferenced**, and are unlinked on delete instead of being deleted recursively. | `crates/phocommander-ops` | `copies_symlink_as_symlink_instead_of_following_it`, `deletes_symlink_without_following_it` | `planned` |
-| H12 | **Every parser validates its header before allocating.** Length, count and offset fields are range-checked against explicit limits. | `crates/phocommander-viewer`, `crates/phocommander-archive` | `rejects_text_file_with_implausible_length_field`, `rejects_image_header_with_implausible_dimensions`, fuzz targets `fuzz_archive_header`, `fuzz_image_header` | `planned` |
-| H13 | **Long paths are handled, not truncated.** `longPathAware` is set in the Windows manifest; a path that exceeds the limit produces a comprehensible error. | `apps/phocommander-desktop` | `windows_manifest_contains_long_path_aware` (manifest assertion), `reports_path_length_limit_instead_of_truncating` | `planned` |
-| H14 | **Permissions are requested, never taken.** The platform permission model of §6 is implemented as declared; nothing is escalated silently. | `platform/phocommander-platform` | `android_saf_mode_works_without_all_files_access`, `ipad_bookmark_access_can_be_revoked`, `macos_full_disk_access_denial_is_handled` | `planned` |
-| H15 | **The response size is bounded.** The client reads within a fixed budget and aborts when the budget is exhausted. | `crates/phocommander-remote` | `aborts_when_directory_listing_exceeds_the_budget`, `aborts_when_download_exceeds_the_budget` | `planned` |
-| H16 | **Remote names are normalised and validated.** Separators, control characters and over-long names are neutralised for display and for path building; the real name is preserved for the operation itself. | `crates/phocommander-remote` | `rejects_remote_name_containing_path_separators`, `rejects_remote_name_containing_control_characters`, `truncates_overlong_remote_name_for_display_only` | `planned` |
-| H17 | **Secure deletion follows NIST SP 800-88 Rev. 2**, with the *Clear* level as the default and the flash-media limitation stated in the user interface — not only in the manual. | `crates/phocommander-ops` | `clear_overwrite_replaces_the_file_content`, `secure_delete_ui_states_the_flash_media_limitation` | `planned` |
+| H2 | **Never call `extract()`** from `zip`, `tar` or any other crate. Iterate over the entries and write them yourself. | `crates/phaircommander-archive` | `deny_extract_call.rs` — a source-level check that rejects `\.extract\(` in the archive crate; plus `extracts_archive_without_calling_extract` (behavioural) | `planned` |
+| H3 | **Canonicalise every target path and confine it to the destination directory** before the first byte is written. A path that resolves outside the destination is rejected, not repaired. | `crates/phaircommander-archive` | `rejects_entry_that_escapes_the_destination`, `rejects_absolute_path_entry`, `rejects_entry_escaping_via_intermediate_symlink` | `in progress` — the **lexical** half exists: `resolve_entry_name` rejects absolute paths, `..` segments, control characters, Windows device names, alternate data streams and over-long names, with negative tests (`cargo test -p phaircommander-archive`: 12 unit tests + 3 doc-tests green on 24.10.2026). The **canonicalisation and confinement against the destination directory** is not implemented yet: no `canonicalize` call exists anywhere in the tree, so a symlinked component *inside* the destination is still not detected. |
+| H4 | **Never create a symlink from archive material.** A symlink entry is reported and skipped; the extraction continues with the remaining entries. | `crates/phaircommander-archive` | `skips_symlink_entry_instead_of_creating_it`, `symlink_entry_cannot_redirect_a_later_entry` | `planned` |
+| H5 | **Never carry over SUID, SGID or sticky bits.** The mode is masked to `0o644` for files and `0o755` for directories; the owner, group and other write bits are decided by the application, not by the archive. | `crates/phaircommander-archive` | `drops_suid_and_sgid_bits_from_extracted_file`, `drops_suid_and_sgid_bits_from_extracted_directory` | `planned` |
+| H6 | **Decompression-bomb limits**: a limit on total extracted bytes, on the number of entries and on the size of a single entry. Exceeding a limit aborts the operation with a readable message. | `crates/phaircommander-archive` | `aborts_when_total_size_limit_is_exceeded`, `aborts_when_entry_count_limit_is_exceeded`, `aborts_when_single_entry_size_limit_is_exceeded` | `planned` |
+| H7 | **SMB1 and NTLMv1 are not implemented.** SMB signing and SMB3 transport encryption are requested; a server that only offers SMB1 or NTLMv1 is rejected with a readable message — never "tried and maybe it works". | `crates/phaircommander-remote` | `rejects_server_that_only_offers_smb1`, `rejects_server_that_only_offers_ntlmv1`, `requests_smb_signing_when_the_server_supports_it` | `planned` |
+| H8 | **HTTPS certificates are verified strictly. There is no opt-out.** A self-signed certificate may only be stored as a deliberately pinned, PIN-protected exception for exactly one host. | `crates/phaircommander-remote` | `rejects_expired_certificate`, `rejects_hostname_mismatch`, `rejects_untrusted_self_signed_certificate`, `accepts_pinned_self_signed_certificate_for_that_host_only` | `planned` |
+| H9 | **Every network operation has a time limit** — connect, per-read and total. A server that never finishes produces a cancellation with a readable message, not a stuck job. | `crates/phaircommander-remote` | `times_out_on_a_server_that_never_answers`, `times_out_on_a_server_that_stops_mid_response` | `planned` |
+| H10 | **Credentials live in the OS keychain, never in the configuration file.** The configuration file stores a keychain reference, not a secret. On platforms without a keychain the application falls back to the app sandbox and says so. | `crates/phaircommander-remote`, `platform/phaircommander-platform` | `configuration_file_contains_no_password`, `credential_round_trip_through_keyring` | `planned` |
+| H11 | **Symlinks are copied as symlinks, never dereferenced**, and are unlinked on delete instead of being deleted recursively. | `crates/phaircommander-ops` | `copies_symlink_as_symlink_instead_of_following_it`, `deletes_symlink_without_following_it` | `planned` |
+| H12 | **Every parser validates its header before allocating.** Length, count and offset fields are range-checked against explicit limits. | `crates/phaircommander-viewer`, `crates/phaircommander-archive` | `rejects_text_file_with_implausible_length_field`, `rejects_image_header_with_implausible_dimensions`, fuzz targets `fuzz_archive_header`, `fuzz_image_header` | `planned` |
+| H13 | **Long paths are handled, not truncated.** `longPathAware` is set in the Windows manifest; a path that exceeds the limit produces a comprehensible error. | `apps/phaircommander-desktop` | `windows_manifest_contains_long_path_aware` (manifest assertion), `reports_path_length_limit_instead_of_truncating` | `planned` |
+| H14 | **Permissions are requested, never taken.** The platform permission model of §6 is implemented as declared; nothing is escalated silently. | `platform/phaircommander-platform` | `android_saf_mode_works_without_all_files_access`, `ipad_bookmark_access_can_be_revoked`, `macos_full_disk_access_denial_is_handled` | `planned` |
+| H15 | **The response size is bounded.** The client reads within a fixed budget and aborts when the budget is exhausted. | `crates/phaircommander-remote` | `aborts_when_directory_listing_exceeds_the_budget`, `aborts_when_download_exceeds_the_budget` | `planned` |
+| H16 | **Remote names are normalised and validated.** Separators, control characters and over-long names are neutralised for display and for path building; the real name is preserved for the operation itself. | `crates/phaircommander-remote` | `rejects_remote_name_containing_path_separators`, `rejects_remote_name_containing_control_characters`, `truncates_overlong_remote_name_for_display_only` | `planned` |
+| H17 | **Secure deletion follows NIST SP 800-88 Rev. 2**, with the *Clear* level as the default and the flash-media limitation stated in the user interface — not only in the manual. | `crates/phaircommander-ops` | `clear_overwrite_replaces_the_file_content`, `secure_delete_ui_states_the_flash_media_limitation` | `planned` |
 
 ### 3.1 The `zip` advisories this is based on
 
@@ -201,7 +201,7 @@ rules** and each needs its own negative test.
 
 ### 3.2 The same rules for the other archive formats
 
-The hardening is a property of the extraction code in `phocommander-archive`, not of one
+The hardening is a property of the extraction code in `phaircommander-archive`, not of one
 crate. `tar` is subject to the same rules, and the RustSec database carries two advisories for
 `tar` that were verified on the same date:
 
@@ -212,7 +212,7 @@ crate. `tar` is subject to the same rules, and the RustSec database carries two 
 
 Both affect `tar::Entry::unpack` and `tar::Entry::unpack_in` — the same "let the crate
 extract" pattern that H2 forbids. `tar = "0.4"` resolves to `>= 0.4.45` today, but the
-hardening still does not rely on it: `phocommander-archive` iterates the entries itself and
+hardening still does not rely on it: `phaircommander-archive` iterates the entries itself and
 applies H3 to H6 to every format. `flate2` has **no** advisory in the RustSec database (checked
 24.10.2026); it is a decompressor, not an extractor, and it stays behind the H6 limits.
 
@@ -287,14 +287,14 @@ with:
   that is being modified by another process at the same time.
 
 **Acceptance.** `accepted`. The full fix is a descriptor walk, which is a structural change
-to `phocommander-ops` and is planned as a follow-up. It is named here so that nobody
+to `phaircommander-ops` and is planned as a follow-up. It is named here so that nobody
 mistakes the current state for a complete defence.
 
 ### 4.3 Other accepted risks
 
 | Risk | Why it is accepted | Compensation |
 |---|---|---|
-| A local process running as the same user can modify files while Phocommander writes them | Phocommander has no privilege the attacker does not have; this is not a privilege boundary crossing | Operation-level checks, atomic writes via temporary file and rename, and the "user owns the directory" statement in the user guide |
+| A local process running as the same user can modify files while PhairCommander writes them | PhairCommander has no privilege the attacker does not have; this is not a privilege boundary crossing | Operation-level checks, atomic writes via temporary file and rename, and the "user owns the directory" statement in the user guide |
 | The user grants *Full Disk Access* / *all files access* on macOS / Android | A file manager without it is a file dialog, not a file manager (decision E4 in the specification) | The permission is never forced and never bypassed; it is requested explicitly, explained on first start, and revocable at any time by the user |
 | A hostile server learns which directories the user asked for | The user asked for them; that is the function | The connection log contains protocol, time, result and duration only — never host, user or path (§7) |
 | The flash-media limitation of the *Clear* sanitization level cannot be removed in software | Wear levelling and over-provisioning move the physical blocks out of the user's reach | The limitation is stated in the user interface next to the "secure delete" option, not only in the manual (§5) |
@@ -305,7 +305,7 @@ mistakes the current state for a complete defence.
 
 ### 5.1 The standard
 
-The measure for "secure delete" in Phocommander is **NIST SP 800-88 Rev. 2**, *Guidelines for
+The measure for "secure delete" in PhairCommander is **NIST SP 800-88 Rev. 2**, *Guidelines for
 Media Sanitization* (September 2025). The specification defines three sanitization methods
 (Section 3.1):
 
@@ -315,7 +315,7 @@ Media Sanitization* (September 2025). The specification defines three sanitizati
 | **Purge** | "apply physical or logical techniques that make the recovery of target data infeasible using state-of-the-art laboratory techniques but preserves the ISM in a potentially reusable state. When possible, the purge sanitization method should be used instead of the clear sanitization method" | Device-level sanitization commands, block erase, cryptographic erase. Not reachable for a single file on a general-purpose filesystem by an unprivileged application. |
 | **Destroy** | "render target data recovery infeasible using state-of-the-art laboratory techniques and results in the subsequent inability to use the ISM for the storage of data" | Physical destruction of the medium. Outside the scope of an application. |
 
-Phocommander implements **Clear** and names it that way. It does not claim Purge or Destroy,
+PhairCommander implements **Clear** and names it that way. It does not claim Purge or Destroy,
 because it cannot deliver them.
 
 ### 5.2 Why the DoD 5220.22-M three-pass overwrite is history
@@ -368,7 +368,7 @@ can give, and on SSD, eMMC and other flash media it is a **best-effort** guarant
 
 The trust boundary differs per platform, so the permission model differs with it. This table is
 the audit; the "Recommendation" column is the binding design for the platform adapter in
-`platform/phocommander-platform`.
+`platform/phaircommander-platform`.
 
 | Platform | Permission | Purpose | Necessary | Rationale | Recommendation |
 |---|---|---|---|---|---|
@@ -379,8 +379,8 @@ the audit; the "Recommendation" column is the binding design for the platform ad
 | **Android** | Storage Access Framework (SAF) | Read and write the directories the user grants | **Yes, as the default** | SAF is the recommended and more privacy-preserving path on Android (specification, *Android*). | SAF is the **default mode** and the app is fully functional in it. No special permission is requested at startup. |
 | **Android** | `MANAGE_EXTERNAL_STORAGE` (all files access) | Whole-filesystem access as a file manager | **Optional extension** | Google names file management explicitly as a permitted use case, but it requires a core-functionality explanation, a manifest declaration, Play Console review and a clear user prompt. | Offer as an **optional, clearly labelled extension**. Declare it in the Play Console with the core-functionality justification. Without it the app runs in document-browser mode. The permission is never requested silently and never bundled with the first start. |
 | **Android / Horizon OS (Meta Quest)** | Same as Android | Same as Android | Same as Android | Horizon OS is Android; a Quest application is a normal Android program with a flat panel as its surface. | Identical Android permission model. No immersive-VR port, no additional permission. |
-| **Windows** | `longPathAware` in the application manifest | Paths beyond 260 characters | **Yes** | Without it, Windows caps paths at 260 characters; with the manifest entry and `LongPathsEnabled`, up to 32.767 characters are available. | Set the manifest entry in `apps/phocommander-desktop`. Note that the Windows Explorer does not use long paths, so Phocommander can reach a file the Explorer cannot display — that case is caught and reported with a comprehensible message, not silently ignored. |
-| **Linux** | None (no sandbox) | – | **No** | The platform has no per-application filesystem permission model. | Request nothing. Restrict by convention: configuration and state in `$XDG_CONFIG_HOME/phocommander/` and `$XDG_DATA_HOME/`. |
+| **Windows** | `longPathAware` in the application manifest | Paths beyond 260 characters | **Yes** | Without it, Windows caps paths at 260 characters; with the manifest entry and `LongPathsEnabled`, up to 32.767 characters are available. | Set the manifest entry in `apps/phaircommander-desktop`. Note that the Windows Explorer does not use long paths, so PhairCommander can reach a file the Explorer cannot display — that case is caught and reported with a comprehensible message, not silently ignored. |
+| **Linux** | None (no sandbox) | – | **No** | The platform has no per-application filesystem permission model. | Request nothing. Restrict by convention: configuration and state in `$XDG_CONFIG_HOME/phaircommander/` and `$XDG_DATA_HOME/`. |
 | **BSD** | None (no sandbox) | – | **No** | Same as Linux; FreeBSD and NetBSD are `winit` Tier 2. | Same as Linux. |
 
 **Cross-platform rules.**
@@ -396,17 +396,17 @@ the audit; the "Recommendation" column is the binding design for the platform ad
 
 ## 7. Data protection boundaries
 
-### 7.1 What Phocommander stores
+### 7.1 What PhairCommander stores
 
 | Data | Where | Lifetime | Notes |
 |---|---|---|---|
-| User settings, key bindings, favourites, last opened directories | Configuration directory (`~/Library/Application Support/Phocommander/`, `%APPDATA%\Phocommander\`, `$XDG_CONFIG_HOME/phocommander/`, app sandbox on Android/iPadOS) | Until the user deletes it | The only persistent state. Schema-versioned, with a `.bak` copy on migration. |
+| User settings, key bindings, favourites, last opened directories | Configuration directory (`~/Library/Application Support/PhairCommander/`, `%APPDATA%\PhairCommander\`, `$XDG_CONFIG_HOME/phaircommander/`, app sandbox on Android/iPadOS) | Until the user deletes it | The only persistent state. Schema-versioned, with a `.bak` copy on migration. |
 | Connection definitions (protocol, host, port, username) | Same configuration directory | Until the user deletes it | Personal data. **Never** written to the log. |
 | Credentials (passwords, tokens) | **OS keychain** (Keychain, Credential Manager, Secret Service) | Until the user deletes the entry | The configuration file holds a *reference*, not a secret. On platforms without a keychain: the app sandbox, with an explicit note that the data is then not protected by the OS. |
 | Log lines | Local log file | Rotated, short retention | Protocol, timestamp, result, duration. **No** user names, **no** server names, **no** IP addresses, **no** file paths of user content. |
 | Job history and panel state | Memory only | Session | Not persisted, unless the user explicitly adds a directory to the favourites. |
 
-### 7.2 What Phocommander does **not** store
+### 7.2 What PhairCommander does **not** store
 
 - No telemetry, no analytics, no usage counters, no crash reports sent anywhere.
 - No usage profile, no interest profile, no file-content index, no thumbnail cache of user
@@ -420,7 +420,7 @@ the audit; the "Recommendation" column is the binding design for the platform ad
 ### 7.3 Why no telemetry is needed
 
 The product does not need it, and the specification forbids it in the *2.3 Advertising-free*
-section. The technical justification is equally simple: Phocommander is a local
+section. The technical justification is equally simple: PhairCommander is a local
 file manager. Its quality does not depend on knowing anything about its users. The features
 that would need telemetry — "which feature do people use", "how often do people copy files" —
 are not features of this product; the product is judged on its speed, its keyboard handling

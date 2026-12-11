@@ -1,4 +1,4 @@
-# The check scripts of Phocommander
+# The check scripts of PhairCommander
 
 Two gates that the CI runs and that a contributor can run locally. Both are
 plain shell scripts, they need no toolchain of their own and they change
@@ -32,13 +32,13 @@ rule; the script names the crate, the target and the reason.
 
 ```console
 $ ./scripts/check-crate-boundaries.sh
-Phocommander - crate boundary gate
+PhairCommander - crate boundary gate
 rule: apps/* -> platform/* -> crates/*, no crate below crates/ may depend
       on another crate below crates/, registry dependencies are not checked
 
-OK    apps/phocommander-desktop -> crates/phocommander-config (apps -> crates)
-OK    apps/phocommander-desktop -> platform/phocommander-platform (apps -> platform)
-OK    platform/phocommander-platform -> crates/phocommander-core (platform -> crates)
+OK    apps/phaircommander-desktop -> crates/phaircommander-config (apps -> crates)
+OK    apps/phaircommander-desktop -> platform/phaircommander-platform (apps -> platform)
+OK    platform/phaircommander-platform -> crates/phaircommander-core (platform -> crates)
 
 3 path dependencies checked, 0 violations
 ```
@@ -57,7 +57,7 @@ change that is still below it.
 
 ```console
 $ ./scripts/check-file-size.sh
-Phocommander - file size gate
+PhairCommander - file size gate
 soft limit: 400 lines (warning), hard limit: 550 lines (failure)
 
 0 files above the soft limit, 0 files above the hard limit

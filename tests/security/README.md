@@ -1,4 +1,4 @@
-# Negative tests — the security test protocol of Phocommander
+# Negative tests — the security test protocol of PhairCommander
 
 **Binding source:** [`docs/REQUIREMENTS.md`](../../docs/REQUIREMENTS.md) — sections *9 Security
 and Privacy Plan* and *10 Test and Quality Strategy*. **Threat model:**
@@ -59,10 +59,10 @@ archive library, and it hides the question "what exactly does this file contain?
 ## How to run them
 
 ```bash
-cargo test -p phocommander-integration-tests --test security_path_traversal
-cargo test -p phocommander-integration-tests --test security_decompression_bomb
-cargo test -p phocommander-integration-tests --test security_extraction_hardening
-cargo test -p phocommander-integration-tests --test security_extraction_limits
+cargo test -p phaircommander-integration-tests --test security_path_traversal
+cargo test -p phaircommander-integration-tests --test security_decompression_bomb
+cargo test -p phaircommander-integration-tests --test security_extraction_hardening
+cargo test -p phaircommander-integration-tests --test security_extraction_limits
 ```
 
 Both tests build their hostile archives in the temporary directory of the system and remove it

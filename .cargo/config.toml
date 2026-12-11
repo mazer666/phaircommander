@@ -1,4 +1,4 @@
-# Cargo configuration of the Phocommander workspace.
+# Cargo configuration of the PhairCommander workspace.
 #
 # WHAT: the alias that makes the build helpers reachable as `cargo xtask`.
 # WHY: the checks of the project are collected in one place, so that the

@@ -1,4 +1,4 @@
-# The AppImage of Phocommander
+# The AppImage of PhairCommander
 
 The AppImage is the form of the application for the Linux systems that have no package manager
 for the program: the user downloads one file, makes it executable and starts it. Nothing is
@@ -9,8 +9,8 @@ installed into the system, and nothing is left behind when the file is deleted.
 The build of the AppImage is two steps. The first builds the program, the second packs it.
 
 ```bash
-./scripts/cargo.sh build --release -p phocommander-desktop
-./scripts/build-appimage.sh target/release/phocommander-desktop
+./scripts/cargo.sh build --release -p phaircommander-desktop
+./scripts/build-appimage.sh target/release/phaircommander-desktop
 ```
 
 The script [`../../scripts/build-appimage.sh`](../../scripts/build-appimage.sh) assembles the
@@ -18,7 +18,7 @@ The script [`../../scripts/build-appimage.sh`](../../scripts/build-appimage.sh) 
 AppImageKit. The result is
 
 ```text
-target/appimage/Phocommander-0.1.0-x86_64.AppImage
+target/appimage/PhairCommander-0.1.0-x86_64.AppImage
 ```
 
 The two tools that the script needs are `appimagetool` and `desktop-file-validate`; the second
@@ -28,18 +28,18 @@ is missing.
 ### The layout that is packed
 
 ```text
-Phocommander.AppDir/
+PhairCommander.AppDir/
 ├── AppRun                                  the entry point of the image
-├── io.github.mazer666.phocommander.desktop the desktop entry
-├── io.github.mazer666.phocommander.png     the icon
+├── io.github.mazer666.phaircommander.desktop the desktop entry
+├── io.github.mazer666.phaircommander.png     the icon
 ├── .DirIcon                                the icon of the directory
 └── usr/
-    ├── bin/phocommander-desktop            the program
+    ├── bin/phaircommander-desktop            the program
     └── share/
-        ├── applications/io.github.mazer666.phocommander.desktop
-        ├── icons/hicolor/256x256/apps/io.github.mazer666.phocommander.png
-        ├── icons/hicolor/scalable/apps/io.github.mazer666.phocommander.svg
-        └── metainfo/io.github.mazer666.phocommander.appdata.xml
+        ├── applications/io.github.mazer666.phaircommander.desktop
+        ├── icons/hicolor/256x256/apps/io.github.mazer666.phaircommander.png
+        ├── icons/hicolor/scalable/apps/io.github.mazer666.phaircommander.svg
+        └── metainfo/io.github.mazer666.phaircommander.appdata.xml
 ```
 
 Three files in the root of the `AppDir` are mandatory: the entry point `AppRun`, the desktop
@@ -52,7 +52,7 @@ location, because the path inside the mounted image is not the path of the build
 ```sh
 #!/bin/sh
 HERE="$(dirname "$(readlink -f "$0")")"
-exec "${HERE}/usr/bin/phocommander-desktop" "$@"
+exec "${HERE}/usr/bin/phaircommander-desktop" "$@"
 ```
 
 ## How the user installs the package, and how they remove it
@@ -60,8 +60,8 @@ exec "${HERE}/usr/bin/phocommander-desktop" "$@"
 There is no installation. The user downloads the file, makes it executable and starts it:
 
 ```bash
-chmod +x Phocommander-0.1.0-x86_64.AppImage
-./Phocommander-0.1.0-x86_64.AppImage
+chmod +x PhairCommander-0.1.0-x86_64.AppImage
+./PhairCommander-0.1.0-x86_64.AppImage
 ```
 
 Most desktop systems offer the file in the menu of the system as well, because the image
@@ -72,7 +72,7 @@ The removal is the deletion of the file. Nothing was installed into the system, 
 to be uninstalled.
 
 The configuration of the application stays where the program keeps it — in
-`~/.config/phocommander`, unless the directory holds the marker file `portable.txt`, in which
+`~/.config/phaircommander`, unless the directory holds the marker file `portable.txt`, in which
 case the program keeps its configuration beside itself. The marker file and the portable mode
 are described in [`windows-portable.md`](windows-portable.md); the mode is decided by the
 program and not by the package, and the same program runs in the AppImage.
@@ -81,7 +81,7 @@ program and not by the package, and the same program runs in the AppImage.
 
 | In the package | |
 |---|---|
-| `usr/bin/phocommander-desktop` | The program. |
+| `usr/bin/phaircommander-desktop` | The program. |
 | `usr/share/applications/….desktop` | The desktop entry. |
 | `usr/share/icons/…` | The icon, in two forms. |
 | `usr/share/metainfo/…` | The description for the software centres. |
@@ -100,7 +100,7 @@ The AppImage of the project is **not signed by the project**. The checksum of th
 enough, and it is published with the release:
 
 ```bash
-sha256sum Phocommander-0.1.0-x86_64.AppImage
+sha256sum PhairCommander-0.1.0-x86_64.AppImage
 ```
 
 The user compares the sum with the one on the release page before starting the file. The

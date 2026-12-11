@@ -3,7 +3,7 @@
 //! effect on the file system.
 //!
 //! WHAT: the security section of the configuration file is read through
-//!       `phocommander_config`, resolved into the rules that are in force
+//!       `phaircommander_config`, resolved into the rules that are in force
 //!       and put to work: the state of the session is written or not written,
 //!       and the guarantees that no switch can break are checked.
 //! WHY: the security rules are the part of the configuration that a user
@@ -14,17 +14,17 @@
 //!
 //! EXAMPLE:
 //! ```text
-//! cargo test -p phocommander-integration-tests --test security_profiles
+//! cargo test -p phaircommander-integration-tests --test security_profiles
 //! ```
 
 use std::fs;
 use std::path::{Path, PathBuf};
 
-use phocommander_config::{
+use phaircommander_config::{
     NoticeSeverity, SecurityProfile, SecurityRuleId, SessionState, load_file, resolve_security,
     write_session_state,
 };
-use phocommander_testkit::{TempTree, repository_root};
+use phaircommander_testkit::{TempTree, repository_root};
 
 /// The path of the configuration file that ships with the repository.
 fn shipped_defaults() -> PathBuf {
@@ -283,7 +283,7 @@ fn a_broken_file_leaves_the_application_in_the_safe_mode() {
     let file = tree.write_file("configuration/config.toml", b"this is not a configuration");
 
     // act
-    let (config, notices) = phocommander_config::load_file_or_safe(&file);
+    let (config, notices) = phaircommander_config::load_file_or_safe(&file);
     let rules = resolve_security(&config.security);
 
     // assert

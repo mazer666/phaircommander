@@ -1,8 +1,8 @@
-# Erste Schritte mit Phocommander
+# Erste Schritte mit PhairCommander
 
 > Deutsch | [English](getting-started.en.md)
 
-Phocommander ist ein Zwei-Fenster-Dateimanager mit eingebautem Betrachter. Auf dieser
+PhairCommander ist ein Zwei-Fenster-Dateimanager mit eingebautem Betrachter. Auf dieser
 Seite erfahren Sie, wie Sie das Programm starten, wie Sie sich darin bewegen, welche
 zehn Tasten Sie zuerst brauchen und wie Sie eine Datei kopieren.
 
@@ -16,14 +16,14 @@ Registerkarten kommen mit **M2**. Der vollständige Tastenkatalog steht in
 
 ## 1. Programm starten
 
-Phocommander ist ein Rust-Programm ohne Installationsassistenten. Nach dem Start
+PhairCommander ist ein Rust-Programm ohne Installationsassistenten. Nach dem Start
 sehen Sie sofort die Arbeitsfläche — keine Landingpage, keine Anmeldung, kein
 Konto.
 
 | Plattform | Start |
 |---|---|
-| macOS | `cargo run -p phocommander-desktop` aus dem Repository, oder die fertige `.app` aus dem Release |
-| Windows, Linux, BSD | `cargo run -p phocommander-desktop` aus dem Repository, oder das Paket der Distribution |
+| macOS | `cargo run -p phaircommander-desktop` aus dem Repository, oder die fertige `.app` aus dem Release |
+| Windows, Linux, BSD | `cargo run -p phaircommander-desktop` aus dem Repository, oder das Paket der Distribution |
 | Android, iPadOS | Noch nicht verfügbar — geplant für M4 (Android) und M5 (iPadOS) |
 
 > **Stand M0:** Das Programm startet, nennt Hostplattform, primäre Modifikatortaste,
@@ -157,14 +157,14 @@ Im Betrachter suchen Sie mit `F3` weiters und mit `Shift+F3` zurück.
 
 ## 7. Wo Ihre Einstellungen liegen
 
-Phocommander schreibt eine einzige Konfigurationsdatei im TOML-Format an dem Ort,
+PhairCommander schreibt eine einzige Konfigurationsdatei im TOML-Format an dem Ort,
 den Ihr Betriebssystem dafür vorsieht:
 
 | Plattform | Ort |
 |---|---|
-| macOS | `~/Library/Application Support/Phocommander/` |
-| Windows | `%APPDATA%\Phocommander\` |
-| Linux, BSD | `$XDG_CONFIG_HOME/phocommander/` (Standard: `~/.config/phocommander/`) |
+| macOS | `~/Library/Application Support/PhairCommander/` |
+| Windows | `%APPDATA%\PhairCommander\` |
+| Linux, BSD | `$XDG_CONFIG_HOME/phaircommander/` (Standard: `~/.config/phaircommander/`) |
 | Android, iPadOS | Sandbox der App |
 
 Darin stehen die Einstellungen, die Tastenbelegung, die Favoriten und — wenn Sie es

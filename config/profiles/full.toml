@@ -1,4 +1,4 @@
-# Phocommander — interface profile "full" (shipped).
+# PhairCommander — interface profile "full" (shipped).
 #
 # WHAT: this file is the built-in profile `full`. It is the interface with
 #       every area and every command: the two panels, the menu bar, the
@@ -17,9 +17,9 @@
 # credentials (requirement FR-145).
 #
 # Location of the active profile directory:
-#   macOS:      ~/Library/Application Support/Phocommander/profiles/
-#   Windows:    %APPDATA%\Phocommander\profiles\
-#   Linux/BSD:  $XDG_CONFIG_HOME/phocommander/profiles/
+#   macOS:      ~/Library/Application Support/PhairCommander/profiles/
+#   Windows:    %APPDATA%\PhairCommander\profiles\
+#   Linux/BSD:  $XDG_CONFIG_HOME/phaircommander/profiles/
 #   Android:    app sandbox
 #   iPadOS:     app sandbox
 

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-//! Shared helpers of the integration tests of Phocommander.
+//! Shared helpers of the integration tests of PhairCommander.
 //!
 //! WHAT: the helpers every integration test of the project needs — a temporary
 //!       directory that is removed again, the creation of a file with a given
@@ -17,7 +17,7 @@
 //!       not create gives a better error message than a silent empty result.
 //! EXAMPLE:
 //! ```no_run
-//! use phocommander_testkit::TempTree;
+//! use phaircommander_testkit::TempTree;
 //!
 //! # fn main() -> Result<(), Box<dyn std::error::Error>> {
 //! let tree = TempTree::new("demo")?;
@@ -59,10 +59,10 @@ impl TempTree {
     ///
     /// EXAMPLE:
     /// ```no_run
-    /// use phocommander_testkit::TempTree;
+    /// use phaircommander_testkit::TempTree;
     ///
     /// # fn main() -> Result<(), Box<dyn std::error::Error>> {
-    /// let tree = TempTree::new("phocommander")?;
+    /// let tree = TempTree::new("phaircommander")?;
     /// assert!(tree.path().is_dir());
     /// # Ok(())
     /// # }
@@ -74,7 +74,7 @@ impl TempTree {
             .unwrap_or(0);
         let unique = COUNTER.fetch_add(1, Ordering::Relaxed);
         let name = format!(
-            "phocommander-{label}-{}-{nanos}-{unique}",
+            "phaircommander-{label}-{}-{nanos}-{unique}",
             std::process::id()
         );
         let root = std::env::temp_dir().join(name);
@@ -86,7 +86,7 @@ impl TempTree {
     ///
     /// EXAMPLE:
     /// ```no_run
-    /// use phocommander_testkit::TempTree;
+    /// use phaircommander_testkit::TempTree;
     ///
     /// # fn main() -> Result<(), Box<dyn std::error::Error>> {
     /// let tree = TempTree::new("demo")?;
@@ -105,7 +105,7 @@ impl TempTree {
     ///
     /// EXAMPLE:
     /// ```no_run
-    /// use phocommander_testkit::TempTree;
+    /// use phaircommander_testkit::TempTree;
     ///
     /// # fn main() -> Result<(), Box<dyn std::error::Error>> {
     /// let tree = TempTree::new("demo")?;
@@ -139,7 +139,7 @@ impl TempTree {
     ///
     /// EXAMPLE:
     /// ```no_run
-    /// use phocommander_testkit::TempTree;
+    /// use phaircommander_testkit::TempTree;
     ///
     /// # fn main() -> Result<(), Box<dyn std::error::Error>> {
     /// let tree = TempTree::new("demo")?;
@@ -158,7 +158,7 @@ impl TempTree {
     ///
     /// EXAMPLE:
     /// ```no_run
-    /// use phocommander_testkit::TempTree;
+    /// use phaircommander_testkit::TempTree;
     ///
     /// # fn main() -> Result<(), Box<dyn std::error::Error>> {
     /// let tree = TempTree::new("demo")?;
@@ -194,7 +194,7 @@ impl Drop for TempTree {
 ///
 /// EXAMPLE:
 /// ```no_run
-/// use phocommander_testkit::repository_root;
+/// use phaircommander_testkit::repository_root;
 ///
 /// # fn main() -> Result<(), Box<dyn std::error::Error>> {
 /// assert!(repository_root().join("Cargo.toml").exists());
@@ -217,7 +217,7 @@ pub fn repository_root() -> PathBuf {
 ///
 /// EXAMPLE:
 /// ```no_run
-/// use phocommander_testkit::{directory_names, TempTree};
+/// use phaircommander_testkit::{directory_names, TempTree};
 ///
 /// # fn main() -> Result<(), Box<dyn std::error::Error>> {
 /// let tree = TempTree::new("demo")?;
@@ -246,7 +246,7 @@ pub fn directory_names(directory: &Path) -> Vec<String> {
 ///
 /// EXAMPLE:
 /// ```no_run
-/// use phocommander_testkit::{count_files, TempTree};
+/// use phaircommander_testkit::{count_files, TempTree};
 ///
 /// # fn main() -> Result<(), Box<dyn std::error::Error>> {
 /// let tree = TempTree::new("demo")?;

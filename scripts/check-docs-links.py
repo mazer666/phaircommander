@@ -29,7 +29,7 @@ IMPLEMENTATION = Path(__file__).resolve().parent / "check-links.py"
 
 def load_implementation():
     """Import the link checker module without executing its `main`."""
-    spec = importlib.util.spec_from_file_location("phocommander_check_links", IMPLEMENTATION)
+    spec = importlib.util.spec_from_file_location("phaircommander_check_links", IMPLEMENTATION)
     if spec is None or spec.loader is None:
         raise ImportError(f"cannot load the link checker from {IMPLEMENTATION}")
     module = importlib.util.module_from_spec(spec)

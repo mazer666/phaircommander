@@ -1,4 +1,4 @@
-# Phocommander — Continuous Integration
+# PhairCommander — Continuous Integration
 #
 # Diese Datei definiert die Abnahme-Gates aus docs/REQUIREMENTS.md.
 # Kein Gate wird abgeschwaecht, um gruen zu werden: keine auskommentierten
@@ -224,12 +224,12 @@ jobs:
   #
   # Der Stand der drei mobilen Zeilen, und was sie beweisen:
   #
-  #   aarch64-linux-android   der Code der Crate `phocommander-android`
+  #   aarch64-linux-android   der Code der Crate `phaircommander-android`
   #                           kompiliert fuer das Ziel. Der Schritt des
   #                           Linkens braucht das NDK von Google, das nicht
   #                           im Container liegt; das NDK liefert der
   #                           Meilenstein M4 mit dem Gradle-Projekt.
-  #   aarch64-apple-ios*      der Code der Crate `phocommander-ios`
+  #   aarch64-apple-ios*      der Code der Crate `phaircommander-ios`
   #                           kompiliert fuer das Ziel. Der Schritt des
   #                           Linkens braucht das SDK von Apple, das nur auf
   #                           einem macOS-Rechner mit Xcode vorhanden ist; das
@@ -249,16 +249,16 @@ jobs:
         include:
           - target: aarch64-linux-android
             label: Android arm64
-            crates: phocommander-android
+            crates: phaircommander-android
           - target: x86_64-unknown-linux-gnu
             label: Linux
             crates: ""
           - target: aarch64-apple-ios
             label: iOS arm64
-            crates: phocommander-ios
+            crates: phaircommander-ios
           - target: aarch64-apple-ios-sim
             label: iOS Simulator arm64
-            crates: phocommander-ios
+            crates: phaircommander-ios
     steps:
       - name: Quellen auschecken
         uses: actions/checkout@v4
@@ -415,7 +415,7 @@ jobs:
       # Pruefung schlaegt dann fehl.
       - name: Artefakt pruefen
         run: |
-          artefact="target/${{ matrix.target }}/release/phocommander-desktop"
+          artefact="target/${{ matrix.target }}/release/phaircommander-desktop"
           test -f "$artefact"
           file "$artefact"
           readelf -d "$artefact" | grep NEEDED || true
@@ -465,7 +465,7 @@ jobs:
         #       option "--output-format" and refuses it. The benchmarks are
         #       therefore named one by one.
         run: >-
-          cargo bench -p phocommander-integration-tests
+          cargo bench -p phaircommander-integration-tests
           --bench directory_listing
           --bench interaction
           --bench copy_verification_read_volume

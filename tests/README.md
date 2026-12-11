@@ -1,4 +1,4 @@
-# The test structure of Phocommander
+# The test structure of PhairCommander
 
 **Binding source:** [`docs/REQUIREMENTS.md`](../docs/REQUIREMENTS.md) — section *Test and
 quality strategy*. **Acceptance catalogue:**
@@ -8,7 +8,7 @@ quality strategy*. **Acceptance catalogue:**
 
 ```text
 tests/
-├── Cargo.toml          the package "phocommander-integration-tests" — a member of the workspace
+├── Cargo.toml          the package "phaircommander-integration-tests" — a member of the workspace
 ├── common/mod.rs       the shared helpers: temporary directory, files, trees, inspection
 ├── integration/        the tests that cross a crate boundary
 │   ├── config_defaults.rs       the shipped configuration file and the configuration reader
@@ -29,16 +29,16 @@ files of the repository.
 ## Why a package of its own
 
 The workspace is flat: no crate below `crates/` may depend on a sibling. A test that compares the
-constants of `phocommander-core` with the values of the configuration file therefore cannot live in
+constants of `phaircommander-core` with the values of the configuration file therefore cannot live in
 either crate — it needs both. The same is true for the tests that read `config/defaults.toml` and
 `config/keymap.toml`: they belong to the repository, not to a crate.
 
 ## Running the tests
 
 ```bash
-cargo test -p phocommander-integration-tests
-cargo test -p phocommander-integration-tests --test security_path_traversal
-cargo bench  -p phocommander-integration-tests --bench directory_listing
+cargo test -p phaircommander-integration-tests
+cargo test -p phaircommander-integration-tests --test security_path_traversal
+cargo bench  -p phaircommander-integration-tests --bench directory_listing
 ```
 
 ## The rules the helpers follow

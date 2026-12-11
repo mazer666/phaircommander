@@ -39,7 +39,7 @@ container and writes every entry itself. Only the parsing of the container forma
 the library; the decision about *where* something is written comes from this project.
 
 **2. Every target path is resolved by one function, and only by that function.**
-`phocommander_archive::resolve_entry_name` turns the untrusted name of an entry into a
+`phaircommander_archive::resolve_entry_name` turns the untrusted name of an entry into a
 relative path. It refuses:
 
 | Refused | Because |
@@ -71,7 +71,7 @@ creating a link that points somewhere the user did not choose. The decision is a
 the adapter of M1 and is recorded here so that every adapter makes the same choice.
 
 **5. Three limits, and they are read from one place.** The canonical values live in
-`phocommander-core::config` and reach the adapter as values:
+`phaircommander-core::config` and reach the adapter as values:
 
 | Limit | Value | What it stops |
 |---|---|---|

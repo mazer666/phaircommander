@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Compare the key sets of the localisation catalogues of Phocommander.
+"""Compare the key sets of the localisation catalogues of PhairCommander.
 
-WHAT: reads every catalogue directory below ``crates/phocommander-i18n/locales/``,
+WHAT: reads every catalogue directory below ``crates/phaircommander-i18n/locales/``,
       reads the identifiers of the messages out of every ``.ftl`` file and
       compares the key sets of all locales with each other. It reports the keys
       that are missing in a locale and the keys that a locale holds in excess.
@@ -15,7 +15,7 @@ WHY: the specification (section 8.5) names three gates for the localisation.
 
 EXAMPLE:
     python3 scripts/check-i18n-keys.py
-    python3 scripts/check-i18n-keys.py --locales crates/phocommander-i18n/locales
+    python3 scripts/check-i18n-keys.py --locales crates/phaircommander-i18n/locales
 
 The script exits with code 0 when every locale holds exactly the same key set
 and with code 1 when at least one locale differs. It prints one line per
@@ -102,7 +102,7 @@ def main() -> int:
     parser.add_argument(
         "--locales",
         type=Path,
-        default=root / "crates" / "phocommander-i18n" / "locales",
+        default=root / "crates" / "phaircommander-i18n" / "locales",
     )
     arguments = parser.parse_args()
 

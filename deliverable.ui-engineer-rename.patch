@@ -1,8 +1,8 @@
-diff --git a/apps/phocommander-desktop/src/filesystem.rs b/apps/phocommander-desktop/src/filesystem.rs
+diff --git a/apps/phaircommander-desktop/src/filesystem.rs b/apps/phaircommander-desktop/src/filesystem.rs
 new file mode 100644
 index 0000000..fe2babe
 --- /dev/null
-+++ b/apps/phocommander-desktop/src/filesystem.rs
++++ b/apps/phaircommander-desktop/src/filesystem.rs
 @@ -0,0 +1,165 @@
 +//! The file system of the host machine.
 +//!
@@ -16,8 +16,8 @@ index 0000000..fe2babe
 +//!       platform at the same time.
 +//! EXAMPLE:
 +//! ```no_run
-+//! use phocommander_desktop::filesystem::HostFileSystem;
-+//! use phocommander_ops::port::FileSystem;
++//! use phaircommander_desktop::filesystem::HostFileSystem;
++//! use phaircommander_ops::port::FileSystem;
 +//! use std::path::Path;
 +//!
 +//! let fs = HostFileSystem::new();
@@ -27,8 +27,8 @@ index 0000000..fe2babe
 +use std::fs;
 +use std::path::Path;
 +
-+use phocommander_ops::error::OpError;
-+use phocommander_ops::port::{CopyResult, DirEntry, EntryKind, FileInfo, FileSystem};
++use phaircommander_ops::error::OpError;
++use phaircommander_ops::port::{CopyResult, DirEntry, EntryKind, FileInfo, FileSystem};
 +
 +/// The file system of the host machine.
 +#[derive(Debug, Clone, Copy, Default)]
@@ -39,7 +39,7 @@ index 0000000..fe2babe
 +    ///
 +    /// EXAMPLE:
 +    /// ```no_run
-+    /// use phocommander_desktop::filesystem::HostFileSystem;
++    /// use phaircommander_desktop::filesystem::HostFileSystem;
 +    ///
 +    /// let fs = HostFileSystem::new();
 +    /// let _ = fs;
@@ -169,10 +169,10 @@ index 0000000..fe2babe
 +        source: error,
 +    }
 +}
-diff --git a/apps/phocommander-desktop/src/lib.rs b/apps/phocommander-desktop/src/lib.rs
+diff --git a/apps/phaircommander-desktop/src/lib.rs b/apps/phaircommander-desktop/src/lib.rs
 index 5ca0b50..60bdb8a 100644
---- a/apps/phocommander-desktop/src/lib.rs
-+++ b/apps/phocommander-desktop/src/lib.rs
+--- a/apps/phaircommander-desktop/src/lib.rs
++++ b/apps/phaircommander-desktop/src/lib.rs
 @@ -4,7 +4,9 @@
  //!       configuration into the rules of the subsystems ([{security}]), the
  //!       catalogue of the texts and the formats of the values
@@ -194,20 +194,20 @@ index 5ca0b50..60bdb8a 100644
  pub mod security;
  
  pub use security::SecurityPlan;
-diff --git a/apps/phocommander-desktop/src/main.rs b/apps/phocommander-desktop/src/main.rs
+diff --git a/apps/phaircommander-desktop/src/main.rs b/apps/phaircommander-desktop/src/main.rs
 index 7cd60ea..ad4cbe4 100644
---- a/apps/phocommander-desktop/src/main.rs
-+++ b/apps/phocommander-desktop/src/main.rs
-@@ -18,7 +18,9 @@ use phocommander_config::{
+--- a/apps/phaircommander-desktop/src/main.rs
++++ b/apps/phaircommander-desktop/src/main.rs
+@@ -18,7 +18,9 @@ use phaircommander_config::{
      Config, ConfigNotice, EffectiveSecurity, NoticeSeverity, resolve_security,
  };
- use phocommander_desktop::desktop::DesktopApp;
-+use phocommander_desktop::filesystem::HostFileSystem;
- use phocommander_desktop::language::{ConfigWatcher, InterfaceLanguage, locale_of};
-+use phocommander_desktop::rename::{FileTemplateStore, OpsRenameEngine};
- use phocommander_desktop::security::SecurityPlan;
- use phocommander_platform::config_directory;
- use phocommander_ui::{
+ use phaircommander_desktop::desktop::DesktopApp;
++use phaircommander_desktop::filesystem::HostFileSystem;
+ use phaircommander_desktop::language::{ConfigWatcher, InterfaceLanguage, locale_of};
++use phaircommander_desktop::rename::{FileTemplateStore, OpsRenameEngine};
+ use phaircommander_desktop::security::SecurityPlan;
+ use phaircommander_platform::config_directory;
+ use phaircommander_ui::{
 @@ -35,6 +37,12 @@ const CONFIGURATION_FILE_NAME: &str = "config.toml";
  /// Der Name der Tastenbelegung in der Konfigurationsdatei.
  const KEYMAP_FILE_NAME: &str = "keymap.toml";
@@ -247,11 +247,11 @@ index 7cd60ea..ad4cbe4 100644
  }
  
  /// The path of the configuration file, if the configuration directory can be
-diff --git a/apps/phocommander-desktop/src/rename.rs b/apps/phocommander-desktop/src/rename.rs
+diff --git a/apps/phaircommander-desktop/src/rename.rs b/apps/phaircommander-desktop/src/rename.rs
 new file mode 100644
 index 0000000..0d74ae9
 --- /dev/null
-+++ b/apps/phocommander-desktop/src/rename.rs
++++ b/apps/phaircommander-desktop/src/rename.rs
 @@ -0,0 +1,429 @@
 +//! The adapters of the dialog of the multiple rename.
 +//!
@@ -267,9 +267,9 @@ index 0000000..0d74ae9
 +//!       is the preview the rename will carry out (FR-34).
 +//! EXAMPLE:
 +//! ```no_run
-+//! use phocommander_desktop::filesystem::HostFileSystem;
-+//! use phocommander_desktop::rename::OpsRenameEngine;
-+//! use phocommander_ui::rename::{RenameEngine, RenameRequest};
++//! use phaircommander_desktop::filesystem::HostFileSystem;
++//! use phaircommander_desktop::rename::OpsRenameEngine;
++//! use phaircommander_ui::rename::{RenameEngine, RenameRequest};
 +//!
 +//! let engine = OpsRenameEngine::new(Box::new(HostFileSystem::new()));
 +//! let preview = engine.preview(&RenameRequest::new());
@@ -281,13 +281,13 @@ index 0000000..0d74ae9
 +use std::path::{Path, PathBuf};
 +use std::time::SystemTime;
 +
-+use phocommander_ops::port::FileSystem;
-+use phocommander_ops::rename::{plan_renames, RenamePair as OpsPair};
-+use phocommander_ops::template::{
++use phaircommander_ops::port::FileSystem;
++use phaircommander_ops::rename::{plan_renames, RenamePair as OpsPair};
++use phaircommander_ops::template::{
 +    CounterOrder as OpsCounterOrder, CounterRule as OpsCounterRule, RenameInput, RenameRule,
 +    ReplaceRule as OpsReplaceRule, SeriesRule as OpsSeriesRule, TemplateError, form_names,
 +};
-+use phocommander_ui::rename::{
++use phaircommander_ui::rename::{
 +    Conflict, ConflictKind, CounterOrder as UiCounterOrder, NamedTemplate, PreviewProblem,
 +    PreviewRow, ProblemKind, RenameEngine, RenameFile, RenamePreview, RenameRequest,
 +    RenameRule as UiRule, TemplateStore, TemplateStoreError, decode_templates, encode_templates,
@@ -310,8 +310,8 @@ index 0000000..0d74ae9
 +    ///
 +    /// EXAMPLE:
 +    /// ```no_run
-+    /// use phocommander_desktop::filesystem::HostFileSystem;
-+    /// use phocommander_desktop::rename::OpsRenameEngine;
++    /// use phaircommander_desktop::filesystem::HostFileSystem;
++    /// use phaircommander_desktop::rename::OpsRenameEngine;
 +    ///
 +    /// let engine = OpsRenameEngine::new(Box::new(HostFileSystem::new()));
 +    /// let _ = engine;
@@ -385,7 +385,7 @@ index 0000000..0d74ae9
 +    ///
 +    /// EXAMPLE:
 +    /// ```no_run
-+    /// use phocommander_desktop::rename::FileTemplateStore;
++    /// use phaircommander_desktop::rename::FileTemplateStore;
 +    ///
 +    /// let store = FileTemplateStore::new("/tmp/rename-templates.txt");
 +    /// assert!(store.path().ends_with("rename-templates.txt"));
@@ -528,13 +528,13 @@ index 0000000..0d74ae9
 +}
 +
 +/// The kind of a conflict of the engine as the kind of the dialog.
-+fn kind_of(kind: phocommander_ops::rename::RenameConflictKind) -> ConflictKind {
++fn kind_of(kind: phaircommander_ops::rename::RenameConflictKind) -> ConflictKind {
 +    match kind {
-+        phocommander_ops::rename::RenameConflictKind::TargetExists => ConflictKind::TargetExists,
-+        phocommander_ops::rename::RenameConflictKind::DuplicateTarget => {
++        phaircommander_ops::rename::RenameConflictKind::TargetExists => ConflictKind::TargetExists,
++        phaircommander_ops::rename::RenameConflictKind::DuplicateTarget => {
 +            ConflictKind::DuplicateTarget
 +        }
-+        phocommander_ops::rename::RenameConflictKind::MissingSource => {
++        phaircommander_ops::rename::RenameConflictKind::MissingSource => {
 +            ConflictKind::MissingSource
 +        }
 +    }
@@ -548,7 +548,7 @@ index 0000000..0d74ae9
 +    #![allow(clippy::unwrap_used, clippy::expect_used)]
 +
 +    use super::*;
-+    use phocommander_ops::fake_fs::FakeFileSystem;
++    use phaircommander_ops::fake_fs::FakeFileSystem;
 +
 +    /// The engine of the test with the given files.
 +    fn engine_with(files: &[(&str, &[u8])]) -> OpsRenameEngine {
@@ -661,7 +661,7 @@ index 0000000..0d74ae9
 +    #[test]
 +    fn a_stored_template_is_read_back() {
 +        // arrange
-+        let directory = std::env::temp_dir().join("phocommander-template-test");
++        let directory = std::env::temp_dir().join("phaircommander-template-test");
 +        let path = directory.join("templates.txt");
 +        let _ = fs::remove_file(&path);
 +        let store = FileTemplateStore::new(path.clone());
@@ -682,11 +682,11 @@ index 0000000..0d74ae9
 +        let _ = fs::remove_file(&path);
 +    }
 +}
-diff --git a/crates/phocommander-i18n/locales/de/rename.ftl b/crates/phocommander-i18n/locales/de/rename.ftl
+diff --git a/crates/phaircommander-i18n/locales/de/rename.ftl b/crates/phaircommander-i18n/locales/de/rename.ftl
 new file mode 100644
 index 0000000..b06df6d
 --- /dev/null
-+++ b/crates/phocommander-i18n/locales/de/rename.ftl
++++ b/crates/phaircommander-i18n/locales/de/rename.ftl
 @@ -0,0 +1,27 @@
 +# Die Wörter der Mehrfachumbenennung — Deutsch.
 +#
@@ -715,11 +715,11 @@ index 0000000..b06df6d
 +rename-conflict-duplicate-target = Zwei Dateien der Auswahl wollen den Namen { $value }
 +rename-conflict-missing-source = Die Datei { $value } existiert nicht
 +rename-template-store-failed = Die Vorlage konnte nicht gespeichert werden
-diff --git a/crates/phocommander-i18n/locales/en/rename.ftl b/crates/phocommander-i18n/locales/en/rename.ftl
+diff --git a/crates/phaircommander-i18n/locales/en/rename.ftl b/crates/phaircommander-i18n/locales/en/rename.ftl
 new file mode 100644
 index 0000000..1aeee34
 --- /dev/null
-+++ b/crates/phocommander-i18n/locales/en/rename.ftl
++++ b/crates/phaircommander-i18n/locales/en/rename.ftl
 @@ -0,0 +1,27 @@
 +# The words of the multiple rename — English.
 +#
@@ -748,11 +748,11 @@ index 0000000..1aeee34
 +rename-conflict-duplicate-target = Two files of the selection want the name { $value }
 +rename-conflict-missing-source = The file { $value } does not exist
 +rename-template-store-failed = The template could not be stored
-diff --git a/crates/phocommander-i18n/locales/fr/rename.ftl b/crates/phocommander-i18n/locales/fr/rename.ftl
+diff --git a/crates/phaircommander-i18n/locales/fr/rename.ftl b/crates/phaircommander-i18n/locales/fr/rename.ftl
 new file mode 100644
 index 0000000..6b89659
 --- /dev/null
-+++ b/crates/phocommander-i18n/locales/fr/rename.ftl
++++ b/crates/phaircommander-i18n/locales/fr/rename.ftl
 @@ -0,0 +1,28 @@
 +# Les mots du renommage multiple — Français.
 +#
@@ -782,10 +782,10 @@ index 0000000..6b89659
 +rename-conflict-duplicate-target = Deux fichiers de la sélection veulent le nom { $value }
 +rename-conflict-missing-source = Le fichier { $value } n'existe pas
 +rename-template-store-failed = Le modèle n'a pas pu être enregistré
-diff --git a/crates/phocommander-i18n/src/catalogue.rs b/crates/phocommander-i18n/src/catalogue.rs
+diff --git a/crates/phaircommander-i18n/src/catalogue.rs b/crates/phaircommander-i18n/src/catalogue.rs
 index 31e35bc..6f43913 100644
---- a/crates/phocommander-i18n/src/catalogue.rs
-+++ b/crates/phocommander-i18n/src/catalogue.rs
+--- a/crates/phaircommander-i18n/src/catalogue.rs
++++ b/crates/phaircommander-i18n/src/catalogue.rs
 @@ -41,7 +41,14 @@ struct Locales;
  /// WHY: the catalogue is split by domain so that a translator can work on the
  /// file manager without touching the viewer or the settings (section 8.2 of
@@ -802,10 +802,10 @@ index 31e35bc..6f43913 100644
  
  /// The directories that hold the embedded catalogues.
  ///
-diff --git a/crates/phocommander-ui/src/app.rs b/crates/phocommander-ui/src/app.rs
+diff --git a/crates/phaircommander-ui/src/app.rs b/crates/phaircommander-ui/src/app.rs
 index 0591f81..25a6f51 100644
---- a/crates/phocommander-ui/src/app.rs
-+++ b/crates/phocommander-ui/src/app.rs
+--- a/crates/phaircommander-ui/src/app.rs
++++ b/crates/phaircommander-ui/src/app.rs
 @@ -13,7 +13,10 @@
  //!       dispatch of the action and the drawing belong to the same flow,
  //!       and a split would hide the order of the three steps. The ways in
@@ -890,10 +890,10 @@ index 0591f81..25a6f51 100644
      }
  
      /// The colours of the work surface.
-diff --git a/crates/phocommander-ui/src/app/input.rs b/crates/phocommander-ui/src/app/input.rs
+diff --git a/crates/phaircommander-ui/src/app/input.rs b/crates/phaircommander-ui/src/app/input.rs
 index 3ed4885..5aa68f3 100644
---- a/crates/phocommander-ui/src/app/input.rs
-+++ b/crates/phocommander-ui/src/app/input.rs
+--- a/crates/phaircommander-ui/src/app/input.rs
++++ b/crates/phaircommander-ui/src/app/input.rs
 @@ -32,11 +32,20 @@ impl WorkSurfaceApp {
              // WHY: the characters of the filter field arrive as a text
              // event and not as a key event, because the keyboard layout of
@@ -935,11 +935,11 @@ index 3ed4885..5aa68f3 100644
              // WHY: the field that has the focus takes the keys that belong
              // to it. The escape key empties the field and hides it, the
              // enter key confirms the filter and keeps it (FR-74a).
-diff --git a/crates/phocommander-ui/src/app/rename.rs b/crates/phocommander-ui/src/app/rename.rs
+diff --git a/crates/phaircommander-ui/src/app/rename.rs b/crates/phaircommander-ui/src/app/rename.rs
 new file mode 100644
 index 0000000..d8954b1
 --- /dev/null
-+++ b/crates/phocommander-ui/src/app/rename.rs
++++ b/crates/phaircommander-ui/src/app/rename.rs
 @@ -0,0 +1,389 @@
 +//! The dialog of the multiple rename in the shell.
 +//!
@@ -957,13 +957,13 @@ index 0000000..d8954b1
 +//!       arrangement as the filter field of a panel.
 +//! EXAMPLE:
 +//! ```no_run
-+//! use phocommander_ui::app::WorkSurfaceApp;
-+//! use phocommander_ui::surface::WorkSurface;
++//! use phaircommander_ui::app::WorkSurfaceApp;
++//! use phaircommander_ui::surface::WorkSurface;
 +//! use std::path::PathBuf;
 +//!
 +//! # struct Empty;
-+//! # impl phocommander_ui::i18n::Catalogue for Empty {
-+//! #     fn lookup_with(&self, _key: &str, _arguments: &[phocommander_ui::Argument<'_>]) -> Option<String> {
++//! # impl phaircommander_ui::i18n::Catalogue for Empty {
++//! #     fn lookup_with(&self, _key: &str, _arguments: &[phaircommander_ui::Argument<'_>]) -> Option<String> {
 +//! #         None
 +//! #     }
 +//! # }
@@ -994,9 +994,9 @@ index 0000000..d8954b1
 +    ///
 +    /// EXAMPLE:
 +    /// ```no_run
-+    /// use phocommander_ui::app::WorkSurfaceApp;
-+    /// use phocommander_ui::surface::WorkSurface;
-+    /// use phocommander_ui::{RenameEngine, RenamePreview, RenameRequest};
++    /// use phaircommander_ui::app::WorkSurfaceApp;
++    /// use phaircommander_ui::surface::WorkSurface;
++    /// use phaircommander_ui::{RenameEngine, RenamePreview, RenameRequest};
 +    /// use std::path::PathBuf;
 +    ///
 +    /// # struct Engine;
@@ -1006,8 +1006,8 @@ index 0000000..d8954b1
 +    /// #     }
 +    /// # }
 +    /// # struct Empty;
-+    /// # impl phocommander_ui::i18n::Catalogue for Empty {
-+    /// #     fn lookup_with(&self, _key: &str, _arguments: &[phocommander_ui::Argument<'_>]) -> Option<String> {
++    /// # impl phaircommander_ui::i18n::Catalogue for Empty {
++    /// #     fn lookup_with(&self, _key: &str, _arguments: &[phaircommander_ui::Argument<'_>]) -> Option<String> {
 +    /// #         None
 +    /// #     }
 +    /// # }
@@ -1038,13 +1038,13 @@ index 0000000..d8954b1
 +    ///
 +    /// EXAMPLE:
 +    /// ```no_run
-+    /// use phocommander_ui::app::WorkSurfaceApp;
-+    /// use phocommander_ui::surface::WorkSurface;
++    /// use phaircommander_ui::app::WorkSurfaceApp;
++    /// use phaircommander_ui::surface::WorkSurface;
 +    /// use std::path::PathBuf;
 +    ///
 +    /// # struct Empty;
-+    /// # impl phocommander_ui::i18n::Catalogue for Empty {
-+    /// #     fn lookup_with(&self, _key: &str, _arguments: &[phocommander_ui::Argument<'_>]) -> Option<String> {
++    /// # impl phaircommander_ui::i18n::Catalogue for Empty {
++    /// #     fn lookup_with(&self, _key: &str, _arguments: &[phaircommander_ui::Argument<'_>]) -> Option<String> {
 +    /// #         None
 +    /// #     }
 +    /// # }
@@ -1330,10 +1330,10 @@ index 0000000..d8954b1
 +        }
 +    }
 +}
-diff --git a/crates/phocommander-ui/src/commands.rs b/crates/phocommander-ui/src/commands.rs
+diff --git a/crates/phaircommander-ui/src/commands.rs b/crates/phaircommander-ui/src/commands.rs
 index 7730bd9..e1537e2 100644
---- a/crates/phocommander-ui/src/commands.rs
-+++ b/crates/phocommander-ui/src/commands.rs
+--- a/crates/phaircommander-ui/src/commands.rs
++++ b/crates/phaircommander-ui/src/commands.rs
 @@ -18,6 +18,7 @@ use std::path::PathBuf;
  
  use crate::actions::Action;
@@ -1368,10 +1368,10 @@ index 7730bd9..e1537e2 100644
      },
  
      /// Create a directory in a panel.
-diff --git a/crates/phocommander-ui/src/i18n/keys.rs b/crates/phocommander-ui/src/i18n/keys.rs
+diff --git a/crates/phaircommander-ui/src/i18n/keys.rs b/crates/phaircommander-ui/src/i18n/keys.rs
 index 1ddd494..7971867 100644
---- a/crates/phocommander-ui/src/i18n/keys.rs
-+++ b/crates/phocommander-ui/src/i18n/keys.rs
+--- a/crates/phaircommander-ui/src/i18n/keys.rs
++++ b/crates/phaircommander-ui/src/i18n/keys.rs
 @@ -230,6 +230,50 @@ pub enum TextKey {
      PaletteSearch,
      /// The text of an action palette without a match.
@@ -1488,10 +1488,10 @@ index 1ddd494..7971867 100644
 +    TextKey::RenameConflictMissingSource,
 +    TextKey::RenameTemplateStoreFailed,
  ];
-diff --git a/crates/phocommander-ui/src/lib.rs b/crates/phocommander-ui/src/lib.rs
+diff --git a/crates/phaircommander-ui/src/lib.rs b/crates/phaircommander-ui/src/lib.rs
 index 42e7c9d..2933b65 100644
---- a/crates/phocommander-ui/src/lib.rs
-+++ b/crates/phocommander-ui/src/lib.rs
+--- a/crates/phaircommander-ui/src/lib.rs
++++ b/crates/phaircommander-ui/src/lib.rs
 @@ -40,6 +40,7 @@ pub mod metrics;
  pub mod panel;
  pub mod preview;
@@ -1512,11 +1512,11 @@ index 42e7c9d..2933b65 100644
  pub use surface::{MarkedEntry, PanelError, PanelPair, TransferRequest, WorkSurface};
  pub use theme::{Palette, Theme, contrast_ratio, visuals};
  pub use undo::{UndoAvailability, UndoScope};
-diff --git a/crates/phocommander-ui/src/rename.rs b/crates/phocommander-ui/src/rename.rs
+diff --git a/crates/phaircommander-ui/src/rename.rs b/crates/phaircommander-ui/src/rename.rs
 new file mode 100644
 index 0000000..c0ff618
 --- /dev/null
-+++ b/crates/phocommander-ui/src/rename.rs
++++ b/crates/phaircommander-ui/src/rename.rs
 @@ -0,0 +1,53 @@
 +//! The dialog of the multiple rename.
 +//!
@@ -1535,8 +1535,8 @@ index 0000000..c0ff618
 +//!       catalogue and the formats of a locale.
 +//! EXAMPLE:
 +//! ```no_run
-+//! use phocommander_ui::panel::PanelSide;
-+//! use phocommander_ui::rename::{RenameDialog, RenameFile};
++//! use phaircommander_ui::panel::PanelSide;
++//! use phaircommander_ui::rename::{RenameDialog, RenameFile};
 +//!
 +//! let dialog = RenameDialog::new(
 +//!     PanelSide::Left,
@@ -1571,11 +1571,11 @@ index 0000000..c0ff618
 +pub use template::{
 +    NamedTemplate, TemplateStore, TemplateStoreError, decode_templates, encode_templates,
 +};
-diff --git a/crates/phocommander-ui/src/rename/dialog.rs b/crates/phocommander-ui/src/rename/dialog.rs
+diff --git a/crates/phaircommander-ui/src/rename/dialog.rs b/crates/phaircommander-ui/src/rename/dialog.rs
 new file mode 100644
 index 0000000..0722468
 --- /dev/null
-+++ b/crates/phocommander-ui/src/rename/dialog.rs
++++ b/crates/phaircommander-ui/src/rename/dialog.rs
 @@ -0,0 +1,562 @@
 +//! The state of the dialog of the multiple rename.
 +//!
@@ -1592,8 +1592,8 @@ index 0000000..0722468
 +//!       same arrangement as the filter field of a panel.
 +//! EXAMPLE:
 +//! ```no_run
-+//! use phocommander_ui::panel::PanelSide;
-+//! use phocommander_ui::rename::{RenameDialog, RenameFile};
++//! use phaircommander_ui::panel::PanelSide;
++//! use phaircommander_ui::rename::{RenameDialog, RenameFile};
 +//!
 +//! let dialog = RenameDialog::new(
 +//!     PanelSide::Left,
@@ -1674,8 +1674,8 @@ index 0000000..0722468
 +    ///
 +    /// EXAMPLE:
 +    /// ```no_run
-+    /// use phocommander_ui::panel::PanelSide;
-+    /// use phocommander_ui::rename::{RenameDialog, RenameFile};
++    /// use phaircommander_ui::panel::PanelSide;
++    /// use phaircommander_ui::rename::{RenameDialog, RenameFile};
 +    ///
 +    /// let dialog = RenameDialog::new(
 +    ///     PanelSide::Right,
@@ -1735,8 +1735,8 @@ index 0000000..0722468
 +    ///
 +    /// EXAMPLE:
 +    /// ```no_run
-+    /// use phocommander_ui::rename::{RenameDialog, RenameFocus};
-+    /// # use phocommander_ui::panel::PanelSide;
++    /// use phaircommander_ui::rename::{RenameDialog, RenameFocus};
++    /// # use phaircommander_ui::panel::PanelSide;
 +    /// let mut dialog = RenameDialog::new(PanelSide::Left, Vec::new(), Vec::new());
 +    ///
 +    /// dialog.focus_next(false);
@@ -1770,8 +1770,8 @@ index 0000000..0722468
 +    ///
 +    /// EXAMPLE:
 +    /// ```no_run
-+    /// use phocommander_ui::rename::{RenameDialog, RenameFocus};
-+    /// # use phocommander_ui::panel::PanelSide;
++    /// use phaircommander_ui::rename::{RenameDialog, RenameFocus};
++    /// # use phaircommander_ui::panel::PanelSide;
 +    /// let dialog = RenameDialog::new(PanelSide::Left, Vec::new(), Vec::new());
 +    ///
 +    /// assert_eq!(dialog.text_of(RenameFocus::Format), "[name]_[n].[ext]");
@@ -1869,8 +1869,8 @@ index 0000000..0722468
 +    ///
 +    /// EXAMPLE:
 +    /// ```no_run
-+    /// use phocommander_ui::panel::PanelSide;
-+    /// use phocommander_ui::rename::RenameDialog;
++    /// use phaircommander_ui::panel::PanelSide;
++    /// use phaircommander_ui::rename::RenameDialog;
 +    ///
 +    /// let dialog = RenameDialog::new(PanelSide::Left, Vec::new(), Vec::new());
 +    /// assert_eq!(dialog.rule().format, "[name]_[n].[ext]");
@@ -1944,8 +1944,8 @@ index 0000000..0722468
 +    ///
 +    /// EXAMPLE:
 +    /// ```no_run
-+    /// use phocommander_ui::panel::PanelSide;
-+    /// use phocommander_ui::rename::RenameDialog;
++    /// use phaircommander_ui::panel::PanelSide;
++    /// use phaircommander_ui::rename::RenameDialog;
 +    ///
 +    /// let dialog = RenameDialog::new(PanelSide::Left, Vec::new(), Vec::new());
 +    /// assert!(!dialog.jump_to_next_conflict());
@@ -2139,11 +2139,11 @@ index 0000000..0722468
 +    }
 +    rows
 +}
-diff --git a/crates/phocommander-ui/src/rename/draw.rs b/crates/phocommander-ui/src/rename/draw.rs
+diff --git a/crates/phaircommander-ui/src/rename/draw.rs b/crates/phaircommander-ui/src/rename/draw.rs
 new file mode 100644
 index 0000000..7602cd7
 --- /dev/null
-+++ b/crates/phocommander-ui/src/rename/draw.rs
++++ b/crates/phaircommander-ui/src/rename/draw.rs
 @@ -0,0 +1,430 @@
 +//! The drawing of the dialog of the multiple rename.
 +//!
@@ -2162,7 +2162,7 @@ index 0000000..7602cd7
 +//!       changed by the keys and not by the drawing.
 +//! EXAMPLE:
 +//! ```no_run
-+//! use phocommander_ui::rename::RenameFocus;
++//! use phaircommander_ui::rename::RenameFocus;
 +//!
 +//! assert!(RenameFocus::all().iter().any(|focus| *focus == RenameFocus::Preview));
 +//! ```
@@ -2575,11 +2575,11 @@ index 0000000..7602cd7
 +    });
 +    rect.left() + width
 +}
-diff --git a/crates/phocommander-ui/src/rename/engine.rs b/crates/phocommander-ui/src/rename/engine.rs
+diff --git a/crates/phaircommander-ui/src/rename/engine.rs b/crates/phaircommander-ui/src/rename/engine.rs
 new file mode 100644
 index 0000000..03836f2
 --- /dev/null
-+++ b/crates/phocommander-ui/src/rename/engine.rs
++++ b/crates/phaircommander-ui/src/rename/engine.rs
 @@ -0,0 +1,576 @@
 +//! The seam to the engine that forms the new names.
 +//!
@@ -2598,7 +2598,7 @@ index 0000000..03836f2
 +//!       catalogue and the formats of a locale.
 +//! EXAMPLE:
 +//! ```no_run
-+//! use phocommander_ui::rename::{RenameEngine, RenamePreview, RenameRequest};
++//! use phaircommander_ui::rename::{RenameEngine, RenamePreview, RenameRequest};
 +//!
 +//! # struct Engine;
 +//! # impl RenameEngine for Engine {
@@ -2626,7 +2626,7 @@ index 0000000..03836f2
 +///
 +/// EXAMPLE:
 +/// ```no_run
-+/// use phocommander_ui::rename::{RenameEngine, RenamePreview, RenameRequest};
++/// use phaircommander_ui::rename::{RenameEngine, RenamePreview, RenameRequest};
 +///
 +/// # struct Engine;
 +/// # impl RenameEngine for Engine {
@@ -2667,7 +2667,7 @@ index 0000000..03836f2
 +    ///
 +    /// EXAMPLE:
 +    /// ```no_run
-+    /// use phocommander_ui::rename::RenameRequest;
++    /// use phaircommander_ui::rename::RenameRequest;
 +    ///
 +    /// let request = RenameRequest::new();
 +    /// assert!(request.files.is_empty());
@@ -2680,7 +2680,7 @@ index 0000000..03836f2
 +    ///
 +    /// EXAMPLE:
 +    /// ```no_run
-+    /// use phocommander_ui::rename::{RenameFile, RenameRequest, RenameRule};
++    /// use phaircommander_ui::rename::{RenameFile, RenameRequest, RenameRule};
 +    ///
 +    /// let request = RenameRequest::with_files(
 +    ///     RenameRule::new("[name].[ext]"),
@@ -2719,7 +2719,7 @@ index 0000000..03836f2
 +    ///
 +    /// EXAMPLE:
 +    /// ```no_run
-+    /// use phocommander_ui::rename::RenameFile;
++    /// use phaircommander_ui::rename::RenameFile;
 +    ///
 +    /// let file = RenameFile::new("/photos/sunset.jpg");
 +    /// assert_eq!(file.path.to_string_lossy(), "/photos/sunset.jpg");
@@ -2738,7 +2738,7 @@ index 0000000..03836f2
 +    ///
 +    /// EXAMPLE:
 +    /// ```no_run
-+    /// use phocommander_ui::rename::RenameFile;
++    /// use phaircommander_ui::rename::RenameFile;
 +    ///
 +    /// let file = RenameFile::new("/photos/sunset.jpg").with_size(4096);
 +    /// assert_eq!(file.size, Some(4096));
@@ -2752,7 +2752,7 @@ index 0000000..03836f2
 +    ///
 +    /// EXAMPLE:
 +    /// ```no_run
-+    /// use phocommander_ui::rename::RenameFile;
++    /// use phaircommander_ui::rename::RenameFile;
 +    /// use std::time::{Duration, SystemTime};
 +    ///
 +    /// let time = SystemTime::UNIX_EPOCH + Duration::from_secs(60);
@@ -2768,7 +2768,7 @@ index 0000000..03836f2
 +    ///
 +    /// EXAMPLE:
 +    /// ```no_run
-+    /// use phocommander_ui::rename::RenameFile;
++    /// use phaircommander_ui::rename::RenameFile;
 +    ///
 +    /// let file = RenameFile::new("/photos/sunset.jpg").with_checksum(7);
 +    /// assert_eq!(file.checksum, Some(7));
@@ -2801,7 +2801,7 @@ index 0000000..03836f2
 +    ///
 +    /// EXAMPLE:
 +    /// ```no_run
-+    /// use phocommander_ui::rename::RenamePreview;
++    /// use phaircommander_ui::rename::RenamePreview;
 +    ///
 +    /// let preview = RenamePreview::empty();
 +    /// assert!(preview.rows.is_empty());
@@ -2820,7 +2820,7 @@ index 0000000..03836f2
 +    ///
 +    /// EXAMPLE:
 +    /// ```no_run
-+    /// use phocommander_ui::rename::RenamePreview;
++    /// use phaircommander_ui::rename::RenamePreview;
 +    ///
 +    /// assert!(!RenamePreview::empty().may_rename());
 +    /// ```
@@ -2853,7 +2853,7 @@ index 0000000..03836f2
 +    ///
 +    /// EXAMPLE:
 +    /// ```no_run
-+    /// use phocommander_ui::rename::PreviewRow;
++    /// use phaircommander_ui::rename::PreviewRow;
 +    ///
 +    /// let row = PreviewRow::named("/photos/a.jpg", "a_001.jpg");
 +    /// assert_eq!(row.name.as_deref(), Some("a_001.jpg"));
@@ -2877,7 +2877,7 @@ index 0000000..03836f2
 +    ///
 +    /// EXAMPLE:
 +    /// ```no_run
-+    /// use phocommander_ui::rename::{PreviewProblem, PreviewRow, ProblemKind};
++    /// use phaircommander_ui::rename::{PreviewProblem, PreviewRow, ProblemKind};
 +    ///
 +    /// let row = PreviewRow::failed("/photos/a.jpg", PreviewProblem::empty_format());
 +    /// assert!(row.name.is_none());
@@ -2896,7 +2896,7 @@ index 0000000..03836f2
 +    ///
 +    /// EXAMPLE:
 +    /// ```no_run
-+    /// use phocommander_ui::rename::PreviewRow;
++    /// use phaircommander_ui::rename::PreviewRow;
 +    ///
 +    /// let row = PreviewRow::named("/photos/a.jpg", "a_001.jpg");
 +    /// assert_eq!(row.old_name(), "a.jpg");
@@ -2925,7 +2925,7 @@ index 0000000..03836f2
 +    ///
 +    /// EXAMPLE:
 +    /// ```no_run
-+    /// use phocommander_ui::rename::PreviewProblem;
++    /// use phaircommander_ui::rename::PreviewProblem;
 +    ///
 +    /// let problem = PreviewProblem::empty_format();
 +    /// assert!(problem.detail.is_empty());
@@ -2941,7 +2941,7 @@ index 0000000..03836f2
 +    ///
 +    /// EXAMPLE:
 +    /// ```no_run
-+    /// use phocommander_ui::rename::{PreviewProblem, ProblemKind};
++    /// use phaircommander_ui::rename::{PreviewProblem, ProblemKind};
 +    ///
 +    /// let problem = PreviewProblem::of(ProblemKind::UnknownValue, "hash");
 +    /// assert_eq!(problem.detail, "hash");
@@ -2957,8 +2957,8 @@ index 0000000..03836f2
 +    ///
 +    /// EXAMPLE:
 +    /// ```no_run
-+    /// use phocommander_ui::rename::{PreviewProblem, ProblemKind};
-+    /// use phocommander_ui::TextKey;
++    /// use phaircommander_ui::rename::{PreviewProblem, ProblemKind};
++    /// use phaircommander_ui::TextKey;
 +    ///
 +    /// let problem = PreviewProblem::empty_format();
 +    /// assert_eq!(problem.message_key(), TextKey::RenameProblemEmptyFormat);
@@ -2989,8 +2989,8 @@ index 0000000..03836f2
 +    ///
 +    /// EXAMPLE:
 +    /// ```no_run
-+    /// use phocommander_ui::rename::ProblemKind;
-+    /// use phocommander_ui::TextKey;
++    /// use phaircommander_ui::rename::ProblemKind;
++    /// use phaircommander_ui::TextKey;
 +    ///
 +    /// assert_eq!(
 +    ///     ProblemKind::InvalidPattern.message_key(),
@@ -3022,7 +3022,7 @@ index 0000000..03836f2
 +    ///
 +    /// EXAMPLE:
 +    /// ```no_run
-+    /// use phocommander_ui::rename::{Conflict, ConflictKind};
++    /// use phaircommander_ui::rename::{Conflict, ConflictKind};
 +    ///
 +    /// let conflict = Conflict::new(ConflictKind::TargetExists, "/photos/b.jpg");
 +    /// assert_eq!(conflict.kind, ConflictKind::TargetExists);
@@ -3038,8 +3038,8 @@ index 0000000..03836f2
 +    ///
 +    /// EXAMPLE:
 +    /// ```no_run
-+    /// use phocommander_ui::rename::{Conflict, ConflictKind};
-+    /// use phocommander_ui::TextKey;
++    /// use phaircommander_ui::rename::{Conflict, ConflictKind};
++    /// use phaircommander_ui::TextKey;
 +    ///
 +    /// let conflict = Conflict::new(ConflictKind::DuplicateTarget, "/photos/b.jpg");
 +    /// assert_eq!(conflict.message_key(), TextKey::RenameConflictDuplicateTarget);
@@ -3067,7 +3067,7 @@ index 0000000..03836f2
 +    ///
 +    /// EXAMPLE:
 +    /// ```no_run
-+    /// use phocommander_ui::rename::ConflictKind;
++    /// use phaircommander_ui::rename::ConflictKind;
 +    ///
 +    /// assert_eq!(ConflictKind::TargetExists.as_str(), "target-exists");
 +    /// ```
@@ -3083,8 +3083,8 @@ index 0000000..03836f2
 +    ///
 +    /// EXAMPLE:
 +    /// ```no_run
-+    /// use phocommander_ui::rename::ConflictKind;
-+    /// use phocommander_ui::TextKey;
++    /// use phaircommander_ui::rename::ConflictKind;
++    /// use phaircommander_ui::TextKey;
 +    ///
 +    /// assert_eq!(
 +    ///     ConflictKind::MissingSource.message_key(),
@@ -3119,7 +3119,7 @@ index 0000000..03836f2
 +    ///
 +    /// EXAMPLE:
 +    /// ```no_run
-+    /// use phocommander_ui::rename::RenamePair;
++    /// use phaircommander_ui::rename::RenamePair;
 +    ///
 +    /// let pair = RenamePair::new("/photos/a.jpg", "/photos/a_001.jpg");
 +    /// assert_eq!(pair.source.to_string_lossy(), "/photos/a.jpg");
@@ -3135,7 +3135,7 @@ index 0000000..03836f2
 +    ///
 +    /// EXAMPLE:
 +    /// ```no_run
-+    /// use phocommander_ui::rename::RenamePair;
++    /// use phaircommander_ui::rename::RenamePair;
 +    ///
 +    /// let pair = RenamePair::new("/photos/a.jpg", "/photos/a_001.jpg");
 +    /// assert_eq!(pair.target_name(), "a_001.jpg");
@@ -3157,11 +3157,11 @@ index 0000000..03836f2
 +// that forbids a panic applies to the production code, and it is enforced
 +// there.
 +mod tests;
-diff --git a/crates/phocommander-ui/src/rename/engine/tests.rs b/crates/phocommander-ui/src/rename/engine/tests.rs
+diff --git a/crates/phaircommander-ui/src/rename/engine/tests.rs b/crates/phaircommander-ui/src/rename/engine/tests.rs
 new file mode 100644
 index 0000000..cdc230e
 --- /dev/null
-+++ b/crates/phocommander-ui/src/rename/engine/tests.rs
++++ b/crates/phaircommander-ui/src/rename/engine/tests.rs
 @@ -0,0 +1,83 @@
 +// The tests of the seam to the engine that forms the new names.
 +//
@@ -3246,11 +3246,11 @@ index 0000000..cdc230e
 +    assert_ne!(keys[0], keys[1]);
 +    assert_ne!(keys[1], keys[2]);
 +}
-diff --git a/crates/phocommander-ui/src/rename/fields.rs b/crates/phocommander-ui/src/rename/fields.rs
+diff --git a/crates/phaircommander-ui/src/rename/fields.rs b/crates/phaircommander-ui/src/rename/fields.rs
 new file mode 100644
 index 0000000..61a8b95
 --- /dev/null
-+++ b/crates/phocommander-ui/src/rename/fields.rs
++++ b/crates/phaircommander-ui/src/rename/fields.rs
 @@ -0,0 +1,303 @@
 +//! The fields of the dialog of the multiple rename.
 +//!
@@ -3262,8 +3262,8 @@ index 0000000..61a8b95
 +//!       has the focus is the caret of the dialog.
 +//! EXAMPLE:
 +//! ```no_run
-+//! use phocommander_ui::panel::PanelSide;
-+//! use phocommander_ui::rename::{RenameDialog, RenameFocus};
++//! use phaircommander_ui::panel::PanelSide;
++//! use phaircommander_ui::rename::{RenameDialog, RenameFocus};
 +//!
 +//! let dialog = RenameDialog::new(PanelSide::Left, Vec::new(), Vec::new());
 +//! assert_eq!(dialog.text_of(RenameFocus::Format), "[name]_[n].[ext]");
@@ -3555,11 +3555,11 @@ index 0000000..61a8b95
 +fn width_of(text: &str) -> Option<usize> {
 +    text.trim().parse::<usize>().ok().filter(|width| *width > 0)
 +}
-diff --git a/crates/phocommander-ui/src/rename/focus.rs b/crates/phocommander-ui/src/rename/focus.rs
+diff --git a/crates/phaircommander-ui/src/rename/focus.rs b/crates/phaircommander-ui/src/rename/focus.rs
 new file mode 100644
 index 0000000..9e39df5
 --- /dev/null
-+++ b/crates/phocommander-ui/src/rename/focus.rs
++++ b/crates/phaircommander-ui/src/rename/focus.rs
 @@ -0,0 +1,105 @@
 +//! The parts of the dialog of the multiple rename that have the focus.
 +//!
@@ -3570,7 +3570,7 @@ index 0000000..9e39df5
 +//!       dialog is reachable with the keyboard — the mouse is optional.
 +//! EXAMPLE:
 +//! ```no_run
-+//! use phocommander_ui::rename::RenameFocus;
++//! use phaircommander_ui::rename::RenameFocus;
 +//!
 +//! assert_eq!(RenameFocus::all().len(), 11);
 +//! assert_eq!(RenameFocus::all()[0], RenameFocus::Format);
@@ -3622,7 +3622,7 @@ index 0000000..9e39df5
 +    ///
 +    /// EXAMPLE:
 +    /// ```no_run
-+    /// use phocommander_ui::rename::RenameFocus;
++    /// use phaircommander_ui::rename::RenameFocus;
 +    ///
 +    /// assert_eq!(RenameFocus::all().len(), 11);
 +    /// assert_eq!(RenameFocus::all()[0], RenameFocus::Format);
@@ -3647,7 +3647,7 @@ index 0000000..9e39df5
 +    ///
 +    /// EXAMPLE:
 +    /// ```no_run
-+    /// use phocommander_ui::rename::RenameFocus;
++    /// use phaircommander_ui::rename::RenameFocus;
 +    ///
 +    /// assert!(RenameFocus::Format.is_field());
 +    /// assert!(!RenameFocus::Preview.is_field());
@@ -3666,11 +3666,11 @@ index 0000000..9e39df5
 +        )
 +    }
 +}
-diff --git a/crates/phocommander-ui/src/rename/rule.rs b/crates/phocommander-ui/src/rename/rule.rs
+diff --git a/crates/phaircommander-ui/src/rename/rule.rs b/crates/phaircommander-ui/src/rename/rule.rs
 new file mode 100644
 index 0000000..2a39b50
 --- /dev/null
-+++ b/crates/phocommander-ui/src/rename/rule.rs
++++ b/crates/phaircommander-ui/src/rename/rule.rs
 @@ -0,0 +1,441 @@
 +//! The rule of a rename as the dialog edits it.
 +//!
@@ -3687,7 +3687,7 @@ index 0000000..2a39b50
 +//!       [`crate::rename::engine`]).
 +//! EXAMPLE:
 +//! ```no_run
-+//! use phocommander_ui::rename::RenameRule;
++//! use phaircommander_ui::rename::RenameRule;
 +//!
 +//! let rule = RenameRule::new("[name] - [n].[ext]");
 +//! assert_eq!(rule.effective_format(), "[name] - [n].[ext]");
@@ -3720,7 +3720,7 @@ index 0000000..2a39b50
 +    ///
 +    /// EXAMPLE:
 +    /// ```no_run
-+    /// use phocommander_ui::rename::RenameRule;
++    /// use phaircommander_ui::rename::RenameRule;
 +    ///
 +    /// let rule = RenameRule::new("[name].[ext]");
 +    /// assert_eq!(rule.format, "[name].[ext]");
@@ -3738,7 +3738,7 @@ index 0000000..2a39b50
 +    ///
 +    /// EXAMPLE:
 +    /// ```no_run
-+    /// use phocommander_ui::rename::{RenameRule, ReplaceRule};
++    /// use phaircommander_ui::rename::{RenameRule, ReplaceRule};
 +    ///
 +    /// let rule = RenameRule::new("[name]").with_replacement(ReplaceRule::literal("a", "b"));
 +    /// assert_eq!(rule.replacements.len(), 1);
@@ -3752,7 +3752,7 @@ index 0000000..2a39b50
 +    ///
 +    /// EXAMPLE:
 +    /// ```no_run
-+    /// use phocommander_ui::rename::{CounterRule, RenameRule};
++    /// use phaircommander_ui::rename::{CounterRule, RenameRule};
 +    ///
 +    /// let rule = RenameRule::new("[n]").with_counter(CounterRule::new(1, 1, 3));
 +    /// assert_eq!(rule.counter.map(|counter| counter.width), Some(3));
@@ -3766,7 +3766,7 @@ index 0000000..2a39b50
 +    ///
 +    /// EXAMPLE:
 +    /// ```no_run
-+    /// use phocommander_ui::rename::{RenameRule, SeriesRule};
++    /// use phaircommander_ui::rename::{RenameRule, SeriesRule};
 +    ///
 +    /// let rule = RenameRule::new("[series]").with_series(SeriesRule::new());
 +    /// assert!(rule.series.is_some());
@@ -3783,7 +3783,7 @@ index 0000000..2a39b50
 +    ///
 +    /// EXAMPLE:
 +    /// ```no_run
-+    /// use phocommander_ui::rename::RenameRule;
++    /// use phaircommander_ui::rename::RenameRule;
 +    ///
 +    /// let rule = RenameRule::new("");
 +    /// assert_eq!(rule.effective_format(), "");
@@ -3821,7 +3821,7 @@ index 0000000..2a39b50
 +    ///
 +    /// EXAMPLE:
 +    /// ```no_run
-+    /// use phocommander_ui::rename::ReplaceRule;
++    /// use phaircommander_ui::rename::ReplaceRule;
 +    ///
 +    /// let rule = ReplaceRule::literal("a.b", "c");
 +    /// assert_eq!(rule.search, "a.b");
@@ -3839,7 +3839,7 @@ index 0000000..2a39b50
 +    ///
 +    /// EXAMPLE:
 +    /// ```no_run
-+    /// use phocommander_ui::rename::ReplaceRule;
++    /// use phaircommander_ui::rename::ReplaceRule;
 +    ///
 +    /// let rule = ReplaceRule::pattern(r"^a(\d+)$", "b$1");
 +    /// assert!(rule.regex);
@@ -3890,7 +3890,7 @@ index 0000000..2a39b50
 +    ///
 +    /// EXAMPLE:
 +    /// ```no_run
-+    /// use phocommander_ui::rename::CounterRule;
++    /// use phaircommander_ui::rename::CounterRule;
 +    ///
 +    /// let counter = CounterRule::new(10, 5, 2);
 +    /// assert_eq!(counter.start, 10);
@@ -3909,7 +3909,7 @@ index 0000000..2a39b50
 +    ///
 +    /// EXAMPLE:
 +    /// ```no_run
-+    /// use phocommander_ui::rename::{CounterOrder, CounterRule};
++    /// use phaircommander_ui::rename::{CounterOrder, CounterRule};
 +    ///
 +    /// let counter = CounterRule::new(1, 1, 3).with_order(CounterOrder::Name);
 +    /// assert_eq!(counter.order, CounterOrder::Name);
@@ -3939,7 +3939,7 @@ index 0000000..2a39b50
 +    ///
 +    /// EXAMPLE:
 +    /// ```no_run
-+    /// use phocommander_ui::rename::CounterOrder;
++    /// use phaircommander_ui::rename::CounterOrder;
 +    ///
 +    /// assert_eq!(CounterOrder::Selection.as_str(), "selection");
 +    /// ```
@@ -3998,7 +3998,7 @@ index 0000000..2a39b50
 +    ///
 +    /// EXAMPLE:
 +    /// ```no_run
-+    /// use phocommander_ui::rename::SeriesRule;
++    /// use phaircommander_ui::rename::SeriesRule;
 +    ///
 +    /// let series = SeriesRule::new();
 +    /// assert_eq!(series.season_width, 2);
@@ -4011,7 +4011,7 @@ index 0000000..2a39b50
 +    ///
 +    /// EXAMPLE:
 +    /// ```no_run
-+    /// use phocommander_ui::rename::SeriesRule;
++    /// use phaircommander_ui::rename::SeriesRule;
 +    ///
 +    /// let series = SeriesRule::new().with_series_name("The Expanse");
 +    /// assert_eq!(series.series_name.as_deref(), Some("The Expanse"));
@@ -4025,7 +4025,7 @@ index 0000000..2a39b50
 +    ///
 +    /// EXAMPLE:
 +    /// ```no_run
-+    /// use phocommander_ui::rename::SeriesRule;
++    /// use phaircommander_ui::rename::SeriesRule;
 +    ///
 +    /// let series = SeriesRule::new().with_format("[series].[ext]");
 +    /// assert_eq!(series.effective_format(), "[series].[ext]");
@@ -4039,7 +4039,7 @@ index 0000000..2a39b50
 +    ///
 +    /// EXAMPLE:
 +    /// ```no_run
-+    /// use phocommander_ui::rename::SeriesRule;
++    /// use phaircommander_ui::rename::SeriesRule;
 +    ///
 +    /// assert_eq!(SeriesRule::new().effective_format(), "");
 +    /// ```
@@ -4113,11 +4113,11 @@ index 0000000..2a39b50
 +        assert_eq!(names, ["selection", "name", "date"]);
 +    }
 +}
-diff --git a/crates/phocommander-ui/src/rename/template.rs b/crates/phocommander-ui/src/rename/template.rs
+diff --git a/crates/phaircommander-ui/src/rename/template.rs b/crates/phaircommander-ui/src/rename/template.rs
 new file mode 100644
 index 0000000..29317ed
 --- /dev/null
-+++ b/crates/phocommander-ui/src/rename/template.rs
++++ b/crates/phaircommander-ui/src/rename/template.rs
 @@ -0,0 +1,526 @@
 +//! The named templates of the multiple rename.
 +//!
@@ -4133,7 +4133,7 @@ index 0000000..29317ed
 +//!       bytes and does not know the format of a template.
 +//! EXAMPLE:
 +//! ```no_run
-+//! use phocommander_ui::rename::{NamedTemplate, RenameRule, decode_templates, encode_templates};
++//! use phaircommander_ui::rename::{NamedTemplate, RenameRule, decode_templates, encode_templates};
 +//!
 +//! let template = NamedTemplate::new("Camera", RenameRule::new("[name]_[n].[ext]"));
 +//! let text = encode_templates(&[template]);
@@ -4167,7 +4167,7 @@ index 0000000..29317ed
 +    ///
 +    /// EXAMPLE:
 +    /// ```no_run
-+    /// use phocommander_ui::rename::{NamedTemplate, RenameRule};
++    /// use phaircommander_ui::rename::{NamedTemplate, RenameRule};
 +    ///
 +    /// let template = NamedTemplate::new("Camera", RenameRule::new("[name]_[n].[ext]"));
 +    /// assert_eq!(template.name, "Camera");
@@ -4230,8 +4230,8 @@ index 0000000..29317ed
 +    ///
 +    /// EXAMPLE:
 +    /// ```no_run
-+    /// use phocommander_ui::rename::TemplateStoreError;
-+    /// use phocommander_ui::TextKey;
++    /// use phaircommander_ui::rename::TemplateStoreError;
++    /// use phaircommander_ui::TextKey;
 +    ///
 +    /// let error = TemplateStoreError::malformed(3, "the key is unknown");
 +    /// assert_eq!(error.message_key(), TextKey::RenameTemplateStoreFailed);
@@ -4244,7 +4244,7 @@ index 0000000..29317ed
 +    ///
 +    /// EXAMPLE:
 +    /// ```no_run
-+    /// use phocommander_ui::rename::TemplateStoreError;
++    /// use phaircommander_ui::rename::TemplateStoreError;
 +    ///
 +    /// let error = TemplateStoreError::malformed(3, "the key is unknown");
 +    /// assert_eq!(error.line(), 3);
@@ -4260,7 +4260,7 @@ index 0000000..29317ed
 +    ///
 +    /// EXAMPLE:
 +    /// ```no_run
-+    /// use phocommander_ui::rename::TemplateStoreError;
++    /// use phaircommander_ui::rename::TemplateStoreError;
 +    ///
 +    /// let error = TemplateStoreError::malformed(3, "the key is unknown");
 +    /// assert_eq!(error.line(), 3);
@@ -4285,7 +4285,7 @@ index 0000000..29317ed
 +///
 +/// EXAMPLE:
 +/// ```no_run
-+/// use phocommander_ui::rename::{NamedTemplate, RenameRule, encode_templates};
++/// use phaircommander_ui::rename::{NamedTemplate, RenameRule, encode_templates};
 +///
 +/// let template = NamedTemplate::new("Camera", RenameRule::new("[name]_[n].[ext]"));
 +/// let text = encode_templates(&[template]);
@@ -4353,7 +4353,7 @@ index 0000000..29317ed
 +///
 +/// EXAMPLE:
 +/// ```no_run
-+/// use phocommander_ui::rename::decode_templates;
++/// use phaircommander_ui::rename::decode_templates;
 +///
 +/// let text = "@ Camera\nformat [name]_[n].[ext]\n";
 +/// let templates = decode_templates(text).unwrap_or_default();
@@ -4645,11 +4645,11 @@ index 0000000..29317ed
 +        assert_eq!(templates.len(), 1);
 +    }
 +}
-diff --git a/crates/phocommander-ui/src/rename/tests.rs b/crates/phocommander-ui/src/rename/tests.rs
+diff --git a/crates/phaircommander-ui/src/rename/tests.rs b/crates/phaircommander-ui/src/rename/tests.rs
 new file mode 100644
 index 0000000..5086ed0
 --- /dev/null
-+++ b/crates/phocommander-ui/src/rename/tests.rs
++++ b/crates/phaircommander-ui/src/rename/tests.rs
 @@ -0,0 +1,357 @@
 +// The tests of the dialog of the multiple rename.
 +//
@@ -5008,10 +5008,10 @@ index 0000000..5086ed0
 +    assert!(dialog.is_invalid(RenameFocus::CounterStart));
 +    assert!(!dialog.is_invalid(RenameFocus::CounterStep));
 +}
-diff --git a/crates/phocommander-ui/src/theme.rs b/crates/phocommander-ui/src/theme.rs
+diff --git a/crates/phaircommander-ui/src/theme.rs b/crates/phaircommander-ui/src/theme.rs
 index c0fa643..c9fe6a0 100644
---- a/crates/phocommander-ui/src/theme.rs
-+++ b/crates/phocommander-ui/src/theme.rs
+--- a/crates/phaircommander-ui/src/theme.rs
++++ b/crates/phaircommander-ui/src/theme.rs
 @@ -120,6 +120,14 @@ pub struct Palette {
  
      /// The colour of the background of the entry under the cursor.
@@ -5063,11 +5063,11 @@ index c0fa643..c9fe6a0 100644
      #[test]
      fn the_contrast_of_a_colour_with_itself_is_one() {
          // act
-diff --git a/crates/phocommander-ui/tests/rename_conflict_jump.rs b/crates/phocommander-ui/tests/rename_conflict_jump.rs
+diff --git a/crates/phaircommander-ui/tests/rename_conflict_jump.rs b/crates/phaircommander-ui/tests/rename_conflict_jump.rs
 new file mode 100644
 index 0000000..44fc757
 --- /dev/null
-+++ b/crates/phocommander-ui/tests/rename_conflict_jump.rs
++++ b/crates/phaircommander-ui/tests/rename_conflict_jump.rs
 @@ -0,0 +1,175 @@
 +//! The conflict jump list of the rename dialog is reachable with F3.
 +//!
@@ -5079,22 +5079,22 @@ index 0000000..44fc757
 +//!       not a picture.
 +//! EXAMPLE:
 +//! ```text
-+//! cargo test -p phocommander-ui --test rename_conflict_jump -- --exact
++//! cargo test -p phaircommander-ui --test rename_conflict_jump -- --exact
 +//! ```
 +
 +#![allow(clippy::unwrap_used, clippy::expect_used)]
 +
 +use std::collections::BTreeMap;
 +
-+use phocommander_ui::app::WorkSurfaceApp;
-+use phocommander_ui::context::Context;
-+use phocommander_ui::i18n::{Argument, Catalogue};
-+use phocommander_ui::keymap_view::KeymapView;
-+use phocommander_ui::listing::{Entry, EntryKind};
-+use phocommander_ui::rename::{
++use phaircommander_ui::app::WorkSurfaceApp;
++use phaircommander_ui::context::Context;
++use phaircommander_ui::i18n::{Argument, Catalogue};
++use phaircommander_ui::keymap_view::KeymapView;
++use phaircommander_ui::listing::{Entry, EntryKind};
++use phaircommander_ui::rename::{
 +    Conflict, ConflictKind, PreviewRow, RenameEngine, RenamePreview, RenameRequest,
 +};
-+use phocommander_ui::surface::WorkSurface;
++use phaircommander_ui::surface::WorkSurface;
 +
 +/// A catalogue that answers every key with a readable text.
 +struct Names;
@@ -5249,20 +5249,20 @@ index 42e1c3b..2c1b556 100644
 --- a/docs/WHERE_TO_CHANGE.md
 +++ b/docs/WHERE_TO_CHANGE.md
 @@ -29,6 +29,7 @@ the meantime. Files that already exist are linked.
- | Key resolution, platform-specific binding | `crates/phocommander-keymap/src/` | `phocommander-keymap` | Turning a key press into an action and back. The "primary" modifier is `Cmd` on macOS/iPadOS and `Ctrl` on Windows/Linux/BSD — that mapping lives here, nowhere else. |
- | Copy, move, delete, job queue | `crates/phocommander-ops/src/` | `phocommander-ops` | The long-running operations. Every operation runs asynchronously, reports progress with a rate and is cancellable. Symlinks are copied as symlinks and unlinked, never dereferenced or recursively deleted. |
- | The names of a multiple rename | `crates/phocommander-ops/src/template.rs` | `phocommander-ops` | The formation of the new names: the placeholders, the search and the replacement, the counter and the series template. The formation reads no file — the size, the checksum and the time of the day come from the caller, so that the same rule always yields the same names (FR-33). |
-+| The dialog of the multiple rename | `crates/phocommander-ui/src/rename/` | `phocommander-ui` | The state of the dialog, the live preview of the new names (FR-34), the conflict jump list (FR-35) and the named templates (FR-36). The dialog reaches the engine of the names through the trait `RenameEngine` and the store of the templates through the trait `TemplateStore` — the interface crate may not depend on the crate of the operations, and the composition root hands the implementations over. |
- | Archive adapters, hardened extraction | `crates/phocommander-archive/src/` | `phocommander-archive` | Format support and the extraction hardening: iterate over entries yourself, canonicalise every target path, check it against the destination, never create symlinks from archive material, enforce the size and entry limits. |
- | Viewer registry, format adapters | `crates/phocommander-viewer/src/` | `phocommander-viewer` | A new viewer format is a new implementation of the viewer trait plus one registration line — no change in the core. The viewer is read-only. |
- | Network sources | `crates/phocommander-remote/src/` | `phocommander-remote` | SFTP, FTP, SMB, WebDAV, S3. Each protocol is a *source* behind the filesystem abstraction, not a separate feature area. Credentials go to the system keychain, never into the configuration file. |
+ | Key resolution, platform-specific binding | `crates/phaircommander-keymap/src/` | `phaircommander-keymap` | Turning a key press into an action and back. The "primary" modifier is `Cmd` on macOS/iPadOS and `Ctrl` on Windows/Linux/BSD — that mapping lives here, nowhere else. |
+ | Copy, move, delete, job queue | `crates/phaircommander-ops/src/` | `phaircommander-ops` | The long-running operations. Every operation runs asynchronously, reports progress with a rate and is cancellable. Symlinks are copied as symlinks and unlinked, never dereferenced or recursively deleted. |
+ | The names of a multiple rename | `crates/phaircommander-ops/src/template.rs` | `phaircommander-ops` | The formation of the new names: the placeholders, the search and the replacement, the counter and the series template. The formation reads no file — the size, the checksum and the time of the day come from the caller, so that the same rule always yields the same names (FR-33). |
++| The dialog of the multiple rename | `crates/phaircommander-ui/src/rename/` | `phaircommander-ui` | The state of the dialog, the live preview of the new names (FR-34), the conflict jump list (FR-35) and the named templates (FR-36). The dialog reaches the engine of the names through the trait `RenameEngine` and the store of the templates through the trait `TemplateStore` — the interface crate may not depend on the crate of the operations, and the composition root hands the implementations over. |
+ | Archive adapters, hardened extraction | `crates/phaircommander-archive/src/` | `phaircommander-archive` | Format support and the extraction hardening: iterate over entries yourself, canonicalise every target path, check it against the destination, never create symlinks from archive material, enforce the size and entry limits. |
+ | Viewer registry, format adapters | `crates/phaircommander-viewer/src/` | `phaircommander-viewer` | A new viewer format is a new implementation of the viewer trait plus one registration line — no change in the core. The viewer is read-only. |
+ | Network sources | `crates/phaircommander-remote/src/` | `phaircommander-remote` | SFTP, FTP, SMB, WebDAV, S3. Each protocol is a *source* behind the filesystem abstraction, not a separate feature area. Credentials go to the system keychain, never into the configuration file. |
 @@ -38,6 +39,7 @@ the meantime. Files that already exist are linked.
- | Native menu, file dialogs, trash, permissions | `platform/phocommander-platform/src/` | `phocommander-platform` | The OS boundary: native menu via `muda`, native dialogs via `rfd`, trash integration, permission handling per platform. Everything OS-specific that is not a window lives here. |
- | Desktop binary | `apps/phocommander-desktop/` | `phocommander-desktop` | The macOS, Windows, Linux and BSD application. The binary wires the UI crate to the platform crate and starts the event loop. |
- | Catalogue, formats and language of the desktop build | `apps/phocommander-desktop/src/catalogue.rs`, `apps/phocommander-desktop/src/language.rs` | `phocommander-desktop` | The adapters between the crate of the localisation and the interface: the catalogue of the texts, the formats of a locale and the language of the running program. The language can be changed while the program runs (FR-124). |
-+| The adapters of the rename dialog | `apps/phocommander-desktop/src/rename.rs`, `apps/phocommander-desktop/src/filesystem.rs` | `phocommander-desktop` | The engine that forms the new names (`phocommander-ops`), the file system of the host machine and the store of the named templates. The implementations of the traits `RenameEngine` and `TemplateStore` are handed to the interface here, because the composition root is the only crate that may see the crate of the operations and the crate of the interface at the same time. |
- | Android packaging | `apps/phocommander-android/` | `phocommander-android` | Gradle project, Rust `cdylib`, SAF mode, optional full access, touch and keyboard operation. |
- | iOS packaging | `apps/phocommander-ios/` | `phocommander-ios` | Xcode project, document picker, security-scoped bookmarks, split view. |
+ | Native menu, file dialogs, trash, permissions | `platform/phaircommander-platform/src/` | `phaircommander-platform` | The OS boundary: native menu via `muda`, native dialogs via `rfd`, trash integration, permission handling per platform. Everything OS-specific that is not a window lives here. |
+ | Desktop binary | `apps/phaircommander-desktop/` | `phaircommander-desktop` | The macOS, Windows, Linux and BSD application. The binary wires the UI crate to the platform crate and starts the event loop. |
+ | Catalogue, formats and language of the desktop build | `apps/phaircommander-desktop/src/catalogue.rs`, `apps/phaircommander-desktop/src/language.rs` | `phaircommander-desktop` | The adapters between the crate of the localisation and the interface: the catalogue of the texts, the formats of a locale and the language of the running program. The language can be changed while the program runs (FR-124). |
++| The adapters of the rename dialog | `apps/phaircommander-desktop/src/rename.rs`, `apps/phaircommander-desktop/src/filesystem.rs` | `phaircommander-desktop` | The engine that forms the new names (`phaircommander-ops`), the file system of the host machine and the store of the named templates. The implementations of the traits `RenameEngine` and `TemplateStore` are handed to the interface here, because the composition root is the only crate that may see the crate of the operations and the crate of the interface at the same time. |
+ | Android packaging | `apps/phaircommander-android/` | `phaircommander-android` | Gradle project, Rust `cdylib`, SAF mode, optional full access, touch and keyboard operation. |
+ | iOS packaging | `apps/phaircommander-ios/` | `phaircommander-ios` | Xcode project, document picker, security-scoped bookmarks, split view. |
  | Unit tests | `crates/<crate>/tests/`, `#[cfg(test)] mod tests` | per crate | One unit test per public function, at least. Integration tests cover the crate boundaries. |
 diff --git a/scripts/check-i18n-keys.py b/scripts/check-i18n-keys.py
 index f340ae1..6fb1e5d 100644

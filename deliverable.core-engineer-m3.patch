@@ -1,8 +1,8 @@
-diff --git a/apps/phocommander-desktop/build.rs b/apps/phocommander-desktop/build.rs
+diff --git a/apps/phaircommander-desktop/build.rs b/apps/phaircommander-desktop/build.rs
 new file mode 100644
 index 0000000..fb03792
 --- /dev/null
-+++ b/apps/phocommander-desktop/build.rs
++++ b/apps/phaircommander-desktop/build.rs
 @@ -0,0 +1,212 @@
 +//! The build script of the desktop application.
 +//!
@@ -16,7 +16,7 @@ index 0000000..fb03792
 +//!       script needs nothing but the compiler and the linker, so that the
 +//!       build of the Windows port does not depend on the tools of the
 +//!       Windows SDK.
-+//! EXAMPLE: `cargo build -p phocommander-desktop --target x86_64-pc-windows-msvc`
++//! EXAMPLE: `cargo build -p phaircommander-desktop --target x86_64-pc-windows-msvc`
 +
 +#[path = "build/resource.rs"]
 +mod resource;
@@ -32,13 +32,13 @@ index 0000000..fb03792
 +///
 +/// WHY: the resource belongs to the binary and not to the library of the
 +///       crate, because the library is no program that Windows starts.
-+const BINARY_NAME: &str = "phocommander-desktop";
++const BINARY_NAME: &str = "phaircommander-desktop";
 +
 +/// The name of the resource file that the script writes.
-+const RESOURCE_FILE_NAME: &str = "phocommander.resources";
++const RESOURCE_FILE_NAME: &str = "phaircommander.resources";
 +
 +/// The name of the file of the script of the resources of the GNU toolchain.
-+const RESOURCE_SCRIPT_FILE_NAME: &str = "phocommander.rc";
++const RESOURCE_SCRIPT_FILE_NAME: &str = "phaircommander.rc";
 +
 +fn main() {
 +    println!("cargo:rerun-if-changed=build.rs");
@@ -152,7 +152,7 @@ index 0000000..fb03792
 +        return;
 +    }
 +
-+    let object = out_directory.join("phocommander.resources.o");
++    let object = out_directory.join("phaircommander.resources.o");
 +    let directory = manifest_path()
 +        .parent()
 +        .map(Path::to_path_buf)
@@ -216,11 +216,11 @@ index 0000000..fb03792
 +    eprintln!("error: the build of the desktop application stops: {message}");
 +    std::process::exit(1);
 +}
-diff --git a/apps/phocommander-desktop/build/resource.rs b/apps/phocommander-desktop/build/resource.rs
+diff --git a/apps/phaircommander-desktop/build/resource.rs b/apps/phaircommander-desktop/build/resource.rs
 new file mode 100644
 index 0000000..f7af1dd
 --- /dev/null
-+++ b/apps/phocommander-desktop/build/resource.rs
++++ b/apps/phaircommander-desktop/build/resource.rs
 @@ -0,0 +1,166 @@
 +//! The resource file that carries the application manifest into the program.
 +//!
@@ -235,7 +235,7 @@ index 0000000..f7af1dd
 +//!       so that the result is the same on every machine.
 +//! EXAMPLE:
 +//! ```no_run
-+//! use phocommander_desktop::windows::resource::manifest_resource;
++//! use phaircommander_desktop::windows::resource::manifest_resource;
 +//!
 +//! let resource = manifest_resource(b"<assembly/>", 0x8664);
 +//! assert!(!resource.is_empty());
@@ -304,7 +304,7 @@ index 0000000..f7af1dd
 +///
 +/// EXAMPLE:
 +/// ```no_run
-+/// use phocommander_desktop::windows::resource::manifest_resource;
++/// use phaircommander_desktop::windows::resource::manifest_resource;
 +///
 +/// let resource = manifest_resource(b"<assembly/>", 0x8664);
 +/// assert_eq!(&resource[0..2], &0x8664u16.to_le_bytes());
@@ -349,7 +349,7 @@ index 0000000..f7af1dd
 +///
 +/// EXAMPLE:
 +/// ```no_run
-+/// use phocommander_desktop::windows::resource::machine_of;
++/// use phaircommander_desktop::windows::resource::machine_of;
 +///
 +/// assert_eq!(machine_of("x86_64"), Some(0x8664));
 +/// assert_eq!(machine_of("sparc"), None);
@@ -388,10 +388,10 @@ index 0000000..f7af1dd
 +fn put_u32(buffer: &mut [u8], offset: usize, value: u32) {
 +    buffer[offset..offset + 4].copy_from_slice(&value.to_le_bytes());
 +}
-diff --git a/apps/phocommander-desktop/src/lib.rs b/apps/phocommander-desktop/src/lib.rs
+diff --git a/apps/phaircommander-desktop/src/lib.rs b/apps/phaircommander-desktop/src/lib.rs
 index 60bdb8a..7b20864 100644
---- a/apps/phocommander-desktop/src/lib.rs
-+++ b/apps/phocommander-desktop/src/lib.rs
+--- a/apps/phaircommander-desktop/src/lib.rs
++++ b/apps/phaircommander-desktop/src/lib.rs
 @@ -27,7 +27,9 @@ pub mod catalogue;
  pub mod desktop;
  pub mod filesystem;
@@ -402,13 +402,13 @@ index 60bdb8a..7b20864 100644
 +pub mod windows;
  
  pub use security::SecurityPlan;
-diff --git a/apps/phocommander-desktop/src/linux.rs b/apps/phocommander-desktop/src/linux.rs
+diff --git a/apps/phaircommander-desktop/src/linux.rs b/apps/phaircommander-desktop/src/linux.rs
 new file mode 100644
 index 0000000..f0dad43
 --- /dev/null
-+++ b/apps/phocommander-desktop/src/linux.rs
++++ b/apps/phaircommander-desktop/src/linux.rs
 @@ -0,0 +1,176 @@
-+//! The Linux port of Phocommander.
++//! The Linux port of PhairCommander.
 +//!
 +//! WHAT: the decision which display server the window of the program uses —
 +//!       Wayland or X11 ([{DisplayServer}], [{display_server}],
@@ -426,7 +426,7 @@ index 0000000..f0dad43
 +//!       the decision, and this module makes it visible.
 +//! EXAMPLE:
 +//! ```no_run
-+//! use phocommander_desktop::linux::{DisplayServer, display_server_of};
++//! use phaircommander_desktop::linux::{DisplayServer, display_server_of};
 +//!
 +//! // WHY: a Wayland session wins, even when an X11 server is there as well.
 +//! let server = display_server_of(Some("wayland-0"), None, Some(":0"));
@@ -584,13 +584,13 @@ index 0000000..f0dad43
 +        ));
 +    }
 +}
-diff --git a/apps/phocommander-desktop/src/windows.rs b/apps/phocommander-desktop/src/windows.rs
+diff --git a/apps/phaircommander-desktop/src/windows.rs b/apps/phaircommander-desktop/src/windows.rs
 new file mode 100644
 index 0000000..5e1403b
 --- /dev/null
-+++ b/apps/phocommander-desktop/src/windows.rs
++++ b/apps/phaircommander-desktop/src/windows.rs
 @@ -0,0 +1,253 @@
-+//! The Windows port of Phocommander.
++//! The Windows port of PhairCommander.
 +//!
 +//! WHAT: the facts of the Windows build — the manifest that declares the
 +//!       long path support ([{manifest_path}], [{manifest_text}],
@@ -605,7 +605,7 @@ index 0000000..5e1403b
 +//!       machine.
 +//! EXAMPLE:
 +//! ```no_run
-+//! use phocommander_desktop::windows::path_length_limit;
++//! use phaircommander_desktop::windows::path_length_limit;
 +//!
 +//! // WHY: without the setting of the system, Windows accepts 260 characters.
 +//! let limit = path_length_limit(false);
@@ -614,7 +614,7 @@ index 0000000..5e1403b
 +
 +use std::path::{Path, PathBuf};
 +
-+use phocommander_core::path::PathLengthLimit;
++use phaircommander_core::path::PathLengthLimit;
 +
 +/// The name of the file of the manifest of the application.
 +pub const MANIFEST_FILE_NAME: &str = "windows.manifest";
@@ -843,15 +843,15 @@ index 0000000..5e1403b
 +        assert_eq!(resource::machine_of("sparc"), None);
 +    }
 +}
-diff --git a/apps/phocommander-desktop/windows.manifest b/apps/phocommander-desktop/windows.manifest
+diff --git a/apps/phaircommander-desktop/windows.manifest b/apps/phaircommander-desktop/windows.manifest
 new file mode 100644
 index 0000000..e77a473
 --- /dev/null
-+++ b/apps/phocommander-desktop/windows.manifest
++++ b/apps/phaircommander-desktop/windows.manifest
 @@ -0,0 +1,34 @@
 +<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 +<!--
-+  The application manifest of the Windows build of Phocommander.
++  The application manifest of the Windows build of PhairCommander.
 +
 +  WHAT: the declaration that the program can handle long paths.
 +  WHY: Windows limits a path to 260 characters, and only a program that
@@ -869,7 +869,7 @@ index 0000000..e77a473
 +            into the executable as the resource 1 of the type 24 (RT_MANIFEST).
 +-->
 +<assembly xmlns="urn:schemas-microsoft-com:asm.v1" manifestVersion="1.0" xmlns:asmv3="urn:schemas-microsoft-com:asm.v3">
-+  <assemblyIdentity type="win32" name="Phocommander" version="1.0.0.0" processorArchitecture="*"/>
++  <assemblyIdentity type="win32" name="PhairCommander" version="1.0.0.0" processorArchitecture="*"/>
 +  <trustInfo xmlns="urn:schemas-microsoft-com:asm.v2">
 +    <security>
 +      <requestedPrivileges xmlns="urn:schemas-microsoft-com:asm.v3">
@@ -883,10 +883,10 @@ index 0000000..e77a473
 +    </asmv3:windowsSettings>
 +  </asmv3:application>
 +</assembly>
-diff --git a/crates/phocommander-core/src/path.rs b/crates/phocommander-core/src/path.rs
+diff --git a/crates/phaircommander-core/src/path.rs b/crates/phaircommander-core/src/path.rs
 index d5286b2..0f17deb 100644
---- a/crates/phocommander-core/src/path.rs
-+++ b/crates/phocommander-core/src/path.rs
+--- a/crates/phaircommander-core/src/path.rs
++++ b/crates/phaircommander-core/src/path.rs
 @@ -2,8 +2,9 @@
  //!
  //! WHAT: the functions that decide where a file may be written inside a
@@ -909,7 +909,7 @@ index d5286b2..0f17deb 100644
 +//!       rule of the window (FR-28).
  //! EXAMPLE:
  //! ```no_run
- //! use phocommander_core::path::{CaseSensitivity, resolve_within};
+ //! use phaircommander_core::path::{CaseSensitivity, resolve_within};
 @@ -32,6 +35,14 @@ use std::ffi::{OsStr, OsString};
  use std::io;
  use std::path::{Component, Path, PathBuf};
@@ -925,11 +925,11 @@ index d5286b2..0f17deb 100644
  /// How a file system compares two names that differ only in their case.
  #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Default)]
  pub enum CaseSensitivity {
-diff --git a/crates/phocommander-core/src/path/length.rs b/crates/phocommander-core/src/path/length.rs
+diff --git a/crates/phaircommander-core/src/path/length.rs b/crates/phaircommander-core/src/path/length.rs
 new file mode 100644
 index 0000000..7aa772d
 --- /dev/null
-+++ b/crates/phocommander-core/src/path/length.rs
++++ b/crates/phaircommander-core/src/path/length.rs
 @@ -0,0 +1,427 @@
 +//! The limit that a platform puts on the length of a path.
 +//!
@@ -944,7 +944,7 @@ index 0000000..7aa772d
 +//!       because it is a rule of the path and not a rule of the window.
 +//! EXAMPLE:
 +//! ```no_run
-+//! use phocommander_core::path::length::{PathLengthLimit, check_path_length};
++//! use phaircommander_core::path::length::{PathLengthLimit, check_path_length};
 +//! use std::path::Path;
 +//!
 +//! let limit = PathLengthLimit::windows();
@@ -1020,7 +1020,7 @@ index 0000000..7aa772d
 +    ///
 +    /// EXAMPLE:
 +    /// ```no_run
-+    /// use phocommander_core::path::length::PathPlatform;
++    /// use phaircommander_core::path::length::PathPlatform;
 +    ///
 +    /// assert_eq!(PathPlatform::Windows.name(), "Windows");
 +    /// ```
@@ -1051,7 +1051,7 @@ index 0000000..7aa772d
 +    ///
 +    /// EXAMPLE:
 +    /// ```no_run
-+    /// use phocommander_core::path::length::PathLengthLimit;
++    /// use phaircommander_core::path::length::PathLengthLimit;
 +    ///
 +    /// assert_eq!(PathLengthLimit::windows().amount(), 260);
 +    /// ```
@@ -1067,7 +1067,7 @@ index 0000000..7aa772d
 +    ///
 +    /// EXAMPLE:
 +    /// ```no_run
-+    /// use phocommander_core::path::length::PathLengthLimit;
++    /// use phaircommander_core::path::length::PathLengthLimit;
 +    ///
 +    /// assert_eq!(PathLengthLimit::windows_with_long_paths().amount(), 32_767);
 +    /// ```
@@ -1083,7 +1083,7 @@ index 0000000..7aa772d
 +    ///
 +    /// EXAMPLE:
 +    /// ```no_run
-+    /// use phocommander_core::path::length::PathLengthLimit;
++    /// use phaircommander_core::path::length::PathLengthLimit;
 +    ///
 +    /// assert_eq!(PathLengthLimit::linux().amount(), 4095);
 +    /// ```
@@ -1099,7 +1099,7 @@ index 0000000..7aa772d
 +    ///
 +    /// EXAMPLE:
 +    /// ```no_run
-+    /// use phocommander_core::path::length::{LengthUnit, PathLengthLimit, PathPlatform};
++    /// use phaircommander_core::path::length::{LengthUnit, PathLengthLimit, PathPlatform};
 +    ///
 +    /// let limit = PathLengthLimit::new(PathPlatform::Other, 512, LengthUnit::Bytes);
 +    /// assert_eq!(limit.amount(), 512);
@@ -1242,7 +1242,7 @@ index 0000000..7aa772d
 +    ///
 +    /// EXAMPLE:
 +    /// ```no_run
-+    /// use phocommander_core::path::length::{PathLengthLimit, check_path_length};
++    /// use phaircommander_core::path::length::{PathLengthLimit, check_path_length};
 +    /// use std::path::Path;
 +    ///
 +    /// let long = Path::new("C:\\a-very-long-path-that-does-not-fit-into-the-limit-of-windows.txt");
@@ -1290,7 +1290,7 @@ index 0000000..7aa772d
 +///
 +/// EXAMPLE:
 +/// ```no_run
-+/// use phocommander_core::path::length::{LengthUnit, measure_path_length};
++/// use phaircommander_core::path::length::{LengthUnit, measure_path_length};
 +/// use std::path::Path;
 +///
 +/// assert_eq!(measure_path_length(Path::new("/tmp/a.txt"), LengthUnit::Characters), 10);
@@ -1312,7 +1312,7 @@ index 0000000..7aa772d
 +///
 +/// EXAMPLE:
 +/// ```no_run
-+/// use phocommander_core::path::length::{PathLengthLimit, check_path_length};
++/// use phaircommander_core::path::length::{PathLengthLimit, check_path_length};
 +/// use std::path::Path;
 +///
 +/// let limit = PathLengthLimit::windows();
@@ -1358,11 +1358,11 @@ index 0000000..7aa772d
 +
 +#[cfg(test)]
 +mod tests;
-diff --git a/crates/phocommander-core/src/path/length/tests.rs b/crates/phocommander-core/src/path/length/tests.rs
+diff --git a/crates/phaircommander-core/src/path/length/tests.rs b/crates/phaircommander-core/src/path/length/tests.rs
 new file mode 100644
 index 0000000..8a01eb8
 --- /dev/null
-+++ b/crates/phocommander-core/src/path/length/tests.rs
++++ b/crates/phaircommander-core/src/path/length/tests.rs
 @@ -0,0 +1,149 @@
 +//! The tests of the module above.
 +//!

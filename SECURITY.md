@@ -1,6 +1,6 @@
 # Security Policy
 
-Phocommander is a local file manager. It has no server, no account, no telemetry and no
+PhairCommander is a local file manager. It has no server, no account, no telemetry and no
 analytics. That shapes this policy: there is no database of user data to breach, and the
 security work of the project is concentrated in a small number of places — archive extraction,
 file operations against a hostile filesystem, and the network sources.
@@ -20,7 +20,7 @@ specification wins — and the disagreement is a defect in this document.
 
 ## Supported versions
 
-Phocommander is under active development and has **no released version yet**. The security
+PhairCommander is under active development and has **no released version yet**. The security
 policy therefore covers the current `main` branch.
 
 | Version | Supported |
@@ -40,7 +40,7 @@ best-effort commitment of a volunteer project and is stated as such.
 
 Use GitHub's private vulnerability reporting:
 
-1. Open the **Security** tab of the repository at <https://github.com/mazer666/phocommander>.
+1. Open the **Security** tab of the repository at <https://github.com/mazer666/phaircommander>.
 2. Choose **Report a vulnerability**.
 3. Fill in the description.
 
@@ -51,7 +51,7 @@ while the private channel is set up.
 
 ### What a good report contains
 
-- The Phocommander version and the platform (OS, architecture).
+- The PhairCommander version and the platform (OS, architecture).
 - The **exact steps** to reproduce, ideally as a command sequence.
 - The **proof**: a crafted archive, a malicious server response, a file tree, or a command
   output. A proof is worth a thousand words — a `.zip` that escapes its destination directory
@@ -75,10 +75,10 @@ missed, the reason is stated in the issue.
 
 ### What is *not* a vulnerability
 
-Phocommander runs with the privileges of the user who started it. The following are **by
+PhairCommander runs with the privileges of the user who started it. The following are **by
 design**, not bugs:
 
-- A file that the user can read is readable by Phocommander.
+- A file that the user can read is readable by PhairCommander.
 - A remote server sees the requests the user makes to it, including the directory listings
   the user asked for.
 - `Full Disk Access` on macOS and all-files access on Android are granted by the user and
@@ -94,7 +94,7 @@ security incidents.
 
 ### Safe harbour
 
-Good-faith security research on Phocommander is welcome. You may test it on systems you own
+Good-faith security research on PhairCommander is welcome. You may test it on systems you own
 or are authorised to test, you may build proof-of-concept archives and servers, and you may
 publish your findings after a reasonable disclosure period. The project will not pursue legal
 action against researchers who follow this policy and do not compromise users, other
@@ -111,22 +111,22 @@ proves nothing about a defence.
 | # | Guarantee | Where it lives |
 |---|---|---|
 | H1 | The `zip` dependency is pinned to **9.0.5 or newer**, which fixes `RUSTSEC-2025-0168` (CVE-2025-29787), `RUSTSEC-2026-0367`, `RUSTSEC-2026-0368` and `RUSTSEC-2026-0369`. | `Cargo.toml`, `deny.toml` |
-| H2 | The application **never calls `extract()`** from `zip`, `tar` or any other archive crate. It iterates over the entries and writes them itself. | `crates/phocommander-archive` |
-| H3 | **Every target path is canonicalised and checked against the destination directory** before anything is written. A path that leaves the destination is rejected, not repaired. | `crates/phocommander-archive` |
-| H4 | **Symlinks are never created from archive material.** A symlink entry is reported and skipped. | `crates/phocommander-archive` |
-| H5 | **SUID, SGID and sticky bits are never carried over.** The mode is masked by the application. | `crates/phocommander-archive` |
-| H6 | **Decompression bombs are bounded** by a limit on total extracted bytes, on the entry count and on the size of a single entry. | `crates/phocommander-archive` |
-| H7 | **SMB1 and NTLMv1 are not implemented.** Signing and SMB3 transport encryption are requested; a server that offers only the obsolete versions is rejected. | `crates/phocommander-remote` |
-| H8 | **HTTPS certificates are verified strictly, with no opt-out.** A self-signed certificate is only accepted as a deliberately pinned, PIN-protected exception for exactly one host. | `crates/phocommander-remote` |
-| H9 | **Every network operation has a time limit.** A server that never answers produces a cancellation, not a stuck job. | `crates/phocommander-remote` |
-| H10 | **Credentials live in the OS keychain**, never in the configuration file. | `crates/phocommander-remote`, `platform/phocommander-platform` |
-| H11 | **Symlinks are copied as symlinks and unlinked on delete** — never dereferenced, never deleted recursively. | `crates/phocommander-ops` |
-| H12 | **Every parser validates its header before allocating.** | `crates/phocommander-viewer`, `crates/phocommander-archive` |
-| H13 | **Long paths are handled, not truncated**; `longPathAware` is set in the Windows manifest. | `apps/phocommander-desktop` |
-| H14 | **Permissions are requested, never taken.** Nothing is escalated silently. | `platform/phocommander-platform` |
-| H15 | **The response size is bounded.** The client reads within a fixed budget and aborts. | `crates/phocommander-remote` |
-| H16 | **Remote names are normalised and validated** before they are displayed or turned into paths. | `crates/phocommander-remote` |
-| H17 | **Secure deletion follows NIST SP 800-88 Rev. 2** (*Clear*), and the flash-media limitation is stated in the user interface. | `crates/phocommander-ops` |
+| H2 | The application **never calls `extract()`** from `zip`, `tar` or any other archive crate. It iterates over the entries and writes them itself. | `crates/phaircommander-archive` |
+| H3 | **Every target path is canonicalised and checked against the destination directory** before anything is written. A path that leaves the destination is rejected, not repaired. | `crates/phaircommander-archive` |
+| H4 | **Symlinks are never created from archive material.** A symlink entry is reported and skipped. | `crates/phaircommander-archive` |
+| H5 | **SUID, SGID and sticky bits are never carried over.** The mode is masked by the application. | `crates/phaircommander-archive` |
+| H6 | **Decompression bombs are bounded** by a limit on total extracted bytes, on the entry count and on the size of a single entry. | `crates/phaircommander-archive` |
+| H7 | **SMB1 and NTLMv1 are not implemented.** Signing and SMB3 transport encryption are requested; a server that offers only the obsolete versions is rejected. | `crates/phaircommander-remote` |
+| H8 | **HTTPS certificates are verified strictly, with no opt-out.** A self-signed certificate is only accepted as a deliberately pinned, PIN-protected exception for exactly one host. | `crates/phaircommander-remote` |
+| H9 | **Every network operation has a time limit.** A server that never answers produces a cancellation, not a stuck job. | `crates/phaircommander-remote` |
+| H10 | **Credentials live in the OS keychain**, never in the configuration file. | `crates/phaircommander-remote`, `platform/phaircommander-platform` |
+| H11 | **Symlinks are copied as symlinks and unlinked on delete** — never dereferenced, never deleted recursively. | `crates/phaircommander-ops` |
+| H12 | **Every parser validates its header before allocating.** | `crates/phaircommander-viewer`, `crates/phaircommander-archive` |
+| H13 | **Long paths are handled, not truncated**; `longPathAware` is set in the Windows manifest. | `apps/phaircommander-desktop` |
+| H14 | **Permissions are requested, never taken.** Nothing is escalated silently. | `platform/phaircommander-platform` |
+| H15 | **The response size is bounded.** The client reads within a fixed budget and aborts. | `crates/phaircommander-remote` |
+| H16 | **Remote names are normalised and validated** before they are displayed or turned into paths. | `crates/phaircommander-remote` |
+| H17 | **Secure deletion follows NIST SP 800-88 Rev. 2** (*Clear*), and the flash-media limitation is stated in the user interface. | `crates/phaircommander-ops` |
 
 ---
 
@@ -148,7 +148,7 @@ proves nothing about a defence.
 
 A security policy for a program that collects nothing is short, and that is the point.
 
-Phocommander is a **local** file manager. Its quality does not depend on knowing anything
+PhairCommander is a **local** file manager. Its quality does not depend on knowing anything
 about its users: not on how often a feature is used, not on which paths are popular, not on
 how many crashes happen. The features that would need telemetry are not features of this
 product — the product is judged on its speed, its keyboard handling and its correctness.
@@ -175,7 +175,7 @@ long and how to remove it.
 
 ## Data protection in one paragraph
 
-Phocommander collects nothing. There is no telemetry, no analytics, no usage profile, no
+PhairCommander collects nothing. There is no telemetry, no analytics, no usage profile, no
 crash report upload and no update check. The only persistent data is the configuration the
 user creates, and credentials go into the operating system's keychain. See
 [`PRIVACY.md`](PRIVACY.md).

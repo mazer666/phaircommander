@@ -1,8 +1,8 @@
-# Phocommander — Architecture
+# PhairCommander — Architecture
 
 **Status:** Living document · **Owner:** Rust Architect · **Date:** 24 October 2026
 
-This document explains how Phocommander is put together: where a piece of logic lives, how the
+This document explains how PhairCommander is put together: where a piece of logic lives, how the
 pieces are wired to each other, and where to change something. The binding requirements are in
 [`REQUIREMENTS.md`](REQUIREMENTS.md); the decisions that shape this document are in
 [`adr/`](adr/).
@@ -21,7 +21,7 @@ nothing else. The rule is checked mechanically by `scripts/check-crate-boundarie
 ┌──────────────────────────────────────────────────────────────────────┐
 │  apps/           The binaries. The composition root.                │
 │                                                                      │
-│    phocommander-desktop    phocommander-android    phocommander-ios │
+│    phaircommander-desktop    phaircommander-android    phaircommander-ios │
 │                                                                      │
 │    They wire the modules together and start the event loop. They    │
 │    contain no logic of their own.                                    │
@@ -30,7 +30,7 @@ nothing else. The rule is checked mechanically by `scripts/check-crate-boundarie
 ┌───────────────────────────────▼──────────────────────────────────────┐
 │  platform/       The operating system, behind one interface.        │
 │                                                                      │
-│    phocommander-platform                                           │
+│    phaircommander-platform                                           │
 │                                                                      │
 │    Native menu, native file dialogs, the trash, the permissions,     │
 │    the path of the configuration directory.                          │
@@ -66,14 +66,14 @@ This is the answer to "where does this live?".
 
 ```
                         ┌──────────────────────────┐
-                        │  phocommander-desktop   │
+                        │  phaircommander-desktop   │
                         │  (and the mobile shells)│
                         └────────────┬─────────────┘
                                      │ wires
         ┌────────────────────────────┼────────────────────────────┐
         │                            │                            │
 ┌───────▼────────┐          ┌────────▼─────────┐        ┌─────────▼─────────┐
-│ phocommander-  │          │ phocommander-    │        │ phocommander-     │
+│ phaircommander-  │          │ phaircommander-    │        │ phaircommander-     │
 │ platform       │          │ ui               │        │ i18n              │
 │                │          │                  │        │                   │
 │ native menu    │          │ the two panels   │        │ the Fluent        │
@@ -87,13 +87,13 @@ This is the answer to "where does this live?".
         │        │                   │                   │        │
         ▼        ▼                   ▼                   ▼        │
 ┌───────────────────────────────────────────────────────────────────────┐
-│  phocommander-ops          the queue, the copy modes, the rename      │
+│  phaircommander-ops          the queue, the copy modes, the rename      │
 │  ──────────────────        engine, the job cue, the editable jobs     │
 └───────┬───────────────────────────────────────────────┬───────────────┘
         │                                               │
         ▼                                               ▼
 ┌──────────────────────┐                  ┌────────────────────────────┐
-│ phocommander-core    │                  │ phocommander-archive      │
+│ phaircommander-core    │                  │ phaircommander-archive      │
 │ ──────────────────── │                  │ ──────────────────────────│
 │ Entry, EntryKind     │                  │ the format adapters       │
 │ Source, MutableSource│                  │ the hardened extraction   │
@@ -103,13 +103,13 @@ This is the answer to "where does this live?".
 └──────────┬───────────┘                  └────────────────────────────┘
            │
            │        ┌──────────────────────┐
-           │        │ phocommander-config  │  the schema, the defaults,
-           │        │ phocommander-keymap  │  the profiles, the actions
+           │        │ phaircommander-config  │  the schema, the defaults,
+           │        │ phaircommander-keymap  │  the profiles, the actions
            │        └──────────────────────┘
            │
            ▼
 ┌──────────────────────┐          ┌────────────────────────────┐
-│ phocommander-remote  │          │ phocommander-viewer        │
+│ phaircommander-remote  │          │ phaircommander-viewer        │
 │ ──────────────────── │          │ ──────────────────────────│
 │ SFTP, FTP, SMB,      │          │ the format adapters of the │
 │ WebDAV, S3           │          │ viewer: text, hex, image,   │
@@ -121,18 +121,18 @@ This is the answer to "where does this live?".
 
 | Module | Crate | Responsibility | Boundary — what it must not know |
 |---|---|---|---|
-| Model | `phocommander-core` | The directory listing, the paths, the errors | Any window, widget or operating system |
-| Configuration | `phocommander-config` | The schema, the defaults, the profiles, the migration | The user interface, the file system |
-| Binding | `phocommander-keymap` | The action catalogue, the binding tables, the contexts | Concrete widgets, concrete devices |
-| Operations | `phocommander-ops` | The job queue, the copy modes, the rename engine, the job cue | The file system directly, the widgets |
-| Archive | `phocommander-archive` | The container adapters, the hardened extraction | The user interface, the network |
-| Viewer | `phocommander-viewer` | The viewer adapters, the read path | The user interface, the network |
-| Remote | `phocommander-remote` | The protocol adapters, the credentials | The user interface, the archive formats |
-| Presentation | `phocommander-ui` | The panels, the list, the theme, the layouts | The protocols, the job implementation |
-| Localisation | `phocommander-i18n` | The catalogue, the lookup, the fallback chain | Everything but the catalogue format |
-| Platform | `phocommander-platform` | The native menu, the dialogs, the trash, the rights | The product logic |
-| Desktop shell | `apps/phocommander-desktop` | The binary, the event loop, the composition root | The internals of the modules it wires |
-| Mobile shells | `apps/phocommander-android`, `apps/phocommander-ios` | The store packaging, the platform bridge | The internals of the modules they wire |
+| Model | `phaircommander-core` | The directory listing, the paths, the errors | Any window, widget or operating system |
+| Configuration | `phaircommander-config` | The schema, the defaults, the profiles, the migration | The user interface, the file system |
+| Binding | `phaircommander-keymap` | The action catalogue, the binding tables, the contexts | Concrete widgets, concrete devices |
+| Operations | `phaircommander-ops` | The job queue, the copy modes, the rename engine, the job cue | The file system directly, the widgets |
+| Archive | `phaircommander-archive` | The container adapters, the hardened extraction | The user interface, the network |
+| Viewer | `phaircommander-viewer` | The viewer adapters, the read path | The user interface, the network |
+| Remote | `phaircommander-remote` | The protocol adapters, the credentials | The user interface, the archive formats |
+| Presentation | `phaircommander-ui` | The panels, the list, the theme, the layouts | The protocols, the job implementation |
+| Localisation | `phaircommander-i18n` | The catalogue, the lookup, the fallback chain | Everything but the catalogue format |
+| Platform | `phaircommander-platform` | The native menu, the dialogs, the trash, the rights | The product logic |
+| Desktop shell | `apps/phaircommander-desktop` | The binary, the event loop, the composition root | The internals of the modules it wires |
+| Mobile shells | `apps/phaircommander-android`, `apps/phaircommander-ios` | The store packaging, the platform bridge | The internals of the modules they wire |
 
 ---
 
@@ -148,29 +148,29 @@ that ownership is what keeps the layers apart.
           │
           ▼
 ┌─────────────────────┐
-│  phocommander-ui    │  the panel that has the focus reads the event
+│  phaircommander-ui    │  the panel that has the focus reads the event
 └──────────┬──────────┘
            │  a platform-neutral key event
            ▼
 ┌─────────────────────┐
-│  phocommander-      │  the binding table of the active context
+│  phaircommander-      │  the binding table of the active context
 │  keymap             │  answers: which action is this?
 └──────────┬──────────┘
            │  an ActionId, for example "panel.copy"
            ▼
 ┌─────────────────────┐
-│  phocommander-ui    │  the dispatcher runs the command
+│  phaircommander-ui    │  the dispatcher runs the command
 └──────────┬──────────┘
            │  a job description: what, from where, to where, in which mode
            ▼
 ┌─────────────────────┐
-│  phocommander-ops   │  the queue takes the job, the worker thread
+│  phaircommander-ops   │  the queue takes the job, the worker thread
 │                     │  picks it up, the state becomes Running
 └──────────┬──────────┘
            │  the operation itself, with progress and cancellation
            ▼
 ┌─────────────────────┐
-│  phocommander-core  │  the Source or MutableSource of the panel:
+│  phaircommander-core  │  the Source or MutableSource of the panel:
 │  or -remote         │  the local disk, an archive, a server
 └──────────┬──────────┘
            │
@@ -362,27 +362,27 @@ The short answer for a contributor who is about to change something.
 
 | I want to change | The file | The crate |
 |---|---|---|
-| The behaviour of a file listing | `crates/phocommander-core/src/local.rs` | Model |
-| The rules for a safe target path | `crates/phocommander-core/src/path.rs` | Model |
-| The error codes | `crates/phocommander-core/src/error.rs` | Model |
-| A setting in the configuration | `crates/phocommander-config/src/schema.rs` | Configuration |
+| The behaviour of a file listing | `crates/phaircommander-core/src/local.rs` | Model |
+| The rules for a safe target path | `crates/phaircommander-core/src/path.rs` | Model |
+| The error codes | `crates/phaircommander-core/src/error.rs` | Model |
+| A setting in the configuration | `crates/phaircommander-config/src/schema.rs` | Configuration |
 | The default of a setting | `config/defaults.toml` | Configuration |
 | The binding of a key | `config/keymap.toml` | Binding |
-| The list of actions | `crates/phocommander-keymap/src/catalog.rs` | Binding |
-| The copy modes | `crates/phocommander-ops/src/copy.rs` | Operations |
-| The rename placeholders | `crates/phocommander-ops/src/template.rs` | Operations |
-| The state of a running job | `crates/phocommander-ops/src/job.rs` | Operations |
-| The extraction rules | `crates/phocommander-archive/src/extract.rs` | Archive |
-| The limits of an extraction | `crates/phocommander-archive/src/limits.rs` | Archive |
-| The panels of the interface | `crates/phocommander-ui/src/panel.rs` | Presentation |
-| The file list | `crates/phocommander-ui/src/listing.rs` | Presentation |
-| The colours and the metrics | `crates/phocommander-ui/src/theme.rs` | Presentation |
-| The formats of the numbers, the sizes, the dates and the times | `crates/phocommander-ui/src/format.rs` | Presentation |
-| A translated text | `crates/phocommander-i18n/locales/*/*.ftl` | Localisation |
-| The native menu | `platform/phocommander-platform/src/` | Platform |
-| A new archive format | a new file in `crates/phocommander-archive/src/formats/` | Archive |
-| A new network protocol | a new file in `crates/phocommander-remote/src/` | Remote |
-| A new viewer format | a new file in `crates/phocommander-viewer/src/` | Viewer |
+| The list of actions | `crates/phaircommander-keymap/src/catalog.rs` | Binding |
+| The copy modes | `crates/phaircommander-ops/src/copy.rs` | Operations |
+| The rename placeholders | `crates/phaircommander-ops/src/template.rs` | Operations |
+| The state of a running job | `crates/phaircommander-ops/src/job.rs` | Operations |
+| The extraction rules | `crates/phaircommander-archive/src/extract.rs` | Archive |
+| The limits of an extraction | `crates/phaircommander-archive/src/limits.rs` | Archive |
+| The panels of the interface | `crates/phaircommander-ui/src/panel.rs` | Presentation |
+| The file list | `crates/phaircommander-ui/src/listing.rs` | Presentation |
+| The colours and the metrics | `crates/phaircommander-ui/src/theme.rs` | Presentation |
+| The formats of the numbers, the sizes, the dates and the times | `crates/phaircommander-ui/src/format.rs` | Presentation |
+| A translated text | `crates/phaircommander-i18n/locales/*/*.ftl` | Localisation |
+| The native menu | `platform/phaircommander-platform/src/` | Platform |
+| A new archive format | a new file in `crates/phaircommander-archive/src/formats/` | Archive |
+| A new network protocol | a new file in `crates/phaircommander-remote/src/` | Remote |
+| A new viewer format | a new file in `crates/phaircommander-viewer/src/` | Viewer |
 | A rename template | `config/templates/*.toml` | Operations |
 | An interface profile | `config/profiles/*.toml` | Configuration |
 | A requirement | `docs/REQUIREMENTS.md` | Product |

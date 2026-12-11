@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 #
-# Phocommander — telemetry and analytics dependency gate.
+# PhairCommander — telemetry and analytics dependency gate.
 #
 # WHAT: this script scans every Cargo.toml of the repository for a dependency
 #       whose crate name belongs to the telemetry, analytics, tracking or
@@ -171,7 +171,7 @@ echo "Violations            : ${violations}"
 
 if [ "$violations" -gt 0 ]; then
   echo "RESULT: FAIL — a dependency of the telemetry category is referenced."
-  echo "        Phocommander ships without telemetry (PRIVACY.md, product maximum 'Werbefrei')."
+  echo "        PhairCommander ships without telemetry (PRIVACY.md, product maximum 'Werbefrei')."
   exit 1
 fi
 

@@ -90,12 +90,12 @@ benchmarks was made after the last `cargo fmt`. The gate was not green on that c
 
 | Subject | File |
 |---|---|
-| The events of the pointer and of the finger | `crates/phocommander-ui/src/keymap_view/gesture.rs` |
-| The buttons of the gamepad | `crates/phocommander-ui/src/keymap_view/controller.rs` |
-| The defaults of the bindings | `crates/phocommander-ui/src/keymap_view/defaults.rs` |
-| The recognition of the gestures | `crates/phocommander-ui/src/input/pointer.rs` |
-| The processing in the frame | `crates/phocommander-ui/src/app/input.rs` |
-| The two dialects of the placeholders | `crates/phocommander-ui/src/rename/dialect.rs` |
+| The events of the pointer and of the finger | `crates/phaircommander-ui/src/keymap_view/gesture.rs` |
+| The buttons of the gamepad | `crates/phaircommander-ui/src/keymap_view/controller.rs` |
+| The defaults of the bindings | `crates/phaircommander-ui/src/keymap_view/defaults.rs` |
+| The recognition of the gestures | `crates/phaircommander-ui/src/input/pointer.rs` |
+| The processing in the frame | `crates/phaircommander-ui/src/app/input.rs` |
+| The two dialects of the placeholders | `crates/phaircommander-ui/src/rename/dialect.rs` |
 | The table of the five contexts | `config/keymap.toml` |
 | The production of the defaults | `scripts/generate-keymap-defaults.py` |
 | The check of the agreement | `scripts/check-keymap-consistency.py` |

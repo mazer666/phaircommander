@@ -32,8 +32,8 @@ cd "$REPO_ROOT"
 # WHY: the home of the owner lies on the NFS mount, and the advisory
 #       database of cargo-deny is placed under the home. The database
 #       therefore needs a home of its own on a local disk.
-LOCAL_HOME="${PHOCOMMANDER_LOCAL_HOME:-/tmp/phocommander-audit-home}"
-LOCAL_CARGO="${PHOCOMMANDER_LOCAL_CARGO:-/tmp/phocommander-audit-cargo}"
+LOCAL_HOME="${PHAIRCOMMANDER_LOCAL_HOME:-/tmp/phaircommander-audit-home}"
+LOCAL_CARGO="${PHAIRCOMMANDER_LOCAL_CARGO:-/tmp/phaircommander-audit-cargo}"
 
 mkdir -p "$LOCAL_HOME" "$LOCAL_CARGO" "$LOCAL_CARGO/bin"
 

@@ -9,14 +9,14 @@
 //!       the user notices at once.
 //! EXAMPLE:
 //! ```text
-//! cargo test -p phocommander-integration-tests --test directory_entries
+//! cargo test -p phaircommander-integration-tests --test directory_entries
 //! ```
 
 use std::path::Path;
 
-use phocommander_core::source::Source;
-use phocommander_core::{LocalSource, entry::Entry};
-use phocommander_testkit::TempTree;
+use phaircommander_core::source::Source;
+use phaircommander_core::{LocalSource, entry::Entry};
+use phaircommander_testkit::TempTree;
 
 /// The source that lists the directory of the tree.
 fn source_of(tree: &TempTree) -> LocalSource {

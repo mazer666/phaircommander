@@ -1,13 +1,13 @@
-# Phocommander — central configuration file (template).
+# PhairCommander — central configuration file (template).
 #
 # This file is the single source of truth for the settings of the application and
 # the first contact point for users and contributors. Every key below carries a
 # comment that explains what it does, because a user must never have to guess.
 #
 # Location of the active configuration file (the copy you edit, not this template):
-#   macOS:      ~/Library/Application Support/Phocommander/
-#   Windows:    %APPDATA%\Phocommander\
-#   Linux/BSD:  $XDG_CONFIG_HOME/phocommander/
+#   macOS:      ~/Library/Application Support/PhairCommander/
+#   Windows:    %APPDATA%\PhairCommander\
+#   Linux/BSD:  $XDG_CONFIG_HOME/phaircommander/
 #   Android:    app sandbox
 #   iPadOS:     app sandbox
 #
@@ -16,7 +16,7 @@
 # assignments of that catalogue in the `[keymap]` section.
 
 # Schema version of this file.
-# The number is increased on incompatible changes. On start-up Phocommander
+# The number is increased on incompatible changes. On start-up PhairCommander
 # migrates an older file automatically and keeps the original as a `.bak` file.
 schema_version = 1
 
@@ -98,7 +98,7 @@ max_entries = 100000
 # Privacy and data protection settings.
 [privacy]
 # Verbosity of the log file: "off", "error", "warn", "info" or "debug".
-# Phocommander never writes user names, machine names or IP addresses to it.
+# PhairCommander never writes user names, machine names or IP addresses to it.
 log_level = "warn"
 
 # Settings that most users never need to touch.

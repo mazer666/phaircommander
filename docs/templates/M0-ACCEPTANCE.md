@@ -1,4 +1,4 @@
-# M0 Acceptance — Phocommander
+# M0 Acceptance — PhairCommander
 
 > Template. Copy this file to `docs/acceptance/M0-ACCEPTANCE.md`, fill every
 > placeholder in square brackets, and delete this quote block.

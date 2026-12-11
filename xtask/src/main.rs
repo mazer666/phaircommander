@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-//! The build helpers of Phocommander.
+//! The build helpers of PhairCommander.
 //!
 //! WHAT: the task runner of the workspace. `cargo xtask check` runs
 //!       `cargo check --workspace` and passes on its exit code.

@@ -1,4 +1,4 @@
-# Phocommander — Roadmap
+# PhairCommander — Roadmap
 
 **Status:** Living document · **Owner:** Product Manager · **Last updated:** 27.10.2026
 **Binding basis:** [`REQUIREMENTS.md`](REQUIREMENTS.md) version 2.0
@@ -112,17 +112,17 @@ archives.
 | Point | Evidence | Status |
 |---|---|---|
 | The twelve common rules R-01 to R-22 | all gates | in work — measured again at the end |
-| The file system model with `Entry`, `EntryKind`, `Source`, `MutableSource` | `phocommander-core` | fulfilled |
-| The job queue with progress, rate, cancellation and the collection of the failures | `phocommander-ops` | fulfilled |
-| The rename engine with the placeholders, the replacing and the counter | `phocommander-ops` | in work — the tests are measured again |
+| The file system model with `Entry`, `EntryKind`, `Source`, `MutableSource` | `phaircommander-core` | fulfilled |
+| The job queue with progress, rate, cancellation and the collection of the failures | `phaircommander-ops` | fulfilled |
+| The rename engine with the placeholders, the replacing and the counter | `phaircommander-ops` | in work — the tests are measured again |
 | The series template: the detection, the season with two and three digits, the Windows characters | `config/templates/series.toml` | fulfilled — with a test for the two-digit season |
-| The jump list of the conflicts with F3 and Shift+F3 | `phocommander-ops` | fulfilled |
-| The viewer stage 1: text, hex, images, archive contents, metadata | `phocommander-viewer` | fulfilled |
-| The archive adapters for ZIP, TAR with five compressions and 7z | `phocommander-archive` | fulfilled |
-| The hardened extraction: canonicalised paths, no symlinks from archive material, no SUID/SGID bits | `phocommander-archive`, `tests/security/` | fulfilled |
-| The filtering of the current directory with the pattern language and the live count of the hits | `phocommander-ui` | fulfilled |
-| The determinism invariant of the rename, checked with a property test | `phocommander-ops` | fulfilled |
-| The property gate for the frame: 10,000 and 100,000 entries | `crates/phocommander-ui/tests/` | fulfilled |
+| The jump list of the conflicts with F3 and Shift+F3 | `phaircommander-ops` | fulfilled |
+| The viewer stage 1: text, hex, images, archive contents, metadata | `phaircommander-viewer` | fulfilled |
+| The archive adapters for ZIP, TAR with five compressions and 7z | `phaircommander-archive` | fulfilled |
+| The hardened extraction: canonicalised paths, no symlinks from archive material, no SUID/SGID bits | `phaircommander-archive`, `tests/security/` | fulfilled |
+| The filtering of the current directory with the pattern language and the live count of the hits | `phaircommander-ui` | fulfilled |
+| The determinism invariant of the rename, checked with a property test | `phaircommander-ops` | fulfilled |
+| The property gate for the frame: 10,000 and 100,000 entries | `crates/phaircommander-ui/tests/` | fulfilled |
 | The eighteen common rules of the security check, each with a negative test | `tests/security/` | fulfilled |
 
 **Open.** The acceptance of M1 exists, but it was measured while the M2 agents worked in parallel
@@ -138,23 +138,23 @@ adapts itself to the context. The languages follow in **M2b**.
 | Point | Evidence | Status |
 |---|---|---|
 | The twelve common rules R-01 to R-22 | all gates | **fulfilled** — 924 tests, 34 gates, all green |
-| The tabs with a state of their own per tab, movable between the panels | `phocommander-ui` | **fulfilled** |
-| The switch of the arrangement without a restart | `phocommander-ui` | **fulfilled** |
-| The directory tree per panel, without a recursive read | `phocommander-ui` | **fulfilled** |
-| The quick view of the marked entry | `phocommander-ui` | **fulfilled** |
-| The structurally different layouts per context | `phocommander-ui` | **fulfilled** |
-| The interface is tidy: the same distances, one dividing line, a visible focus | `phocommander-ui` | **fulfilled** |
-| The atomic copy mode: temporary file, check, rename, always clean up | `phocommander-ops` | **fulfilled** |
-| The synchronisation plan with the state per entry, without a plan no movement | `phocommander-ops` | **fulfilled** |
-| The atomic rename: all files or none | `phocommander-ops` | **fulfilled** |
-| The retry of the failed entries only | `phocommander-ops` | **fulfilled** |
-| The comparison of directories by content, date and size | `phocommander-ops` | **fulfilled** |
-| The undo, with the visible limitation | `phocommander-ops` | **fulfilled** |
-| The check of the archive without unpacking it | `phocommander-archive` | **fulfilled** |
+| The tabs with a state of their own per tab, movable between the panels | `phaircommander-ui` | **fulfilled** |
+| The switch of the arrangement without a restart | `phaircommander-ui` | **fulfilled** |
+| The directory tree per panel, without a recursive read | `phaircommander-ui` | **fulfilled** |
+| The quick view of the marked entry | `phaircommander-ui` | **fulfilled** |
+| The structurally different layouts per context | `phaircommander-ui` | **fulfilled** |
+| The interface is tidy: the same distances, one dividing line, a visible focus | `phaircommander-ui` | **fulfilled** |
+| The atomic copy mode: temporary file, check, rename, always clean up | `phaircommander-ops` | **fulfilled** |
+| The synchronisation plan with the state per entry, without a plan no movement | `phaircommander-ops` | **fulfilled** |
+| The atomic rename: all files or none | `phaircommander-ops` | **fulfilled** |
+| The retry of the failed entries only | `phaircommander-ops` | **fulfilled** |
+| The comparison of directories by content, date and size | `phaircommander-ops` | **fulfilled** |
+| The undo, with the visible limitation | `phaircommander-ops` | **fulfilled** |
+| The check of the archive without unpacking it | `phaircommander-archive` | **fulfilled** |
 | The interface profiles `clean` and `full` are effective, not only described | `config/profiles/` | **fulfilled** |
-| Every action switchable on its own: `visible`, `palette`, `hidden` | `phocommander-ui` | **fulfilled** |
+| Every action switchable on its own: `visible`, `palette`, `hidden` | `phaircommander-ui` | **fulfilled** |
 | A profile contains nothing but decisions of the surface | `scripts/check-interface-profiles.py` | **fulfilled** |
-| The about dialog names the number of the formats that are really supported | `phocommander-viewer` | open |
+| The about dialog names the number of the formats that are really supported | `phaircommander-viewer` | open |
 | The performance goals NFR-01 to NFR-08 are measured | `benches/`, `docs/acceptance/logs/` | open |
 
 ## M2b — Internationalisation
@@ -171,10 +171,10 @@ release that is only half translated is worse than a release in one language.
 | The twelve common rules R-01 to R-22 | all gates | open — measured at the end |
 | **No hardcoded text in the interface** — every visible word goes through a key | `scripts/check-i18n-hardcoded.py` | fulfilled |
 | English and German are complete, with an **identical set of keys** | `scripts/check-i18n-keys.py` | fulfilled — 158 keys in three languages |
-| The chain of the language lookup: requested → language chain → English → **the key itself** | `phocommander-i18n`, a test per level | fulfilled |
+| The chain of the language lookup: requested → language chain → English → **the key itself** | `phaircommander-i18n`, a test per level | fulfilled |
 | A missing key yields **never** an empty text | Test | fulfilled |
 | The language is switchable at run time, without a restart; the interface updates itself at once | Test | **fulfilled** — the actions `app.language.de`, `app.language.en` and `app.language.fr` change it while the program runs, and the choice is written into the configuration file |
-| Numbers, sizes, dates and times follow the system of the language | `phocommander-i18n`, `icu` | fulfilled |
+| Numbers, sizes, dates and times follow the system of the language | `phaircommander-i18n`, `icu` | fulfilled |
 | **A third language comes without a change of the code** — only a directory of catalogues | `locales/fr/` | fulfilled |
 | The interface language and the language of the file names are independent | Test | open |
 | The language files are separated by topic, so that a translator does not read the whole code | `locales/<language>/*.ftl` | fulfilled |
@@ -210,13 +210,13 @@ hardcoded and in which a new language needs a single file.
 | Point | Evidence | Status |
 |---|---|---|
 | The twelve common rules R-01 to R-22 | all gates | open — 1754 tests, 16 consistency gates, 46 of 46 negative runs green |
-| The seam of the input: keyboard, pointer, finger, remote control and gamepad bind to the same actions | `phocommander-ui`, `config/keymap.toml` | **fulfilled** |
+| The seam of the input: keyboard, pointer, finger, remote control and gamepad bind to the same actions | `phaircommander-ui`, `config/keymap.toml` | **fulfilled** |
 | The default bindings in the code, so that the file of the user only overrides them | `keymap_view/defaults.rs` | **fulfilled** |
-| The Gradle project and the Rust `cdylib` | `apps/phocommander-android/` | **fulfilled** — the project, the manifest, the Kotlin shell and the C interface of the Rust core stand; the build of the library needs the NDK of the machine that builds |
+| The Gradle project and the Rust `cdylib` | `apps/phaircommander-android/` | **fulfilled** — the project, the manifest, the Kotlin shell and the C interface of the Rust core stand; the build of the library needs the NDK of the machine that builds |
 | The SAF mode without the special permission | `apps/` | **partially** — the rules of the documents and the C interface stand in the Rust core, the shell of Android reads the granted directories; the build of the package needs the NDK |
 | The cross build of the mobile targets | `.github/workflows/ci.yml` | **fulfilled for the code** — the crate of the phone is checked for its target and the check is green; the link step of the shared library needs the NDK of Google and the SDK of Apple and stays the red gate of M4 and M5. The desktop program is no longer built for a phone — the backend of the Wayland does not compile for one. |
 | The optional full access, declared in the Play Console and explained | `apps/`, `docs/` | open |
-| The touch context with the stacked panels and the 44-point targets | `phocommander-ui` | **fulfilled** — the panels stand below each other in the touch context, and the rows, the fields and the buttons of the bars are targets of forty-four points |
+| The touch context with the stacked panels and the 44-point targets | `phaircommander-ui` | **fulfilled** — the panels stand below each other in the touch context, and the rows, the fields and the buttons of the bars are targets of forty-four points |
 | The explanation in the first start, why the permission is needed | `apps/` | **fulfilled** — the explanation of the Kotlin shell says what the permission reaches and what happens without it |
 
 ---
@@ -228,10 +228,10 @@ hardcoded and in which a new language needs a single file.
 | Point | Evidence | Status |
 |---|---|---|
 | The twelve common rules R-01 to R-22 | all gates | open |
-| The Xcode project and the Rust `cdylib` | `apps/phocommander-ios/` | **partially** — the Swift package, the shell and the C interface of the core stand; the build of the package needs the toolchain of Xcode |
+| The Xcode project and the Rust `cdylib` | `apps/phaircommander-ios/` | **partially** — the Swift package, the shell and the C interface of the core stand; the build of the package needs the toolchain of Xcode |
 | The document picker with the granted roots | `apps/` | **partially** — the bookmarks of the released directories and the access of the permission stand in the Swift shell |
 | The security-scoped bookmarks that survive a restart | `apps/` | **fulfilled** — the bookmarks are written into the directory of the application and read again when it starts |
-| The split view instead of the pair of windows | `phocommander-ui` | open |
+| The split view instead of the pair of windows | `phaircommander-ui` | open |
 | The handling of a revoked permission, without a crash | `apps/`, test | **fulfilled** — the shell asks before it reads and says that the permission is gone |
 | The limitation is stated in the document, not hidden | `docs/` | open |
 
@@ -244,15 +244,15 @@ hardcoded and in which a new language needs a single file.
 | Point | Evidence | Status |
 |---|---|---|
 | The twelve common rules R-01 to R-22 | all gates | open |
-| SFTP, FTP, SMB and WebDAV behind the same interface | `phocommander-remote` | open |
-| The WebDAV client written by the project, without a copyleft dependency | `phocommander-remote` | open |
-| SMB 1 and NTLMv1 are not implemented | `phocommander-remote`, negative test | open |
-| SMB signing and SMB 3 transport encryption are required where the server can do them | `phocommander-remote`, integration test | open |
-| Every network operation has a time limit | `phocommander-remote`, test | open |
-| The size of the answer is bounded independently of the announced size, by a reading budget that the user sets | `phocommander-remote`, test | open |
-| The credentials lie in the key ring | `phocommander-remote` | open |
-| The protocols name no user, no server and no IP address | `phocommander-remote`, test | open |
-| The synchronisation and the search in the content | `phocommander-ops` | open |
+| SFTP, FTP, SMB and WebDAV behind the same interface | `phaircommander-remote` | open |
+| The WebDAV client written by the project, without a copyleft dependency | `phaircommander-remote` | open |
+| SMB 1 and NTLMv1 are not implemented | `phaircommander-remote`, negative test | open |
+| SMB signing and SMB 3 transport encryption are required where the server can do them | `phaircommander-remote`, integration test | open |
+| Every network operation has a time limit | `phaircommander-remote`, test | open |
+| The size of the answer is bounded independently of the announced size, by a reading budget that the user sets | `phaircommander-remote`, test | open |
+| The credentials lie in the key ring | `phaircommander-remote` | open |
+| The protocols name no user, no server and no IP address | `phaircommander-remote`, test | open |
+| The synchronisation and the search in the content | `phaircommander-ops` | open |
 
 ---
 
@@ -263,11 +263,11 @@ hardcoded and in which a new language needs a single file.
 | Point | Evidence | Status |
 |---|---|---|
 | The twelve common rules R-01 to R-22 | all gates | open |
-| The OAuth 2.0 sign-in directly at the provider, without a detour | `phocommander-remote` | open |
-| S3-compatible targets | `phocommander-remote` | open |
+| The OAuth 2.0 sign-in directly at the provider, without a detour | `phaircommander-remote` | open |
+| S3-compatible targets | `phaircommander-remote` | open |
 | No server of ours, no data processing of our own | Architecture review | open |
-| The `controller` context on the Android version | `phocommander-ui` | open |
-| The connection of the controller on the desktop | `phocommander-ui` | open |
+| The `controller` context on the Android version | `phaircommander-ui` | open |
+| The connection of the controller on the desktop | `phaircommander-ui` | open |
 
 ---
 
@@ -278,9 +278,9 @@ hardcoded and in which a new language needs a single file.
 | Point | Evidence | Status |
 |---|---|---|
 | The twelve common rules R-01 to R-22 | all gates | open |
-| The `dpad` context with the action palette | `phocommander-ui` | open |
-| One panel visible, the second one as an overlay | `phocommander-ui` | open |
-| The ten-foot layout with a large type and a strong focus frame | `phocommander-ui` | open |
+| The `dpad` context with the action palette | `phaircommander-ui` | open |
+| One panel visible, the second one as an overlay | `phaircommander-ui` | open |
+| The ten-foot layout with a large type and a strong focus frame | `phaircommander-ui` | open |
 | The Leanback manifest with the banner and without the demand of a touch screen | `apps/` | open |
 | **Every action is reachable in the `dpad` context** — checked by the reachability protocol | `docs/acceptance/` | open |
 | The back button goes back and leaves the application without a loop | Test | open |
@@ -295,10 +295,10 @@ hardcoded and in which a new language needs a single file.
 | Point | Evidence | Status |
 |---|---|---|
 | The twelve common rules R-01 to R-22 | all gates | open |
-| The viewer stage 3: audio, video, metadata, still frame | `phocommander-viewer` | open |
-| The text editor with the highlighting of the syntax | `phocommander-viewer` | open |
-| The tags on files and directories | `phocommander-viewer` | open |
-| The macros | `phocommander-ops` | open |
+| The viewer stage 3: audio, video, metadata, still frame | `phaircommander-viewer` | open |
+| The text editor with the highlighting of the syntax | `phaircommander-viewer` | open |
+| The tags on files and directories | `phaircommander-viewer` | open |
+| The macros | `phaircommander-ops` | open |
 | Everything is documented in both languages | `docs/user-guide/` | open |
 
 ### Which milestone triggers which release

@@ -1,4 +1,4 @@
-# Pinned Rust toolchain for Phocommander.
+# Pinned Rust toolchain for PhairCommander.
 #
 # WHAT: the toolchain, its components and the cross-compilation targets that
 #       every contributor and every CI job uses.

@@ -11,7 +11,7 @@
 //!
 //! EXAMPLE:
 //! ```text
-//! cargo test -p phocommander-integration-tests --test copy_read_volume
+//! cargo test -p phaircommander-integration-tests --test copy_read_volume
 //! ```
 
 #![allow(clippy::unwrap_used, clippy::expect_used)]
@@ -19,11 +19,11 @@
 use std::path::PathBuf;
 use std::sync::Arc;
 
-use phocommander_ops::copy::{CopyMode, CopyPolicy, copy_one_file};
-use phocommander_ops::edit::JobControl;
-use phocommander_ops::fake_fs::FakeFileSystem;
-use phocommander_ops::progress::{JobContext, ProgressSink, ProgressUpdate};
-use phocommander_testkit::counting::CountingFileSystem;
+use phaircommander_ops::copy::{CopyMode, CopyPolicy, copy_one_file};
+use phaircommander_ops::edit::JobControl;
+use phaircommander_ops::fake_fs::FakeFileSystem;
+use phaircommander_ops::progress::{JobContext, ProgressSink, ProgressUpdate};
+use phaircommander_testkit::counting::CountingFileSystem;
 
 /// The size of the file that is copied, in bytes.
 const FILE_SIZE: usize = 4 * 1024 * 1024;

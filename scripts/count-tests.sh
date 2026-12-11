@@ -22,7 +22,7 @@
 
 set -euo pipefail
 
-LOG="${1:-/tmp/phocommander-test.log}"
+LOG="${1:-/tmp/phaircommander-test.log}"
 
 if [ ! -f "$LOG" ]; then
     echo "the log $LOG does not exist" >&2

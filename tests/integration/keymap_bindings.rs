@@ -2,7 +2,7 @@
 //! Integration test: the shipped key binding file and the keymap crate.
 //!
 //! WHAT: the file `config/keymap.toml` that ships with the repository is read,
-//!       its three context tables are handed to `phocommander_keymap`, and the
+//!       its three context tables are handed to `phaircommander_keymap`, and the
 //!       resulting keymap is checked for conflicts and for completeness.
 //! WHY:  the keymap file is the only place where a binding is written down.
 //!       Two actions on the same key combination mean that the second one can
@@ -18,14 +18,14 @@
 //!
 //! EXAMPLE:
 //! ```text
-//! cargo test -p phocommander-integration-tests --test keymap_bindings
+//! cargo test -p phaircommander-integration-tests --test keymap_bindings
 //! ```
 
 use std::collections::BTreeMap;
 use std::fs;
 
-use phocommander_keymap::{ActionId, Context, Keymap};
-use phocommander_testkit::repository_root;
+use phaircommander_keymap::{ActionId, Context, Keymap};
+use phaircommander_testkit::repository_root;
 
 /// The action that opens the action palette.
 ///

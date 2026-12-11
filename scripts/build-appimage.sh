@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 #
-# Das AppImage von Phocommander.
+# Das AppImage von PhairCommander.
 #
 # WHAT: legt das AppDir der Anwendung an und packt es mit dem appimagetool
 #       in eine einzige Datei.
@@ -24,8 +24,8 @@
 #       Packschritt ab — das Skript sagt dann, welches fehlt.
 #
 # EXAMPLE:
-#     ./scripts/cargo.sh build --release -p phocommander-desktop
-#     ./scripts/build-appimage.sh target/release/phocommander-desktop
+#     ./scripts/cargo.sh build --release -p phaircommander-desktop
+#     ./scripts/build-appimage.sh target/release/phaircommander-desktop
 #
 # Exit code 0 — das AppImage liegt in dem Ausgabeverzeichnis.
 # Exit code 1 — eine Voraussetzung fehlt (Programm, Symbol, Werkzeug).
@@ -39,9 +39,9 @@ cd "$ROOT"
 # Die Kennungen. Sie stehen an genau einer Stelle, weil Flatpak, AppImage
 # und die Pakete der Distributionen dieselben Namen benutzen.
 # ---------------------------------------------------------------------------
-APP_ID="io.github.mazer666.phocommander"
-BINARY_NAME="phocommander-desktop"
-APPDIR_NAME="Phocommander.AppDir"
+APP_ID="io.github.mazer666.phaircommander"
+BINARY_NAME="phaircommander-desktop"
+APPDIR_NAME="PhairCommander.AppDir"
 
 # Das Programm, das gepackt wird. Das Argument überschreibt den Weg, damit
 # das Skript auch mit einem Programm aus einem anderen Bau funktioniert.
@@ -54,8 +54,8 @@ if [ ! -f "$BINARY" ]; then
     exit 1
 fi
 
-if [ ! -f "assets/phocommander.png" ]; then
-    echo "FEHLER: das Symbol 'assets/phocommander.png' gibt es nicht." >&2
+if [ ! -f "assets/phaircommander.png" ]; then
+    echo "FEHLER: das Symbol 'assets/phaircommander.png' gibt es nicht." >&2
     exit 1
 fi
 
@@ -84,7 +84,7 @@ if [ -z "$VERSION" ]; then
 fi
 
 APPDIR="${OUTPUT_DIR}/${APPDIR_NAME}"
-APPIMAGE="${OUTPUT_DIR}/Phocommander-${VERSION}-$(uname -m).AppImage"
+APPIMAGE="${OUTPUT_DIR}/PhairCommander-${VERSION}-$(uname -m).AppImage"
 
 # ---------------------------------------------------------------------------
 # Das AppDir. Es wird jedes Mal neu gebaut, damit kein Rest einer früheren
@@ -99,8 +99,8 @@ mkdir -p "${APPDIR}/usr/bin" \
 
 install -m 0755 "$BINARY" "${APPDIR}/usr/bin/${BINARY_NAME}"
 install -m 0644 "assets/${APP_ID}.desktop" "${APPDIR}/usr/share/applications/${APP_ID}.desktop"
-install -m 0644 "assets/phocommander.png" "${APPDIR}/usr/share/icons/hicolor/256x256/apps/${APP_ID}.png"
-install -m 0644 "assets/phocommander.svg" "${APPDIR}/usr/share/icons/hicolor/scalable/apps/${APP_ID}.svg"
+install -m 0644 "assets/phaircommander.png" "${APPDIR}/usr/share/icons/hicolor/256x256/apps/${APP_ID}.png"
+install -m 0644 "assets/phaircommander.svg" "${APPDIR}/usr/share/icons/hicolor/scalable/apps/${APP_ID}.svg"
 
 # Die Beschreibung der Anwendung fuer die Software-Zentren.
 #
@@ -129,12 +129,12 @@ ln -sf "${APP_ID}.png" "${APPDIR}/.DirIcon"
 #       bestimmt ihn selbst aus seinem eigenen Ort.
 cat > "${APPDIR}/AppRun" <<'APPRUN'
 #!/bin/sh
-# The entry point of the AppImage of Phocommander.
+# The entry point of the AppImage of PhairCommander.
 #
 # WHY: the program lives beside this script inside the mounted image, and the
 #       path is only known at run time.
 HERE="$(dirname "$(readlink -f "$0")")"
-exec "${HERE}/usr/bin/phocommander-desktop" "$@"
+exec "${HERE}/usr/bin/phaircommander-desktop" "$@"
 APPRUN
 chmod 0755 "${APPDIR}/AppRun"
 
