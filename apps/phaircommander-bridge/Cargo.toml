@@ -17,6 +17,11 @@ edition.workspace = true
 rust-version.workspace = true
 license.workspace = true
 repository.workspace = true
+# The crate belongs to the application and is not published on its
+# own. The licence of the project is the AGPL with the additional
+# permission of section 7, and a crate that nobody publishes needs
+# no entry of its own in the registry of crates.
+publish = false
 
 [lib]
 # `cdylib` is the library that the application of the system loads, `rlib`

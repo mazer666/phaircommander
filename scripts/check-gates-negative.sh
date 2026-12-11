@@ -887,8 +887,8 @@ echo
 echo "Gate 20 — the functions that nobody calls: scripts/check-dead-code.py"
 echo "=============================================================="
 echo "20.1 negative run (a function is called nowhere):"
-cp "$COPY/crates/phaircommander-ui/src/app.rs" "$SCRATCH/app.rs"
-python3 - "$COPY/crates/phaircommander-ui/src/app.rs" <<'PYTHON'
+cp "$COPY/crates/phaircommander-ui/src/app/dispatch.rs" "$SCRATCH/dispatch.rs"
+python3 - "$COPY/crates/phaircommander-ui/src/app/dispatch.rs" <<'PYTHON'
 import sys, pathlib
 path = pathlib.Path(sys.argv[1])
 text = path.read_text(encoding="utf-8")
@@ -903,7 +903,7 @@ negative=$?
 show "FRAGE|RESULT" "$SCRATCH/dead-code-negative.log"
 report "the gate is red when a function is called nowhere" 1 "$negative"
 echo
-cp "$SCRATCH/app.rs" "$COPY/crates/phaircommander-ui/src/app.rs"
+cp "$SCRATCH/dispatch.rs" "$COPY/crates/phaircommander-ui/src/app/dispatch.rs"
 echo "20.2 positive run (the function is called again):"
 (cd "$COPY" && python3 scripts/check-dead-code.py) > "$SCRATCH/dead-code-positive.log" 2>&1
 positive=$?
