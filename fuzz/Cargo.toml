@@ -28,6 +28,10 @@ license.workspace = true
 repository.workspace = true
 
 [package.metadata]
+# WHY: the marker tells cargo-fuzz that this package holds the targets of the
+#       fuzzer. The key is a flag and not a table: a table of the same name
+#       would be a second definition of the key, and the manifest would not
+#       be readable at all.
 cargo-fuzz = true
 
 [dependencies]
@@ -44,8 +48,3 @@ test = false
 doc = false
 bench = false
 
-# The directory of the inputs that broke something. It is not in the
-# history of the repository — a crash sample is an input that a machine
-# found, and it belongs to the machine that found it.
-[package.metadata.cargo-fuzz]
-fuzz_targets = ["fuzz_targets"]

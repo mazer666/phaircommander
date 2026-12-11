@@ -16,8 +16,6 @@
 #[cfg(not(unix))]
 use std::fs;
 use std::io::{self, Read};
-#[cfg(not(unix))]
-use std::path::Path;
 use std::path::PathBuf;
 
 #[cfg(unix)]

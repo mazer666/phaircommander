@@ -122,9 +122,12 @@ jobs:
 
       - name: cargo-deny Version prüfen
         # Die Version wird verifiziert, weil unterschiedliche Versionen
-        # unterschiedliche Allow-Listen-Syntaxen lesen.
+        # unterschiedliche Allow-Listen-Syntaxen lesen. Die Zahl wird aus der
+        # Ausgabe geholt und nicht aus einem Feld: die Ausgabe von cargo-deny
+        # und von cargo-audit hat nicht dieselbe Form, und das dritte Feld
+        # war bei beiden leer.
         run: |
-          installed=$(cargo deny --version | head -n 1 | awk '{print $3}')
+          installed=$(cargo deny --version | grep -oE '[0-9]+\.[0-9]+\.[0-9]+' | head -n 1)
           echo "installiert: $installed"
           test "$installed" = "$CARGO_DENY_VERSION"
 
@@ -192,7 +195,7 @@ jobs:
 
       - name: cargo-deny Version prüfen
         run: |
-          installed=$(cargo deny --version | head -n 1 | awk '{print $3}')
+          installed=$(cargo deny --version | grep -oE '[0-9]+\.[0-9]+\.[0-9]+' | head -n 1)
           echo "installiert: $installed"
           test "$installed" = "$CARGO_DENY_VERSION"
 
@@ -204,7 +207,7 @@ jobs:
 
       - name: cargo-audit Version prüfen
         run: |
-          installed=$(cargo audit --version | head -n 1 | awk '{print $3}')
+          installed=$(cargo audit --version | grep -oE '[0-9]+\.[0-9]+\.[0-9]+' | head -n 1)
           echo "installiert: $installed"
           test "$installed" = "$CARGO_AUDIT_VERSION"
 
