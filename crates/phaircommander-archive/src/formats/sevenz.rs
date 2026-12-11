@@ -24,7 +24,7 @@ use sevenz_rust2::ArchiveWriter as SevenZWriter;
 use sevenz_rust2::{ArchiveEntry as SevenZEntry, EncoderConfiguration, EncoderMethod};
 
 use crate::entry::{ArchiveEntry, EntryKind};
-use crate::entry_name::resolve_entry_name;
+use crate::entry_name::{format_entry_name, resolve_entry_name};
 use crate::error::{ArchiveError, RefusalReason};
 use crate::formats::{ArchiveReader, ArchiveWriter, EntryVisitor, VisitDecision};
 
@@ -202,7 +202,7 @@ impl ArchiveWriter for SevenZArchiveWriter {
             name: name.to_string(),
             reason: RefusalReason::Name(source),
         })?;
-        let entry = SevenZEntry::new_file(&relative.to_string_lossy());
+        let entry = SevenZEntry::new_file(&format_entry_name(&relative));
         self.writer
             .push_archive_entry(entry, Some(content))
             .map_err(|error| ArchiveError::Format {
@@ -216,7 +216,7 @@ impl ArchiveWriter for SevenZArchiveWriter {
             name: name.to_string(),
             reason: RefusalReason::Name(source),
         })?;
-        let entry = SevenZEntry::new_directory(&relative.to_string_lossy());
+        let entry = SevenZEntry::new_directory(&format_entry_name(&relative));
         self.writer
             .push_archive_entry(entry, None::<&[u8]>)
             .map_err(|error| ArchiveError::Format {

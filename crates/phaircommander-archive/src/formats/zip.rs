@@ -25,7 +25,7 @@ use zip::write::SimpleFileOptions;
 use zip::{CompressionMethod, ZipArchive, ZipReadOptions, ZipWriter};
 
 use crate::entry::{ArchiveEntry, EntryKind};
-use crate::entry_name::resolve_entry_name;
+use crate::entry_name::{format_entry_name, resolve_entry_name};
 use crate::error::ArchiveError;
 use crate::formats::{ArchiveReader, ArchiveWriter, EntryVisitor, VisitDecision};
 
@@ -229,7 +229,7 @@ impl ArchiveWriter for ZipArchiveWriter {
         })?;
         let options = SimpleFileOptions::default().compression_method(CompressionMethod::Deflated);
         self.writer
-            .start_file(relative.to_string_lossy().to_string(), options)
+            .start_file(format_entry_name(&relative), options)
             .map_err(|error| ArchiveError::Format {
                 reason: format!("the entry {name:?} could not be started: {error}"),
             })?;
@@ -246,7 +246,7 @@ impl ArchiveWriter for ZipArchiveWriter {
         })?;
         let options = SimpleFileOptions::default().compression_method(CompressionMethod::Stored);
         self.writer
-            .add_directory(relative.to_string_lossy().to_string(), options)
+            .add_directory(format_entry_name(&relative), options)
             .map_err(|error| ArchiveError::Format {
                 reason: format!("the directory {name:?} could not be added: {error}"),
             })?;
@@ -260,7 +260,7 @@ impl ArchiveWriter for ZipArchiveWriter {
         })?;
         let options = SimpleFileOptions::default().compression_method(CompressionMethod::Stored);
         self.writer
-            .add_symlink(relative.to_string_lossy().to_string(), target, options)
+            .add_symlink(format_entry_name(&relative), target, options)
             .map_err(|error| ArchiveError::Format {
                 reason: format!("the link {name:?} could not be added: {error}"),
             })?;
@@ -380,6 +380,36 @@ mod tests {
         // assert
         let file = entry(&entries, FILE_NAME);
         assert_eq!(file.content.as_deref(), Some(CONTENT));
+    }
+
+    #[test]
+    fn the_name_of_an_entry_is_stored_with_the_separator_of_the_format() {
+        // WHY: a container stores the name of an entry with the slash of the
+        //       format. A name with the backslash of the system is read by a
+        //       program on another system as one file with a strange name,
+        //       and the test writes the name on every system.
+        // arrange
+        let directory = TempDir::new("zip-name");
+        let path = directory.join("archive.zip");
+        write_container(&path);
+
+        // act — the name is read out of the container itself
+        let file = fs::File::open(&path)
+            .unwrap_or_else(|error| panic!("the container {path:?} could not be opened: {error}"));
+        let mut archive = ZipArchive::new(file)
+            .unwrap_or_else(|error| panic!("the container {path:?} could not be read: {error}"));
+        let stored = archive
+            .by_index(0)
+            .unwrap_or_else(|error| panic!("the entry could not be read: {error}"))
+            .name_raw()
+            .to_vec();
+
+        // assert
+        assert_eq!(
+            String::from_utf8_lossy(&stored),
+            FILE_NAME,
+            "the container stores the name with the separator of the system and not with the separator of the format"
+        );
     }
 
     #[test]

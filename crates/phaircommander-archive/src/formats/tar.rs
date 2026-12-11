@@ -27,7 +27,7 @@ use std::io::{self, Read, Write};
 use std::path::{Path, PathBuf};
 
 use crate::entry::{ArchiveEntry, EntryKind};
-use crate::entry_name::resolve_entry_name;
+use crate::entry_name::{format_entry_name, resolve_entry_name};
 use crate::error::{ArchiveError, RefusalReason};
 use crate::formats::{ArchiveReader, ArchiveWriter, EntryVisitor, TarCompression, VisitDecision};
 
@@ -319,7 +319,7 @@ impl ArchiveWriter for TarArchiveWriter {
         header.set_mtime(0);
         header.set_cksum();
         self.builder
-            .append_data(&mut header, relative, content)
+            .append_data(&mut header, format_entry_name(&relative), content)
             .map_err(|source| {
                 ArchiveError::io(format!("the entry {name:?} of the archive"), source)
             })
@@ -337,7 +337,7 @@ impl ArchiveWriter for TarArchiveWriter {
         header.set_mtime(0);
         header.set_cksum();
         self.builder
-            .append_data(&mut header, relative, io::empty())
+            .append_data(&mut header, format_entry_name(&relative), io::empty())
             .map_err(|source| {
                 ArchiveError::io(format!("the directory {name:?} of the archive"), source)
             })
@@ -355,7 +355,7 @@ impl ArchiveWriter for TarArchiveWriter {
         header.set_mtime(0);
         header.set_cksum();
         self.builder
-            .append_link(&mut header, relative, target)
+            .append_link(&mut header, format_entry_name(&relative), target)
             .map_err(|source| ArchiveError::io(format!("the link {name:?} of the archive"), source))
     }
 

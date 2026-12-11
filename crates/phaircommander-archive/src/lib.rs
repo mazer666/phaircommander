@@ -43,7 +43,7 @@ pub mod windows_name;
 
 pub use crc32::Crc32;
 pub use entry::{ArchiveEntry, EntryKind};
-pub use entry_name::{EntryNameError, MAX_ENTRY_NAME_BYTES, resolve_entry_name};
+pub use entry_name::{EntryNameError, MAX_ENTRY_NAME_BYTES, format_entry_name, resolve_entry_name};
 pub use error::{ArchiveError, LimitKind, RefusalReason};
 pub use extract::{
     ConflictPolicy, EntryOutcome, ExtractionOptions, ExtractionReport, SkipReason, extract_archive,

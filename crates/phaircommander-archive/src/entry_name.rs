@@ -32,7 +32,7 @@
 //! # }
 //! ```
 
-use std::path::PathBuf;
+use std::path::{Path, PathBuf};
 
 use crate::windows_name;
 
@@ -121,6 +121,32 @@ pub enum EntryNameError {
         /// The limit that was exceeded.
         limit: usize,
     },
+}
+
+/// The name of an entry, as the container stores it.
+///
+/// WHAT: renders a relative path with the slash as the separator.
+/// WHY: a container stores the name of an entry with the slash of the format,
+///       and not with the separator of the system that wrote it. The path of
+///       the system uses the backslash on Windows, and a container that
+///       carries it is read by a program on another system as one file with a
+///       strange name. The name of the format is therefore written on every
+///       system, and the reader of the format finds what it expects.
+/// EXAMPLE:
+/// ```no_run
+/// use phaircommander_archive::format_entry_name;
+///
+/// # fn main() {
+/// let name = format_entry_name(std::path::Path::new("docs/readme.md"));
+/// assert_eq!(name, "docs/readme.md");
+/// # }
+/// ```
+pub fn format_entry_name(relative: &Path) -> String {
+    relative
+        .components()
+        .map(|component| component.as_os_str().to_string_lossy().into_owned())
+        .collect::<Vec<String>>()
+        .join("/")
 }
 
 /// Resolves the name of an archive entry to a relative path.
