@@ -981,7 +981,7 @@ text = path.read_text(encoding="utf-8")
 # ihn begleitet. Das Gate muss danach rot sein: ein Job, der seine Shell
 # nicht nennt, laeuft auf Windows in PowerShell.
  muster = re.compile(
-    r"(?:    #[^\n]*\n)*    defaults:\n      run:\n        shell: bash\n"
+r"(?:    #[^\n]*\n)*    defaults:\n      run:\n        shell: bash\n"
 )
 teil = text.split("  desktop:", 1)
 assert len(teil) == 2, "the job of the desktop was not found"
