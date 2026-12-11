@@ -470,7 +470,10 @@ fn the_pairs_of_the_rename_are_built_from_the_names() {
         None => panic!("the pairs should have been built"),
     };
     assert_eq!(pairs.len(), 1);
-    assert_eq!(pairs[0].target.to_string_lossy(), "/photos/a.bak");
+    // WHY: the target is compared as a path and not as a string: two paths
+    //       are equal when their parts are equal, and the separator of the
+    //       path is the separator of the system.
+    assert_eq!(pairs[0].target, std::path::Path::new("/photos/a.bak"));
 }
 
 #[test]

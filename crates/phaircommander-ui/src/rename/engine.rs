@@ -140,7 +140,7 @@ impl RenameFile {
     /// use phaircommander_ui::rename::RenameFile;
     ///
     /// let file = RenameFile::new("/photos/sunset.jpg");
-    /// assert_eq!(file.path.to_string_lossy(), "/photos/sunset.jpg");
+    /// assert_eq!(file.path.as_path(), std::path::Path::new("/photos/sunset.jpg"));
     /// assert!(file.size.is_none());
     /// ```
     pub fn new(path: impl Into<PathBuf>) -> Self {
@@ -542,7 +542,7 @@ impl RenamePair {
     /// use phaircommander_ui::rename::RenamePair;
     ///
     /// let pair = RenamePair::new("/photos/a.jpg", "/photos/a_001.jpg");
-    /// assert_eq!(pair.source.to_string_lossy(), "/photos/a.jpg");
+    /// assert_eq!(pair.source.as_path(), std::path::Path::new("/photos/a.jpg"));
     /// ```
     pub fn new(source: impl Into<PathBuf>, target: impl Into<PathBuf>) -> Self {
         Self {

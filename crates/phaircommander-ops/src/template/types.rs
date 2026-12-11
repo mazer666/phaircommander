@@ -248,7 +248,7 @@ impl RenameInput {
     /// use phaircommander_ops::template::RenameInput;
     ///
     /// let input = RenameInput::new("/photos/sunset.jpg");
-    /// assert_eq!(input.path.to_string_lossy(), "/photos/sunset.jpg");
+    /// assert_eq!(input.path.as_path(), std::path::Path::new("/photos/sunset.jpg"));
     /// ```
     pub fn new(path: impl Into<PathBuf>) -> Self {
         Self {
@@ -414,7 +414,7 @@ impl FormedName {
     /// let inputs = vec![RenameInput::new("/photos/sunset.jpg")];
     /// let names = form_names(&rule, &inputs, SystemTime::UNIX_EPOCH)?;
     ///
-    /// assert_eq!(names[0].source().to_string_lossy(), "/photos/sunset.jpg");
+    /// assert_eq!(names[0].source(), std::path::Path::new("/photos/sunset.jpg"));
     /// # Ok::<(), phaircommander_ops::template::TemplateError>(())
     /// ```
     pub fn source(&self) -> &Path {
@@ -456,7 +456,7 @@ impl FormedName {
     /// let inputs = vec![RenameInput::new("/photos/sunset.jpg")];
     /// let names = form_names(&rule, &inputs, SystemTime::UNIX_EPOCH)?;
     ///
-    /// assert_eq!(names[0].target().unwrap().to_string_lossy(), "/photos/sunset.jpg");
+    /// assert_eq!(names[0].target().unwrap(), std::path::Path::new("/photos/sunset.jpg"));
     /// # Ok::<(), phaircommander_ops::template::TemplateError>(())
     /// ```
     pub fn target(&self) -> Option<&Path> {
@@ -498,7 +498,7 @@ impl FormedName {
     /// let inputs = vec![RenameInput::new("/photos/sunset.jpg")];
     /// let names = form_names(&rule, &inputs, SystemTime::UNIX_EPOCH)?;
     ///
-    /// assert_eq!(names[0].pair().unwrap().target.to_string_lossy(), "/photos/sunset.bak");
+    /// assert_eq!(names[0].pair().unwrap().target.as_path(), std::path::Path::new("/photos/sunset.bak"));
     /// # Ok::<(), phaircommander_ops::template::TemplateError>(())
     /// ```
     pub fn pair(&self) -> Option<RenamePair> {

@@ -14,6 +14,7 @@ use crate::fake_fs::FakeFileSystem;
 use crate::port::{EntryKind, FileSystem};
 use crate::progress::{JobContext, ProgressSink, ProgressUpdate};
 use crate::temporary::temporary_path;
+use std::path::Path;
 use std::sync::Arc;
 
 /// A sink that discards every report.
@@ -599,14 +600,13 @@ fn a_job_collects_several_failures_and_keeps_going() {
     // WHY: the file between the two failures was copied. The job did not
     //       stop at the first failure.
     assert_eq!(outcome.files_copied, 1);
-    // WHY: and every failure names the file it belongs to.
-    let pfade: Vec<String> = outcome
-        .errors
-        .iter()
-        .map(|error| error.item().to_string_lossy().to_string())
-        .collect();
-    assert!(pfade.contains(&"/photos/a.txt".to_string()), "{pfade:?}");
-    assert!(pfade.contains(&"/photos/c.txt".to_string()), "{pfade:?}");
+    // WHY: and every failure names the file it belongs to. The paths are
+    //       compared as paths: two paths are equal when their parts are
+    //       equal, and the separator of the path is the separator of the
+    //       system.
+    let pfade: Vec<&Path> = outcome.errors.iter().map(|error| error.item()).collect();
+    assert!(pfade.contains(&Path::new("/photos/a.txt")), "{pfade:?}");
+    assert!(pfade.contains(&Path::new("/photos/c.txt")), "{pfade:?}");
 }
 
 #[test]

@@ -44,7 +44,7 @@ fn the_filter_survives_a_directory_change() {
     let left = surface.panel(PanelSide::Left);
     assert_eq!(left.filter_text(), "*.txt");
     assert!(left.filter().is_active());
-    assert_eq!(left.path().to_string_lossy(), "/home");
+    assert_eq!(left.path(), std::path::Path::new("/home"));
 
     // assert — the second panel keeps its own pattern.
     let right = surface.panel(PanelSide::Right);

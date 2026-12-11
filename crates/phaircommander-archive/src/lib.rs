@@ -25,7 +25,7 @@
 //!
 //! # fn main() -> Result<(), phaircommander_archive::EntryNameError> {
 //! let path = resolve_entry_name("docs/readme.md")?;
-//! assert_eq!(path.to_string_lossy(), "docs/readme.md");
+//! assert_eq!(path.as_path(), std::path::Path::new("docs/readme.md"));
 //! assert!(resolve_entry_name("../escape.txt").is_err());
 //! # Ok(())
 //! # }
