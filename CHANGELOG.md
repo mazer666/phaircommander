@@ -70,6 +70,30 @@ The milestone column follows the roadmap of the binding specification,
   requirement-identifier check and configuration-schema check under
   [`scripts/`](scripts/).
 
+### Fixed
+
+- **The archive of the product compiles on Windows again.** The descriptor of the
+  destination directory and the file of the write stood without their guard, and the
+  crate of the archive did not compile for Windows at all. Windows opens the file and
+  creates the directories over the path now, and refuses a symbolic link there as well.
+- **The test of the path traversal writes no longer into a real system file.** The test
+  that proves that the attack is real wrote "/etc/passwd" with the unhardened
+  extraction. As the user "root" it overwrote the password file of the system, and as
+  an ordinary user the test failed because the write was refused. The attack of the test
+  carries an absolute path inside the temporary directory of the test now.
+- **The job of the performance names the benchmarks one by one.** The flag `--benches`
+  takes the library of a crate with it, and the test harness of the library does not know
+  the option `--output-format` and refused it.
+- **The night run installs the fuzzer.** `cargo fuzz` is a command of its own, and it was
+  missing on the fresh machine of the night.
+- **The cross build of the mobile targets builds the crate of the phone.** The whole
+  workspace was built for a phone, and the backend of the Wayland of the desktop does not
+  compile for one.
+- **The table of the acceptance holds no broken row, and the gate that watches it says so.**
+  Two rows of the table had five columns instead of six, and the gate read only the rows
+  with six columns — it reported that the identifiers are unique while one of them stood
+  three times in the file. The gate reports such a row now.
+
 ### Changed
 
 - The link check now also validates anchors against the headings of the target file.

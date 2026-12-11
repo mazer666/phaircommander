@@ -91,19 +91,29 @@ def read_catalogue(path: Path) -> dict[str, dict[str, str]]:
     return requirements
 
 
-def read_criteria(path: Path) -> list[dict[str, str]]:
+def read_criteria(path: Path) -> tuple[list[dict[str, str]], list[str]]:
     """Return the acceptance criteria of the acceptance document.
 
     WHAT: reads every table row that starts with an acceptance identifier and
-    splits it into its six columns. A pipe that is escaped with a backslash
-    belongs to the content of a cell and does not end it.
+          splits it into its six columns. A pipe that is escaped with a
+          backslash belongs to the content of a cell and does not end it.
+          A row that names a criterion and does not carry the six columns of
+          the table is reported and not read — a row that the gate cannot
+          read is a row that the gate cannot judge either.
     """
     criteria: list[dict[str, str]] = []
+    malformed: list[str] = []
     for number, line in enumerate(path.read_text(encoding="utf-8").splitlines(), start=1):
         if not line.strip().startswith("|"):
             continue
         cells = split_cells(line)
-        if len(cells) != 6 or not re.fullmatch(r"AC-M\d[a-z]?-\d{2}", cells[0]):
+        if not cells or not re.fullmatch(r"AC-M\d[a-z]?-\d{2}", cells[0]):
+            continue
+        if len(cells) != 6:
+            malformed.append(
+                f"line {number}: the criterion {cells[0]} has {len(cells)} columns and not the "
+                "six of the table — the gate cannot judge a row it cannot read"
+            )
             continue
         criteria.append(
             {
@@ -116,7 +126,7 @@ def read_criteria(path: Path) -> list[dict[str, str]]:
                 "evidence": cells[5],
             }
         )
-    return criteria
+    return criteria, malformed
 
 
 def check_identifiers(criteria: list[dict[str, str]]) -> list[str]:
@@ -264,12 +274,13 @@ def main() -> int:
     arguments = parser.parse_args()
 
     requirements = read_catalogue(arguments.catalog)
-    criteria = read_criteria(arguments.acceptance)
+    criteria, malformed = read_criteria(arguments.acceptance)
 
     checks: list[tuple[str, list[str]]] = [
         ("the acceptance document and the catalogue are readable",
          [] if requirements and criteria else ["a document could not be read or holds no row"]),
         ("the acceptance identifiers are unique and gapless", check_identifiers(criteria)),
+        ("every row that names a criterion has the six columns of the table", malformed),
         ("every criterion references a requirement of the catalogue",
          check_references(criteria, requirements)),
         ("every requirement of M0, M1 and M2 has a criterion", check_coverage(criteria, requirements)),

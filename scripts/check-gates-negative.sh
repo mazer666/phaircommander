@@ -971,6 +971,40 @@ show "^RESULT" "$SCRATCH/workflow-positive.log"
 report "the gate is green again" 0 "$positive"
 echo
 
+echo "Gate 23 — the table of the acceptance: scripts/check-acceptance-ids.py"
+echo "=============================================================="
+echo "23.1 negative run (a row of the table loses a column):"
+cp "$COPY/docs/ACCEPTANCE-CRITERIA.md" "$SCRATCH/acceptance.md"
+python3 - "$COPY/docs/ACCEPTANCE-CRITERIA.md" <<'PYTHON'
+import sys, pathlib
+path = pathlib.Path(sys.argv[1])
+text = path.read_text(encoding="utf-8")
+lines = text.split("\n")
+for number, line in enumerate(lines):
+    if line.startswith("| AC-M2-46 |"):
+        # Die Spalte der Bedingung faellt weg: die Zeile hat fuenf statt
+        # sechs Spalten, und das Gate muss sie melden und nicht uebergehen.
+        cells = line.split("|")
+        del cells[4]
+        lines[number] = "|".join(cells)
+        break
+else:
+    raise SystemExit("the row of the criterion was not found")
+path.write_text("\n".join(lines), encoding="utf-8")
+PYTHON
+(cd "$COPY" && python3 scripts/check-acceptance-ids.py) > "$SCRATCH/acceptance-columns-negative.log" 2>&1
+negative=$?
+show "columns|FAIL" "$SCRATCH/acceptance-columns-negative.log"
+report "the gate is red when a row of the table cannot be read" 1 "$negative"
+echo
+cp "$SCRATCH/acceptance.md" "$COPY/docs/ACCEPTANCE-CRITERIA.md"
+echo "23.2 positive run (the row carries its six columns again):"
+(cd "$COPY" && python3 scripts/check-acceptance-ids.py) > "$SCRATCH/acceptance-columns-positive.log" 2>&1
+positive=$?
+show "^RESULT" "$SCRATCH/acceptance-columns-positive.log"
+report "the gate is green again" 0 "$positive"
+echo
+
 echo "=============================================================="
 if [ "$failures" -eq 0 ]; then
   echo "RESULT: PASS — every gate turned red on a broken state and green again."

@@ -92,7 +92,7 @@ specification as the binding basis for everything that follows.
 |---|---|---|
 | Cargo workspace with all crates, pinned dependencies, committed lock file | `Cargo.toml`, `Cargo.lock` | fulfilled |
 | The twelve common rules R-01 to R-22 | all gates | fulfilled |
-| The five CI jobs: quality, desktop matrix, cross compilation, performance, nightly run | `.github/workflows/ci.yml` | fulfilled |
+| The five CI jobs: quality, desktop matrix, cross compilation, performance, nightly run | `.github/workflows/ci.yml` | fulfilled — the file of the workflow was rejected by GitHub for a week, and the repair showed four defects that it had been hiding. The gate `scripts/check-workflow.py` watches the three rules that GitHub holds a workflow file to. |
 | The versions of the tools are pinned and verified in the workflow | `ci.yml`, `docs/REQUIREMENTS.md` 5.8 | fulfilled |
 | `deny.toml` allows exclusively permissive licences, no GPL and no AGPL | `deny.toml` | fulfilled |
 | The configuration file with the defaults, the key bindings, the rename templates | `config/` | fulfilled |
@@ -196,7 +196,7 @@ hardcoded and in which a new language needs a single file.
 | The twelve common rules R-01 to R-22 | all gates | **fulfilled** — 1277 tests, 38 gates |
 | The Windows port with the `longPathAware` manifest and the plain-language message on the path length | `apps/`, `docs/` | **fulfilled** — the first Windows build is the proof |
 | The Linux port with the Wayland path and the fallback to X11 | `apps/` | **fulfilled** — winit decides, the decision is visible and tested |
-| The FreeBSD and NetBSD builds | The CI matrix | **fulfilled** — a job of its own with the cross toolchain |
+| The FreeBSD and NetBSD builds | The CI matrix | **partially** — the job of its own with the cross toolchain stands; the container for FreeBSD builds the project, the one for NetBSD misses the library `libexecinfo` that the link line of `sevenz-rust2` asks for |
 | The packaging for the three platforms | `docs/guides/` | **fulfilled** — MSIX, portable, Flatpak, AppImage, deb/rpm/PKGBUILD/APKBUILD, Ports and pkgsrc |
 | The manual test protocol for the platform-specific behaviour | `docs/acceptance/` | **open** — needs a Windows and a BSD machine |
 | The first real Windows build, the release signing and the notarisation | `docs/acceptance/M3-ACCEPTANCE.md` | **open** — the certificates come from the owner |
@@ -214,6 +214,7 @@ hardcoded and in which a new language needs a single file.
 | The default bindings in the code, so that the file of the user only overrides them | `keymap_view/defaults.rs` | **fulfilled** |
 | The Gradle project and the Rust `cdylib` | `apps/phocommander-android/` | **fulfilled** — the project, the manifest, the Kotlin shell and the C interface of the Rust core stand; the build of the library needs the NDK of the machine that builds |
 | The SAF mode without the special permission | `apps/` | **partially** — the rules of the documents and the C interface stand in the Rust core, the shell of Android reads the granted directories; the build of the package needs the NDK |
+| The cross build of the mobile targets | `.github/workflows/ci.yml` | **fulfilled for the code** — the crate of the phone is checked for its target and the check is green; the link step of the shared library needs the NDK of Google and the SDK of Apple and stays the red gate of M4 and M5. The desktop program is no longer built for a phone — the backend of the Wayland does not compile for one. |
 | The optional full access, declared in the Play Console and explained | `apps/`, `docs/` | open |
 | The touch context with the stacked panels and the 44-point targets | `phocommander-ui` | **fulfilled** — the panels stand below each other in the touch context, and the rows, the fields and the buttons of the bars are targets of forty-four points |
 | The explanation in the first start, why the permission is needed | `apps/` | **fulfilled** — the explanation of the Kotlin shell says what the permission reaches and what happens without it |

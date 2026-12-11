@@ -114,6 +114,14 @@ fn listing(criterion: &mut Criterion) {
         });
     });
 
+    // WHY: the number that was checked is printed. The log of the
+    //       benchmark is the evidence of the gate, and a gate without a
+    //       number in the log is a gate whose number nobody can see.
+    println!(
+        "NFR-33: the listing of {FILES_IN_THE_DIRECTORY} files took {elapsed:?} \
+         (the requirement allows {LONGEST_LISTING:?})"
+    );
+
     assert_eq!(entries, FILES_IN_THE_DIRECTORY);
     assert!(
         elapsed < LONGEST_LISTING,
@@ -133,16 +141,29 @@ fn deletion(criterion: &mut Criterion) {
     //       delete — a measurement of nothing. The number of the deletion
     //       is the gate, and the loop of the framework measures the
     //       preparation beside it.
+    // WHY: the directory is filled before the measurement. A directory
+    //       that holds nothing measures the deletion of nothing.
+    scratch.fill(FILES_DELETED);
     let started = Instant::now();
     scratch.delete_all(FILES_DELETED);
     let gemessen = started.elapsed();
 
-    criterion.bench_function("twenty thousand files created", |bencher| {
+    // WHY: the framework measures the preparation and not the deletion.
+    //       The deletion is measured once, above, because a round that
+    //       deletes twenty thousand files takes longer than the whole
+    //       budget of the framework — and the number that matters is the
+    //       number of that one round.
+    criterion.bench_function("a directory that holds a thousand files", |bencher| {
         bencher.iter(|| {
-            scratch.fill(FILES_DELETED);
+            scratch.fill(1_000);
             black_box(&scratch.path)
         });
     });
+
+    println!(
+        "NFR-34: the deletion of {FILES_DELETED} files took {gemessen:?} \
+         (the requirement allows {LONGEST_DELETION:?})"
+    );
 
     assert!(
         gemessen < LONGEST_DELETION,

@@ -1,0 +1,17 @@
+start 2026-12-10T07:24:51Z
+tree: commit ec6d2fb, machine: Linux x86_64, filesystem: overlay
+command: cargo bench -p phocommander-integration-tests --bench bulk_operations
+Benchmarking a directory with a hundred thousand files
+Benchmarking a directory with a hundred thousand files: Warming up for 1.0000 s
+Benchmarking a directory with a hundred thousand files: Collecting 100 samples in estimated 9.4202 s (100 iterations)
+Benchmarking a directory with a hundred thousand files: Analyzing
+a directory with a hundred thousand files
+                        time:   [96.291 ms 107.06 ms 119.01 ms]
+NFR-33: the listing of 100000 files took 74.504212ms (the requirement allows 1s)
+Benchmarking a directory that holds a thousand files
+Benchmarking a directory that holds a thousand files: Warming up for 1.0000 s
+Benchmarking a directory that holds a thousand files: Collecting 100 samples in estimated 10.508 s (100 iterations)
+Benchmarking a directory that holds a thousand files: Analyzing
+a directory that holds a thousand files
+                        time:   [96.439 ms 102.53 ms 110.79 ms]
+NFR-34: the deletion of 20000 files took 355.820303ms (the requirement allows 2s)

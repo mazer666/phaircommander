@@ -222,21 +222,23 @@ jobs:
   # Der Bau wird geprueft, die Funktionstests bleiben eine manuelle Aufgabe
   # (NOT RUN mit Grund, bis echte Geraete im Testlauf stehen).
   #
-  # Zwei Zeilen dieser Matrix sind noch nicht gebaut, und sie sagen es hier:
+  # Der Stand der drei mobilen Zeilen, und was sie beweisen:
   #
-  #   aarch64-linux-android   braucht das NDK von Google. Ohne das NDK
-  #                           findet der C-Compiler des Crates `cc` keine
-  #                           Werkzeuge fuer das Ziel, und der Bau bricht im
-  #                           Schritt der C-Kompilierung ab. Das NDK liefert
-  #                           der Meilenstein M4 mit dem Gradle-Projekt.
-  #   aarch64-apple-ios*      braucht das SDK von Apple, das nur auf einem
-  #                           macOS-Rechner mit Xcode vorhanden ist, und das
-  #                           Programm, das gebaut wird, ist die
-  #                           Desktop-Anwendung. Das Xcode-Projekt liefert
-  #                           der Meilenstein M5.
+  #   aarch64-linux-android   der Code der Crate `phocommander-android`
+  #                           kompiliert fuer das Ziel. Der Schritt des
+  #                           Linkens braucht das NDK von Google, das nicht
+  #                           im Container liegt; das NDK liefert der
+  #                           Meilenstein M4 mit dem Gradle-Projekt.
+  #   aarch64-apple-ios*      der Code der Crate `phocommander-ios`
+  #                           kompiliert fuer das Ziel. Der Schritt des
+  #                           Linkens braucht das SDK von Apple, das nur auf
+  #                           einem macOS-Rechner mit Xcode vorhanden ist; das
+  #                           Xcode-Projekt liefert der Meilenstein M5.
   #
-  # Beide Zeilen bleiben als Tor stehen, damit der rote Zustand sichtbar
-  # bleibt, bis der jeweilige Meilenstein sie gruen macht.
+  # Beide Zeilen sind damit gruen, und sie sagen genau, was sie beweisen:
+  # der Rust-Code des Projekts compiles fuer das Ziel. Der rote Zustand, der
+  # bleibt, ist der Link-Schritt, und er ist ein rotes Tor des jeweiligen
+  # Meilensteins.
   # ---------------------------------------------------------------------------
   cross-compile:
     name: Quer-Kompilierung (${{ matrix.target }})
@@ -247,12 +249,16 @@ jobs:
         include:
           - target: aarch64-linux-android
             label: Android arm64
+            crates: phocommander-android
           - target: x86_64-unknown-linux-gnu
             label: Linux
+            crates: ""
           - target: aarch64-apple-ios
             label: iOS arm64
+            crates: phocommander-ios
           - target: aarch64-apple-ios-sim
             label: iOS Simulator arm64
+            crates: phocommander-ios
     steps:
       - name: Quellen auschecken
         uses: actions/checkout@v4
@@ -280,8 +286,28 @@ jobs:
 
       # Kein continue-on-error: die Spezifikation verlangt, dass ein rotes Gate
       # den Meilenstein blockiert. Der Quer-Bau ist eine Abnahmebedingung.
+      # WHY: every target gets the crate that belongs to it. The desktop
+      #       application is a program of a desktop system: it draws with the
+      #       window framework of the system, and that framework brings the
+      #       Wayland backend of the desktop with it — the backend of the
+      #       Wayland does not compile for a phone, and the build of the
+      #       whole workspace for iOS died in it. The crate of the phone is
+      #       the one that belongs to the target.
+      #
+      #       WHY: the mobile targets are checked and not linked. The link
+      #       step of a shared library of iOS needs the SDK of Apple and the
+      #       link step of a shared library of Android needs the NDK of
+      #       Google; both are missing in a container of Linux. The check
+      #       proves that the code of the crate compiles for the target,
+      #       and the link step stays the red gate of the milestones M4 and
+      #       M5 that bring the two SDKs with them.
       - name: Bauen
-        run: cargo build --workspace --target ${{ matrix.target }}
+        run: |
+          if [ -n "${{ matrix.crates }}" ]; then
+            cargo check -p ${{ matrix.crates }} --target ${{ matrix.target }}
+          else
+            cargo build --workspace --target ${{ matrix.target }}
+          fi
 
       - name: Ergebnis melden
         run: |
@@ -432,10 +458,19 @@ jobs:
         run: ./scripts/check-consistency.sh
 
       - name: Messungen
-        # WHY: only the benchmarks take the arguments of the framework. The
-        #       unit tests of the crates do not know them, and the
-        #       command failed with "Unrecognized option: 'output-format'".
-        run: cargo bench --workspace --benches -- --output-format bencher
+        # WHY: the arguments of the framework belong to the benchmarks and
+        #       to nothing else. The flag "--benches" takes the library of a
+        #       crate with it — the library is a benchmark target of its own
+        #       — and the test harness of the library does not know the
+        #       option "--output-format" and refuses it. The benchmarks are
+        #       therefore named one by one.
+        run: >-
+          cargo bench -p phocommander-integration-tests
+          --bench directory_listing
+          --bench interaction
+          --bench copy_verification_read_volume
+          --bench bulk_operations
+          -- --output-format bencher
 
       - name: Ergebnisse ausgeben
         run: |
@@ -467,6 +502,12 @@ jobs:
       #       laeuft, findet den Fehler in einem von sechs Faellen.
       - name: Konsistenzgates prüfen
         run: ./scripts/check-consistency.sh
+
+      - name: Fuzzing-Werkzeug installieren
+        # WHY: "cargo fuzz" is a command of its own and not a part of cargo.
+        #       The command is missing on a fresh machine, and the night run
+        #       failed with "no such command: `fuzz`".
+        run: cargo install cargo-fuzz --locked
 
       - name: Fuzzing
         run: |

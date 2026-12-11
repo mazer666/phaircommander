@@ -392,6 +392,12 @@ impl Extraction {
         Ok(Self {
             destination: destination.to_path_buf(),
             canonical_destination,
+            // WHY: the descriptor of the directory is a Unix thing. The
+            //       field exists only there, and the literal below names it
+            //       only there — otherwise the crate does not compile on
+            //       Windows, and the Windows job of the CI never ran, so
+            //       nobody saw it.
+            #[cfg(unix)]
             handle,
             limits: options.limits,
             conflict: options.conflict,
@@ -475,6 +481,35 @@ impl Extraction {
                     }
                 }
                 Err(error) => return Err(ParentFailure::Io(io_error(error))),
+            }
+
+            // WHY: Windows has no descriptor of the directory that the
+            //       creation could hang on, so the directory is created over
+            //       the path there. The check that it is a directory and not
+            //       a symbolic link is the same on both systems.
+            #[cfg(not(unix))]
+            {
+                // WHY: the path of the directory hangs under the destination.
+                //       The name alone would point at the working directory of
+                //       the program and not at the destination of the
+                //       extraction.
+                let path = self.target_path(&current);
+                match fs::symlink_metadata(&path) {
+                    Ok(metadata) => {
+                        if metadata.file_type().is_symlink() {
+                            return Err(ParentFailure::Symlink);
+                        }
+                        if !metadata.is_dir() {
+                            return Err(ParentFailure::NotADirectory);
+                        }
+                    }
+                    Err(error) if error.kind() == io::ErrorKind::NotFound => {
+                        if let Err(error) = fs::create_dir(&path) {
+                            return Err(ParentFailure::Io(error));
+                        }
+                    }
+                    Err(error) => return Err(ParentFailure::Io(error)),
+                }
             }
         }
         Ok(())
@@ -591,6 +626,29 @@ impl Extraction {
             }
         }
 
+        // WHY: the directory of an entry is created over the path on Windows,
+        //       because there is no descriptor of the destination to hang the
+        //       creation on. A symbolic link in the place of the directory is
+        //       refused there as well.
+        #[cfg(not(unix))]
+        match fs::create_dir(self.target_path(&relative)) {
+            Ok(()) => {}
+            Err(error) if error.kind() == io::ErrorKind::AlreadyExists => {
+                match fs::symlink_metadata(self.target_path(&relative)) {
+                    Ok(metadata) if metadata.file_type().is_symlink() => {
+                        return self.refuse(entry, RefusalReason::SymlinkTarget);
+                    }
+                    Ok(_) => {}
+                    Err(error) => {
+                        return Err(ArchiveError::io(self.target_path(&relative), error));
+                    }
+                }
+            }
+            Err(error) => {
+                return Err(ArchiveError::io(self.target_path(&relative), error));
+            }
+        }
+
         if let Err(reason) = self.confine(&relative) {
             return self.refuse(entry, reason);
         }
@@ -676,6 +734,22 @@ impl Extraction {
             )
             .map_err(|source| ArchiveError::io(self.target_path(&relative), io_error(source)))?;
             std::fs::File::from(descriptor)
+        };
+
+        // WHY: Windows has no descriptor of the directory that the write
+        //       could hang on, so the file is opened over the path there. The
+        //       confinement of the target was checked above, and the path
+        //       stands under the destination because the name was resolved
+        //       with the one resolver of the crate.
+        #[cfg(not(unix))]
+        let mut file = {
+            let path = self.target_path(&relative);
+            std::fs::OpenOptions::new()
+                .write(true)
+                .create(true)
+                .truncate(true)
+                .open(&path)
+                .map_err(|source| ArchiveError::io(path, source))?
         };
 
         let remaining = self

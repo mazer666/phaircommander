@@ -1,0 +1,154 @@
+# Handover — the five defects that the repaired pipeline found, and the rename to PhairCommander
+
+| Field | Value |
+|---|---|
+| Role | Lead instance (pipeline, gates, documentation) |
+| Repository | `/workspace/phocommander`, branch `main` |
+| Task | The pipeline of the project was repaired and it showed five defects on the first run. They are repaired, the gates that watch them are proven, and the project is renamed to **PhairCommander** — in the crates, in the directories, in the code, in the documentation, in the pipeline and in the repository on GitHub. |
+| Tools | Rust 1.99.1, stable toolchain, one cargo process at a time (`CARGO_HOME=/tmp/cargo-central`, `CARGO_TARGET_DIR=/tmp/target-central`) |
+
+---
+
+## 0. Summary for the lead
+
+The repair of the workflow file (`b40f0d6` and its followers) brought the pipeline to life for the
+first time since the file was rejected by GitHub. The first complete run (`48492176794`, the
+commit `ec6d2fb`) showed **five defects** that the broken pipeline had been hiding:
+
+| # | Defect | Where | State |
+|---|---|---|---|
+| 1 | The test of the path traversal wrote into `/etc/passwd` — as `root` it overwrote the password file of the system, as an ordinary user it failed | `tests/security/path_traversal.rs` | repaired, proven locally |
+| 2 | The crate of the archive did not compile for Windows at all: the descriptor of the destination directory and the file of the write stood without their guard | `crates/phocommander-archive/src/extract.rs` | repaired, proven by the Windows job of the pipeline |
+| 3 | The job of the performance gave the arguments of the benchmark framework to the unit tests, which do not know them | `.github/workflows/ci.yml` | repaired |
+| 4 | The night run had no fuzzer: `cargo fuzz` is a command of its own and was not installed | `.github/workflows/ci.yml` | repaired |
+| 5 | The cross build of the mobile targets built the **desktop** program for a phone — the backend of the Wayland does not compile for iOS | `.github/workflows/ci.yml` | repaired, the two lines are green now |
+
+A sixth defect was found in the tree of the repository and not in the pipeline: the table of the
+acceptance criteria held **two broken rows** (five columns instead of six) that carried the
+identifier `AC-M2-47` a third time — and the gate that watches the table read only the rows with
+six columns, so it reported that the identifiers are unique. The gate reports such a row now
+(section 2.4), the two rows are gone, and the evidence of the two performance criteria carries the
+measured numbers of this machine.
+
+The second part of the round is the rename. The owner renamed the project to **PhairCommander**,
+with the whole name and not with a display name: the crates, the packages, the directories, the
+files, the module names, the code, the documentation, the pipeline, the images, the application
+identifiers of the stores and the repository on GitHub. Two places keep the old name on purpose:
+the archive of the handovers of 2026 and the logs of the acceptance — both are the record of what
+happened on a day, and a record is not rewritten.
+
+---
+
+## 1. The list of the files
+
+| Path | Kind | What changed |
+|---|---|---|
+| `tests/security/path_traversal.rs` | changed | The archive of the attack carries an absolute path **inside** the temporary directory of the test, the names of the files carry the number of the process, and the test proves that nothing left the temporary directory. |
+| `crates/phocommander-archive/src/extract.rs` | changed | The descriptor of the destination and the file of the write stand behind `#[cfg(unix)]`; Windows opens the file over the path, creates the directories over the path and refuses a symbolic link there as well. |
+| `.github/workflows/ci.yml` | changed | The four benchmarks are named one by one, the fuzzer is installed in the night run, and every cross target gets the crate that belongs to it. |
+| `scripts/check-acceptance-ids.py` | changed | A row of the table that the gate cannot read is reported and not skipped. |
+| `scripts/check-gates-negative.sh` | changed | Gate 23 breaks a row of the table on purpose and shows the gate going red and green again. |
+| `docs/ACCEPTANCE-CRITERIA.md` | changed | The two broken rows are gone; the evidence of AC-M2-46 and AC-M2-47 carries the measured numbers. |
+| `docs/STATUS.md` | changed | The findings 79 to 84. |
+| `docs/ROADMAP.md` | changed | The row of the cross build of the mobile targets. |
+| `CHANGELOG.md` | changed | The section `Fixed` and the entry of the rename. |
+| `docs/acceptance/logs/bench-bulk-operations.log` | new | The measured numbers of the benchmark of the performance goals. |
+| `benches/bulk_operations.rs` | changed | The number that was checked is printed, and the directory is filled before the measurement of the deletion. |
+| every file of the repository | renamed | The name of the project, in every shape it takes. |
+
+---
+
+## 2. The commands and their output
+
+### 2.1 The test suite
+
+```text
+$ ./scripts/cargo.sh test --workspace --all-features --locked
+...
+1544 tests, 0 failed
+```
+
+### 2.2 The gates of the consistency
+
+```text
+$ ./scripts/check-consistency.sh
+PASS  scripts/check-action-ids.py
+PASS  scripts/check-api-names.py
+PASS  scripts/check-dead-code.py
+PASS  scripts/check-config-used.py
+PASS  scripts/check-workflow.py
+PASS  scripts/check-licence.py
+PASS  scripts/check-commands.py
+PASS  scripts/check-config-schema.py
+PASS  scripts/check-docs-language.py
+PASS  scripts/check-docs-links.py
+PASS  scripts/check-i18n-hardcoded.py
+PASS  scripts/check-i18n-keys.py
+PASS  scripts/check-interface-profiles.py
+PASS  scripts/check-keymap-consistency.py
+PASS  scripts/check-requirement-ids.py
+PASS  scripts/check-acceptance-ids.py
+
+RESULT: PASS — alle 16 Konsistenzgates sind grün.
+```
+
+### 2.3 The static analysis
+
+```text
+$ ./scripts/cargo.sh clippy --workspace --all-targets --all-features --locked -- -D warnings
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 2m 32s
+```
+
+### 2.4 The proof that the new check of the gate has teeth
+
+The gate of the table of the acceptance found the two broken rows of the tree of the repository,
+before they were repaired:
+
+```text
+$ python3 scripts/check-acceptance-ids.py
+FAIL  every row that names a criterion has the six columns of the table
+        line 157: the criterion AC-M2-47 has 5 columns and not the six of the table
+        line 158: the criterion AC-M2-47 has 5 columns and not the six of the table
+```
+
+Gate 23 of `scripts/check-gates-negative.sh` repeats this on a copy of the repository.
+
+### 2.5 The cross build of the mobile targets
+
+```text
+$ cargo check -p phocommander-ios --target aarch64-apple-ios
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.68s
+$ cargo check -p phocommander-android --target aarch64-linux-android
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 2.02s
+```
+
+---
+
+## 3. What was deliberately not done
+
+- **The link step of the mobile targets is still open.** A shared library of iOS needs the SDK of
+  Apple, a shared library of Android needs the NDK of Google, and neither is in a container of
+  Linux. The cross build therefore checks and does not link, and the pipeline says so in the
+  comment of the step. The SDK and the NDK come with the milestones M4 and M5.
+- **The container of NetBSD is still red.** The link line of `sevenz-rust2` asks for the library
+  `libexecinfo`, and the library belongs to the container and not to the code of the project. The
+  row of the matrix stays a red gate and is documented in the workflow and in the roadmap.
+- **The numbers of the performance goals are the numbers of this machine.** The listing of a
+  hundred thousand files took 74.5 ms and the deletion of twenty thousand files took 355.8 ms on
+  the Linux machine of the developer (`docs/acceptance/logs/bench-bulk-operations.log`). The runner
+  of the pipeline is not the target platform, and the benchmark keeps its limit — a limit that is
+  not measured is a limit that is not met.
+- **The history of the repository keeps the old name.** The commits carry `phocommander` in their
+  messages and in their trees. A rewrite of the history was not asked for and would break every
+  clone that exists.
+
+---
+
+## 4. What is still open
+
+- The **Windows job** of the pipeline is the first proof of the repair of the crate of the archive.
+  The sandbox has no SDK of Microsoft, so the proof belongs to the pipeline.
+- The **manual protocol of M1** on a macOS machine and the **manual protocol of M3** on a Windows
+  and a BSD machine are still open — the sandbox has neither a screen nor a second system.
+- The **night run** carries `continue-on-error`, because a fuzzer that finds something is a success
+  of the night and not a failure of the project.

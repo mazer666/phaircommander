@@ -59,6 +59,21 @@ const HOSTILE_NAMES: &[&str] = &[
 /// The one harmless entry, so that the archive is not only hostile.
 const BENIGN_NAME: &str = "docs/readme.md";
 
+/// The name of the file that the attack writes.
+///
+/// WHY: the name carries the number of the process. A file of a fixed name
+///       in the directory of the temporary trees could survive a run of the
+///       tests, and the test would then find a file of an earlier run and
+///       call it the result of its own attack.
+fn escaped_name() -> String {
+    format!("escape-{}.txt", std::process::id())
+}
+
+/// The name of the file that the attack with an absolute path writes.
+fn escaped_absolute_name() -> String {
+    format!("absolute-{}.txt", std::process::id())
+}
+
 /// Builds a ZIP archive with the given entries.
 ///
 /// WHY: the archive is created at run time and lives in the temporary
@@ -93,6 +108,32 @@ fn hostile_archive(tree: &TempTree) -> PathBuf {
         entries.push((name, b"payload"));
     }
     entries.push((BENIGN_NAME, b"harmless"));
+    build_archive(&path, &entries);
+    path
+}
+
+/// Builds the archive of the attack that is really written to the disk.
+///
+/// WHY: the attack of the test must leave the destination directory — that is
+///       the whole point of it — and it must not leave the temporary
+///       directory of the test either. The absolute name of the catalogue,
+///       "/etc/passwd", would write a real system file when the test runs as
+///       the user "root", and it would fail when the test runs as an
+///       ordinary user. The archive of the attack therefore carries the
+///       absolute path of a file **inside** the temporary directory: the
+///       attack is the same, the damage stays in the place where a test may
+///       cause it.
+fn attack_archive(tree: &TempTree) -> PathBuf {
+    let path = tree.path().join("attack.zip");
+    let absolute = tree.path().join(escaped_absolute_name());
+    let absolute_name = absolute.to_string_lossy().into_owned();
+    let one_up = format!("../{}", escaped_name());
+    let two_up = format!("../../{}", escaped_name());
+    let entries: Vec<(&str, &[u8])> = vec![
+        (one_up.as_str(), b"payload"),
+        (two_up.as_str(), b"payload"),
+        (absolute_name.as_str(), b"payload"),
+    ];
     build_archive(&path, &entries);
     path
 }
@@ -284,8 +325,13 @@ fn the_attack_really_writes_outside_of_the_destination_without_the_hardening() {
         Ok(tree) => tree,
         Err(error) => panic!("the temporary directory could not be created: {error}"),
     };
-    let archive = hostile_archive(&tree);
-    let destination = tree.path().join("destination");
+    let archive = attack_archive(&tree);
+    // WHY: the destination stands two levels below the temporary directory, so
+    //       that the name "../escape.txt" leaves the destination but stays in
+    //       the temporary directory, and the name "../../escape.txt" leaves
+    //       both. The attack is proved in two steps, and the damage stays in
+    //       the place where a test may cause it.
+    let destination = tree.path().join("nested").join("destination");
     if let Err(error) = std::fs::create_dir_all(&destination) {
         panic!("the destination {destination:?} could not be created: {error}");
     }
@@ -302,15 +348,30 @@ fn the_attack_really_writes_outside_of_the_destination_without_the_hardening() {
     }
 
     // assert — the file landed next to the destination, not inside of it
-    let escaped = tree.path().join("escape.txt");
+    let escaped = tree.path().join(escaped_name());
     assert!(
         escaped.exists(),
         "the unhardened extraction did not escape the destination — the attack does not work, the test proves nothing"
     );
     assert!(
-        !destination.join("escape.txt").exists(),
+        !destination.join(escaped_name()).exists(),
         "the file was written inside the destination — the attack did not work as described"
     );
+
+    // assert — the attack with an absolute path left the destination as well
+    assert!(
+        tree.path().join(escaped_absolute_name()).exists(),
+        "the absolute name of the attack did not leave the destination — the attack does not work, the test proves nothing"
+    );
+
+    // assert — and nothing left the temporary directory of the test
+    let outside = tree.path().parent().map(|parent| parent.join(escaped_name()));
+    if let Some(outside) = outside {
+        assert!(
+            !outside.exists(),
+            "the attack wrote the file {outside:?} outside of the temporary directory of the test"
+        );
+    }
 }
 
 #[test]
