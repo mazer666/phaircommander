@@ -422,6 +422,13 @@ fn a_symbolic_link_cannot_redirect_a_later_entry() {
     );
 }
 
+// WHY: the test creates a symbolic link on the disk. Windows allows that only
+//       with a privilege that a machine of the pipeline does not have, and a
+//       test that needs a privilege is a test that cannot run. The defence
+//       against the symbolic link is therefore proved on the systems that
+//       have the symbolic link, and the Windows job proves that the code
+//       compiles there.
+#[cfg(unix)]
 #[test]
 fn an_entry_written_through_an_existing_symbolic_link_is_refused() {
     // arrange — the destination already holds a symbolic link that points out

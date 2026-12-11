@@ -34,3 +34,6 @@
 //! // Milestone M4 will look like this:
 //! // phaircommander_android::list_saf_root(&tree_uri)?;
 //! ```
+
+/// The bridge that the shell of the system loads.
+pub use phaircommander_bridge as bridge;

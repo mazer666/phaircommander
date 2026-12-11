@@ -21,11 +21,16 @@
 name = "phaircommander-fuzz"
 description = "The fuzz targets of PhairCommander."
 publish = false
-version.workspace = true
-edition.workspace = true
-rust-version.workspace = true
-license.workspace = true
-repository.workspace = true
+# WHY: the package is not a member of the workspace — it needs the nightly
+#       compiler and the sanitizer of the fuzzer, and the stable build of the
+#       project must not depend on it. A package outside the workspace cannot
+#       inherit the values of the workspace, and it therefore writes them
+#       here itself.
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.95"
+license = "AGPL-3.0-or-later"
+repository = "https://github.com/mazer666/phaircommander"
 
 [package.metadata]
 # WHY: the marker tells cargo-fuzz that this package holds the targets of the
