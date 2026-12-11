@@ -39,6 +39,18 @@ fn files_below(root: &Path) -> Vec<String> {
     found
 }
 
+/// The name of a file, as the project writes it.
+///
+/// WHY: the list holds names and not paths. A name is written with the slash
+///       on every system — the separator of the path is the separator of the
+///       system, and the name of a file belongs to the format of the project.
+fn name_of(path: &Path) -> String {
+    path.components()
+        .map(|component| component.as_os_str().to_string_lossy().into_owned())
+        .collect::<Vec<String>>()
+        .join("/")
+}
+
 /// Adds every file below the directory to the list.
 fn collect(root: &Path, directory: &Path, found: &mut Vec<String>) {
     let entries = match fs::read_dir(directory) {
@@ -51,12 +63,8 @@ fn collect(root: &Path, directory: &Path, found: &mut Vec<String>) {
             collect(root, &path, found);
             continue;
         }
-        let relative = path
-            .strip_prefix(root)
-            .unwrap_or(&path)
-            .to_string_lossy()
-            .to_string();
-        found.push(relative);
+        let relative = path.strip_prefix(root).unwrap_or(&path);
+        found.push(name_of(relative));
     }
 }
 
