@@ -1,6 +1,6 @@
 # The state of the project
 
-**Last updated:** 27.10.2026 · **State on GitHub:** see `git log` — the last commit carries the measurement
+**Last updated:** 11.12.2026 · **State on GitHub:** see `git log` — the last commit carries the measurement
 
 This document is the **status board**. It says where the project stands, what is running and what
 comes next. The roadmap says *what* the milestones contain; this document says *how far* they are.
@@ -36,9 +36,9 @@ commit — with the commit hash in the headline.
 
 | What | Number |
 |---|---|
-| Tests | **1754 green, 0 red, 0 skipped** |
-| Test binaries | 45 |
-| Gates that prove themselves | **39 gates in 42 runs** — every one of them turns red on a broken state and green again after the repair. Gate 9 checks two agreements and therefore runs four times. Last measured on 27.10.2026 after the seam of the input of M4 and the language of the documentation: **PASS**, 42 of 42 |
+| Tests | **1546 green, 0 red, 0 skipped** — measured on 11.12.2026 on the Linux machine of the developer |
+| Test binaries | 55 test binaries and 15 doctest collections |
+| Gates that prove themselves | **54 runs of the negative test** — every one of them turns red on a broken state and green again after the repair. Last measured on 11.12.2026 after the shell of the jobs and the rename: **PASS**, 54 of 54 |
 | The linter | `cargo clippy --workspace --all-targets --locked -- -D warnings` — **no warning** |
 | The formatting | `cargo fmt --all -- --check` — **without a deviation** |
 | The licences | `cargo deny check` — advisories, bans, licences, sources: **ok** |

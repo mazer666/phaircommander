@@ -248,8 +248,10 @@ reports the success.
 
 ## 4. What is still open
 
-- The **Windows job** of the pipeline is the first proof of the repair of the crate of the archive.
-  The sandbox has no SDK of Microsoft, so the proof belongs to the pipeline.
+- The **Windows job** of the pipeline is green since the 11th of December 2026 and it is the first
+  proof of the repair of the crate of the archive. The sandbox has no SDK of Microsoft, so the proof
+  belongs to the pipeline. The **job on macOS** was cancelled twice by the runner of GitHub and had
+  to be asked for a third time — an event of the machine and not of the code.
 - The **manual protocol of M1** on a macOS machine and the **manual protocol of M3** on a Windows
   and a BSD machine are still open — the sandbox has neither a screen nor a second system.
 - The **night run** carries `continue-on-error`, because a fuzzer that finds something is a success
