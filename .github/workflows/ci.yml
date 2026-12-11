@@ -510,8 +510,12 @@ jobs:
         run: cargo install cargo-fuzz --locked
 
       - name: Fuzzing
+        # WHY: the command names the target of the fuzzer. Without the name
+        #       the command refuses to run and says that the argument TARGET
+        #       is missing — and the fuzz targets of the project stand in the
+        #       directory "fuzz" of the repository.
         run: |
-          cargo +nightly fuzz run -- -max_total_time=600
+          cargo +nightly fuzz run rename_rule -- -max_total_time=600
 
       - name: Tests ohne Cache
         run: cargo test --workspace --all-features

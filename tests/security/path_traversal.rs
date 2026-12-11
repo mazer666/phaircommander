@@ -365,7 +365,10 @@ fn the_attack_really_writes_outside_of_the_destination_without_the_hardening() {
     );
 
     // assert — and nothing left the temporary directory of the test
-    let outside = tree.path().parent().map(|parent| parent.join(escaped_name()));
+    let outside = tree
+        .path()
+        .parent()
+        .map(|parent| parent.join(escaped_name()));
     if let Some(outside) = outside {
         assert!(
             !outside.exists(),

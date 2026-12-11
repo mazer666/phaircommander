@@ -55,6 +55,9 @@ happened on a day, and a record is not rewritten.
 | `docs/acceptance/logs/bench-bulk-operations.log` | new | The measured numbers of the benchmark of the performance goals. |
 | `benches/bulk_operations.rs` | changed | The number that was checked is printed, and the directory is filled before the measurement of the deletion. |
 | every file of the repository | renamed | The name of the project, in every shape it takes. |
+| `crates/phaircommander-ui/src/app/dispatch.rs` | **new** | The dispatch of the actions — the longest part of the shell. The name made the shell one line too long. |
+| `crates/phaircommander-archive/src/extract/target.rs` | **new** | The place where a file may be written: the path of the target, the directories of the way to it, the check that the target lies inside the destination. |
+| `crates/phaircommander-archive/src/extract/writing.rs` | **new** | The writing of the entries: the directory, the file, the entry that is skipped. |
 
 ---
 
@@ -122,7 +125,24 @@ $ cargo check -p phaircommander-android --target aarch64-linux-android
     Finished `dev` profile [unoptimized + debuginfo] target(s) in 2.02s
 ```
 
-### 2.6 The rename
+### 2.6 The two splits that the longer name forced
+
+The name of the crates carries two letters more than before, and the formatter wraps the lines
+grow too wide. Two files crossed the hard limit of nine hundred lines:
+
+```text
+$ ./scripts/check-file-size.sh
+MAX   921 lines  ./crates/phaircommander-archive/src/extract.rs
+RESULT: FAIL — a source file exceeds the hard limit of 900 lines. Split it.
+```
+
+The shell of the interface is now the state and the drawing, the dispatch of the actions lives in
+`app/dispatch.rs`, and the extraction of the archive is now the engine, with the place where a
+file may be written in `extract/target.rs` and the writing of the entries in `extract/writing.rs`.
+The methods that the modules call over the border are `pub(super)` — visible in the parent module
+and not outside of it.
+
+### 2.7 The rename
 
 The name of the project is replaced in every file of the repository, in every directory name and
 every file name, and in the repository on GitHub. The verification after the rename:

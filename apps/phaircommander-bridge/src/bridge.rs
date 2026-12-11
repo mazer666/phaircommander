@@ -92,7 +92,10 @@ pub fn listing_text(documents: &str) -> String {
 /// The pointer must stand for `len` readable bytes, or be null. The caller
 /// is the shell of the system, and it passes the bytes of a string that it
 /// built itself.
-pub unsafe extern "C" fn phaircommander_bridge_listing(documents: *const u8, len: usize) -> *mut u8 {
+pub unsafe extern "C" fn phaircommander_bridge_listing(
+    documents: *const u8,
+    len: usize,
+) -> *mut u8 {
     let input = if documents.is_null() || len == 0 {
         String::new()
     } else {

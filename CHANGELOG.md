@@ -72,6 +72,11 @@ The milestone column follows the roadmap of the binding specification,
 
 ### Fixed
 
+- **Two files crossed the hard limit of nine hundred lines.** The name of the crates carries two
+  letters more than before, and the formatter wraps the lines that grew too wide. The shell of
+  the interface is now the state and the drawing, and the dispatch of the actions lives in
+  `app/dispatch.rs`; the extraction of the archive is now the engine, with the place where a file
+  may be written in `extract/target.rs` and the writing of the entries in `extract/writing.rs`.
 - **The archive of the product compiles on Windows again.** The descriptor of the
   destination directory and the file of the write stood without their guard, and the
   crate of the archive did not compile for Windows at all. Windows opens the file and

@@ -153,13 +153,16 @@ def read_grouped_actions() -> set[str]:
           would have to grow with every tab. The arm counts as a handling
           of every action whose name follows the pattern.
     """
-    text = (REPO_ROOT / "crates" / "phaircommander-ui" / "src" / "app.rs").read_text(
-        encoding="utf-8"
-    )
+    # WHY: the arm that groups the tabs lives in a module of the shell, and
+    #       the module is a file of its own. The gate therefore reads every
+    #       file of the shell and not one of them — a gate that knows a
+    #       single file reports an action as unhandled the day the code
+    #       moves to the next file.
     gefunden: set[str] = set()
-    if 'strip_prefix("panel.tab.")' in text:
-        for nummer in range(1, 10):
-            gefunden.add(f"panel.tab.{nummer}")
+    for datei in (REPO_ROOT / "crates" / "phaircommander-ui" / "src" / "app.rs").parent.rglob("*.rs"):
+        if 'strip_prefix("panel.tab.")' in datei.read_text(encoding="utf-8"):
+            for nummer in range(1, 10):
+                gefunden.add(f"panel.tab.{nummer}")
     return gefunden
 
 

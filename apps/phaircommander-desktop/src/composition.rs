@@ -85,7 +85,9 @@ pub fn build_application(config: &Config) -> WorkSurfaceApp {
     //       The setting reaches the shell, and the shell is what carries
     //       the action out (FR-17).
     let right_click = match config.panels.right_click_action {
-        ConfigRightClick::ContextMenu => phaircommander_ui::visibility::RightClickAction::ContextMenu,
+        ConfigRightClick::ContextMenu => {
+            phaircommander_ui::visibility::RightClickAction::ContextMenu
+        }
         ConfigRightClick::ToggleSelection => {
             phaircommander_ui::visibility::RightClickAction::ToggleSelection
         }

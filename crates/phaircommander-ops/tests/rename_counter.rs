@@ -14,7 +14,9 @@
 
 use std::time::{Duration, SystemTime};
 
-use phaircommander_ops::template::{CounterOrder, CounterRule, RenameInput, RenameRule, form_names};
+use phaircommander_ops::template::{
+    CounterOrder, CounterRule, RenameInput, RenameRule, form_names,
+};
 
 /// The moment that the test fixes.
 fn moment() -> SystemTime {

@@ -308,7 +308,9 @@ fn kind_of(kind: phaircommander_ops::rename::RenameConflictKind) -> ConflictKind
         phaircommander_ops::rename::RenameConflictKind::DuplicateTarget => {
             ConflictKind::DuplicateTarget
         }
-        phaircommander_ops::rename::RenameConflictKind::MissingSource => ConflictKind::MissingSource,
+        phaircommander_ops::rename::RenameConflictKind::MissingSource => {
+            ConflictKind::MissingSource
+        }
     }
 }
 

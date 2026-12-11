@@ -113,8 +113,12 @@ pub fn config_directory() -> Result<PathBuf, Error> {
     }
     let base = dirs::config_dir().ok_or(Error::NoConfigDirectory)?;
     let name = match super::host_platform() {
-        super::Platform::MacOs | super::Platform::Ios | super::Platform::Windows => "PhairCommander",
-        super::Platform::Linux | super::Platform::Bsd | super::Platform::Android => "phaircommander",
+        super::Platform::MacOs | super::Platform::Ios | super::Platform::Windows => {
+            "PhairCommander"
+        }
+        super::Platform::Linux | super::Platform::Bsd | super::Platform::Android => {
+            "phaircommander"
+        }
     };
     Ok(base.join(name))
 }

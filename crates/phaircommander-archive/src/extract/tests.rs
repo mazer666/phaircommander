@@ -8,6 +8,7 @@
 //!       own, so that the extraction itself stays readable.
 
 use super::*;
+use crate::limits::{EXTRACTED_DIRECTORY_MODE, EXTRACTED_FILE_MODE};
 // WHY: the tests of the modes stand in this file, because the modes are
 //       the thing that the systems disagree about. The rule that forbids a
 //       panic applies to the production code, and it is enforced there.

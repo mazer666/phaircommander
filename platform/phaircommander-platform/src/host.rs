@@ -185,7 +185,10 @@ mod tests {
                 .file_name()
                 .map(|name| name.to_string_lossy().to_string())
                 .unwrap_or_default();
-            assert!(name == "PhairCommander" || name == "phaircommander", "{name}");
+            assert!(
+                name == "PhairCommander" || name == "phaircommander",
+                "{name}"
+            );
         }
     }
 }
