@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 // The property tests of the filter.
+// WHAT: the properties of the filter language and their counterexamples.
 //
 // WHY: the filter is evaluated on every key stroke, on every entry of a
 // directory. The evaluation is therefore a pure function, and the property
@@ -9,6 +10,9 @@
 //
 // The rule that forbids a panic applies to the production code; a property
 // test is allowed to fail loudly.
+
+// EXAMPLE:
+// cargo test -p phaircommander-ui --lib filter::property_tests -- --proptest 256
 
 #![allow(clippy::unwrap_used, clippy::expect_used)]
 

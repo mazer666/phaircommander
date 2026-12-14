@@ -1,10 +1,14 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 // The tests of the state of a panel.
+// WHAT: the panel of the surface and the entries that it shows.
 //
 // WHY: the tests live in a file of their own, so that the state itself
 // stays readable. They may fail loudly when their arrangement is wrong —
 // the rule that forbids a panic applies to the production code, and it is
 // enforced there.
+
+// EXAMPLE:
+// cargo test -p phaircommander-ui --lib panel::tests
 
 #![allow(clippy::unwrap_used, clippy::expect_used)]
 

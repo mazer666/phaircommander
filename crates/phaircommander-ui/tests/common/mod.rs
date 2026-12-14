@@ -12,6 +12,9 @@
 // WHY: every test compiles this module on its own, and every test uses
 //       another part of it. A helper that this one test does not need is
 //       not a helper that nobody needs.
+
+//! EXAMPLE:
+//! cargo test -p phaircommander-ui --tests
 #![allow(dead_code)]
 
 use std::collections::BTreeMap;

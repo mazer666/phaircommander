@@ -1,11 +1,15 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //! The tests of the modes of the extraction.
+//! WHAT: the modes of the extraction and the width of the bits of a mode.
 //!
 //! WHY: the modes are the thing that the systems disagree about. The width
 //!       of the bits of a mode is the width of the system — thirty-two bits
 //!       on Linux, sixteen on macOS and on the BSDs — and a hard-coded
 //!       number builds on Linux only. The tests stand in a file of their
 //!       own, so that the extraction itself stays readable.
+
+//! EXAMPLE:
+//! cargo test -p phaircommander-archive --lib extract::tests
 
 use super::*;
 use crate::limits::{EXTRACTED_DIRECTORY_MODE, EXTRACTED_FILE_MODE};

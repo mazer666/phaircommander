@@ -1,10 +1,14 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 // The tests of the copy.
+// WHAT: the modes of the copy and the guarantees of the verification.
 //
 // WHY: the tests live in a file of their own, so that the copy itself
 //       stays readable. They may fail loudly when their arrangement is
 //       wrong — the rule that forbids a panic applies to the production
 //       code, and it is enforced there.
+
+// EXAMPLE:
+// cargo test -p phaircommander-ops --lib copy::tests
 
 #![allow(clippy::unwrap_used, clippy::expect_used)]
 

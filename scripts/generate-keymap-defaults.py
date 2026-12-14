@@ -23,6 +23,8 @@ from __future__ import annotations
 
 import argparse
 import re
+import shutil
+import subprocess
 import sys
 from pathlib import Path
 
@@ -75,6 +77,9 @@ def render() -> str:
           correct in two places.
     """
     lines = [
+        # WHY: the licence of the file stands in its first line, so that the
+        #       file carries it when it travels on its own.
+        "// SPDX-License-Identifier: AGPL-3.0-or-later",
         "//! The default bindings of the contexts.",
         "//!",
         "//! WHAT: the binding of every action of the catalogue in every",
@@ -87,6 +92,8 @@ def render() -> str:
         "//!       `config/keymap.toml`, and",
         "//!       `scripts/check-keymap-consistency.py` proves that the two",
         "//!       agree.",
+        "//! EXAMPLE:",
+        "//! cargo test -p phaircommander-ui --lib keymap_view::defaults",
         "//!",
         "//! THIS FILE IS GENERATED — do not change it by hand.",
         "",
@@ -153,6 +160,44 @@ def read_generated(path: Path) -> list[tuple[str, str]]:
     return ERZEUGT.findall(text)
 
 
+def formatiere(ziel: Path) -> None:
+    """Format the generated file with the formatter of the project.
+
+    WHY: the generator writes the table of the bindings in one line per
+          entry, and the formatter of the project wraps the lines that
+          grew too wide. A generated file that the formatter would change
+          is a file that the next build of the pipeline reports as a
+          deviation — the gate of the formatting is one of the first
+          steps of every job.
+
+          The formatter is called directly and not over cargo, because the
+          generator has to work without a build of the workspace. If the
+          formatter is not installed, the file stays as it is and the
+          script says so; the pipeline reports the deviation and the
+          developer runs "cargo fmt".
+    """
+    formatter = shutil.which("rustfmt")
+    if formatter is None:
+        print(
+            "HINWEIS: rustfmt wurde nicht gefunden — bitte 'cargo fmt' laufen "
+            "lassen.",
+            file=sys.stderr,
+        )
+        return
+    ergebnis = subprocess.run(
+        [formatter, "--edition", "2024", str(ziel)],
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    if ergebnis.returncode != 0:
+        print(
+            "HINWEIS: rustfmt konnte die Datei nicht formatieren — bitte "
+            "'cargo fmt' laufen lassen.",
+            file=sys.stderr,
+        )
+
+
 def main() -> int:
     """Write the file or prove that it is up to date."""
     parser = argparse.ArgumentParser(description=__doc__)
@@ -185,6 +230,7 @@ def main() -> int:
 
     TARGET.parent.mkdir(parents=True, exist_ok=True)
     TARGET.write_text(inhalt, encoding="utf-8")
+    formatiere(TARGET)
     print(f"OK    {TARGET.relative_to(REPO_ROOT)} geschrieben")
     return 0
 

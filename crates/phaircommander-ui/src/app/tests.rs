@@ -1,10 +1,14 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 // The tests of the application shell.
+// WHAT: the state of the surface of the application and its drawing.
 //
 // WHY: the tests live in a file of their own, so that the shell itself stays
 // readable. They may fail loudly when their arrangement is wrong — the rule
 // that forbids a panic applies to the production code, and it is enforced
 // there.
+
+// EXAMPLE:
+// cargo test -p phaircommander-ui --lib app::tests
 
 #![allow(clippy::unwrap_used, clippy::expect_used)]
 

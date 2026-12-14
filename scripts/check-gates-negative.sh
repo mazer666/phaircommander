@@ -1036,6 +1036,32 @@ show "^RESULT" "$SCRATCH/acceptance-columns-positive.log"
 report "the gate is green again" 0 "$positive"
 echo
 
+echo "Gate 24 — the headers of the modules: scripts/check-module-headers.py"
+echo "=============================================================="
+echo "24.1 negative run (a module loses the line that names what it owns):"
+cp "$COPY/crates/phaircommander-core/src/error.rs" "$SCRATCH/error.rs"
+python3 - "$COPY/crates/phaircommander-core/src/error.rs" <<'PYTHON'
+import sys, pathlib
+path = pathlib.Path(sys.argv[1])
+text = path.read_text(encoding="utf-8")
+alt = "//! WHAT: the failures that the core layer reports"
+neu = "//! WHATX: the failures that the core layer reports"
+assert alt in text, "the line of the header was not found"
+path.write_text(text.replace(alt, neu, 1), encoding="utf-8")
+PYTHON
+(cd "$COPY" && python3 scripts/check-module-headers.py) > "$SCRATCH/module-headers-negative.log" 2>&1
+negative=$?
+show "FEHLER|RESULT" "$SCRATCH/module-headers-negative.log"
+report "the gate is red when a module does not name what it owns" 1 "$negative"
+echo
+cp "$SCRATCH/error.rs" "$COPY/crates/phaircommander-core/src/error.rs"
+echo "24.2 positive run (the module names what it owns again):"
+(cd "$COPY" && python3 scripts/check-module-headers.py) > "$SCRATCH/module-headers-positive.log" 2>&1
+positive=$?
+show "^RESULT" "$SCRATCH/module-headers-positive.log"
+report "the gate is green again" 0 "$positive"
+echo
+
 echo "=============================================================="
 if [ "$failures" -eq 0 ]; then
   echo "RESULT: PASS — every gate turned red on a broken state and green again."

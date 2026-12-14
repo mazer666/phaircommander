@@ -1,9 +1,13 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //! The tests of the adapter that carries the commands of the surface out.
+//! WHAT: the commands of the surface and the jobs that they start.
 //!
 //! WHY: the tests live in a file of their own, so that the adapter itself
 //!       stays readable. The rule that forbids a panic applies to the
 //!       production code, and it is enforced there.
+
+//! EXAMPLE:
+//! cargo test -p phaircommander-desktop --lib execute::tests
 use crate::execute::{Adapter, Ways};
 use crate::preview::ViewerPreviewSource;
 use phaircommander_ops::copy::{CopyMode, CopyPolicy};

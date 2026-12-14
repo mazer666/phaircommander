@@ -43,6 +43,7 @@ GATES=(
     "scripts/check-keymap-consistency.py"
     "scripts/check-requirement-ids.py"
     "scripts/check-acceptance-ids.py"
+    "scripts/check-module-headers.py"
 )
 
 fehler=0

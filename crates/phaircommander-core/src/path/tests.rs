@@ -1,9 +1,13 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //! The tests of the module above.
+//! WHAT: the comparison of two paths and the separator of the system.
 //!
 // WHY: the file-size rule of the project keeps every source file below
 // 400 lines. The tests of a module live in the directory of the module,
 // so that the implementation and its proof can grow independently.
+
+//! EXAMPLE:
+//! cargo test -p phaircommander-core --lib path::tests
 
 #![allow(clippy::unwrap_used, clippy::expect_used)]
 

@@ -11,6 +11,8 @@
 //!       `config/keymap.toml`, and
 //!       `scripts/check-keymap-consistency.py` proves that the two
 //!       agree.
+//! EXAMPLE:
+//! cargo test -p phaircommander-ui --lib keymap_view::defaults
 //!
 //! THIS FILE IS GENERATED — do not change it by hand.
 

@@ -1,9 +1,13 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //! The tests of the formation of the new names.
+//! WHAT: the formation of the new names from the placeholders of a rule.
 //!
 //! WHY: a test may fail loudly when its arrangement is wrong. The rule that
 //!       forbids a panic applies to the production code, and it is enforced
 //!       there.
+
+//! EXAMPLE:
+//! cargo test -p phaircommander-ops --lib template::tests
 
 use std::time::{Duration, SystemTime};
 

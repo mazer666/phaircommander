@@ -106,6 +106,19 @@ The milestone column follows the roadmap of the binding specification,
   on the machine. Every job names its shell now (`defaults.run.shell`), and the gate of the
   pipeline `scripts/check-workflow.py` knows a fourth rule: the shell of the job.
 
+- **The modules of the project carry their head.** NFR-17a asks every module to name in
+  its head what it owns (`WHAT:`), why it exists (`WHY:`) and where its boundary lies
+  (`BOUNDARY:` or `EXAMPLE:`). The script that measures it did not exist, and the criterion
+  of the acceptance said so. It exists now: `scripts/check-module-headers.py` reads all 262
+  module files of the workspace and names every file whose head is incomplete. Eighteen files
+  were incomplete — the test modules among them — and all of them carry the three parts now.
+  The gate stands in the collection of the consistency gates and therefore runs in every job of
+  the matrix.
+- **The generator of the bindings writes the example with the file and formats it afterwards.**
+  A generated file that the formatter would change is a deviation of the formatting in the next
+  build of the pipeline; the generator therefore calls the formatter itself, and the line of the
+  licence is written with the file again.
+
 ### Changed
 
 - **The project is called PhairCommander from now on.** The owner renamed the project, and

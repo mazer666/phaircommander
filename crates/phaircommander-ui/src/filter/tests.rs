@@ -1,10 +1,14 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 // The unit tests of the filter.
+// WHAT: the filter of the file panel and the names that it keeps.
 //
 // WHY: the tests live in a file of their own, so that the model itself
 // stays readable. They may fail loudly when their arrangement is wrong —
 // the rule that forbids a panic applies to the production code, and it is
 // enforced there.
+
+// EXAMPLE:
+// cargo test -p phaircommander-ui --lib filter::tests
 
 #![allow(clippy::unwrap_used, clippy::expect_used)]
 

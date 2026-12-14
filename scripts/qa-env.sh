@@ -1,7 +1,9 @@
 #!/usr/bin/env bash
-# Shared environment for the QA runs of this session.
+# The environment of the QA runs of this session.
 #
-# WHY the redirections:
+# WHAT: the cargo home on a local disk, the target directory of the run and
+#       the number of the jobs that the compiler may start at the same time.
+# WHY: the redirections matter:
 #   CARGO_HOME      The workspace lies on an NFS mount that does not support the
 #                   lock file of the advisory database; `cargo deny` and
 #                   `cargo audit` therefore need a cargo home on a local disk.
@@ -17,6 +19,9 @@
 #                   The debug information of the test binaries is what makes
 #                   the linker need gigabytes. Line tables are enough to read
 #                   a backtrace and small enough to link.
+#
+# EXAMPLE:
+#   source scripts/qa-env.sh
 export PATH="$HOME/.cargo/bin:$PATH"
 export CARGO_HOME=/tmp/qa2-cargo
 export CARGO_TARGET_DIR=/tmp/qa2-target
