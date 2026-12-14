@@ -38,7 +38,7 @@ commit — with the commit hash in the headline.
 |---|---|
 | Tests | **1546 green, 0 red, 0 skipped** — measured on 11.12.2026 on the Linux machine of the developer |
 | Test binaries | 55 test binaries and 15 doctest collections |
-| Gates that prove themselves | **54 runs of the negative test** — every one of them turns red on a broken state and green again after the repair. Last measured on 11.12.2026 after the shell of the jobs and the rename: **PASS**, 54 of 54 |
+| Gates that prove themselves | **58 runs of the negative test** — every one of them turns red on a broken state and green again after the repair. Last measured on 11.12.2026 after the two new gates of the headers and of the architecture document: **PASS**, 58 of 58 |
 | The linter | `cargo clippy --workspace --all-targets --locked -- -D warnings` — **no warning** |
 | The formatting | `cargo fmt --all -- --check` — **without a deviation** |
 | The licences | `cargo deny check` — advisories, bans, licences, sources: **ok** |
