@@ -119,20 +119,23 @@ This is the answer to "where does this live?".
 
 ### 2.1 The module table
 
-| Module | Crate | Responsibility | Boundary — what it must not know |
-|---|---|---|---|
-| Model | `phaircommander-core` | The directory listing, the paths, the errors | Any window, widget or operating system |
-| Configuration | `phaircommander-config` | The schema, the defaults, the profiles, the migration | The user interface, the file system |
-| Binding | `phaircommander-keymap` | The action catalogue, the binding tables, the contexts | Concrete widgets, concrete devices |
-| Operations | `phaircommander-ops` | The job queue, the copy modes, the rename engine, the job cue | The file system directly, the widgets |
-| Archive | `phaircommander-archive` | The container adapters, the hardened extraction | The user interface, the network |
-| Viewer | `phaircommander-viewer` | The viewer adapters, the read path | The user interface, the network |
-| Remote | `phaircommander-remote` | The protocol adapters, the credentials | The user interface, the archive formats |
-| Presentation | `phaircommander-ui` | The panels, the list, the theme, the layouts | The protocols, the job implementation |
-| Localisation | `phaircommander-i18n` | The catalogue, the lookup, the fallback chain | Everything but the catalogue format |
-| Platform | `phaircommander-platform` | The native menu, the dialogs, the trash, the rights | The product logic |
-| Desktop shell | `apps/phaircommander-desktop` | The binary, the event loop, the composition root | The internals of the modules it wires |
-| Mobile shells | `apps/phaircommander-android`, `apps/phaircommander-ios` | The store packaging, the platform bridge | The internals of the modules they wire |
+| Module | Crate | Responsibility | May use | Boundary — what it must not know |
+|---|---|---|---|---|
+| Model | `phaircommander-core` | The directory listing, the paths, the errors | — | Any window, widget or operating system |
+| Configuration | `phaircommander-config` | The schema, the defaults, the profiles, the migration | — | The user interface, the file system |
+| Binding | `phaircommander-keymap` | The action catalogue, the binding tables, the contexts | — | Concrete widgets, concrete devices |
+| Operations | `phaircommander-ops` | The job queue, the copy modes, the rename engine, the job cue | — | The file system directly, the widgets |
+| Archive | `phaircommander-archive` | The container adapters, the hardened extraction | — | The user interface, the network |
+| Viewer | `phaircommander-viewer` | The viewer adapters, the read path | — | The user interface, the network |
+| Remote | `phaircommander-remote` | The protocol adapters, the credentials | — | The user interface, the archive formats |
+| Presentation | `phaircommander-ui` | The panels, the list, the theme, the layouts | — | The protocols, the job implementation |
+| Localisation | `phaircommander-i18n` | The catalogue, the lookup, the fallback chain | — | Everything but the catalogue format |
+| Platform | `phaircommander-platform` | The native menu, the dialogs, the trash, the rights | `phaircommander-core` | The product logic |
+| Mobile bridge | `apps/phaircommander-bridge` | The rules of the documents and the C interface of the mobile shells | `phaircommander-core` | The logic of the interface |
+| Desktop shell | `apps/phaircommander-desktop` | The binary, the event loop, the composition root | `phaircommander-archive`, `phaircommander-config`, `phaircommander-core`, `phaircommander-i18n`, `phaircommander-ops`, `phaircommander-platform`, `phaircommander-ui`, `phaircommander-viewer` | The internals of the modules it wires |
+| Mobile shells | `apps/phaircommander-android`, `apps/phaircommander-ios` | The store packaging, the platform bridge | `apps/phaircommander-bridge` | The internals of the modules they wire |
+| Tests | `tests` — the package `phaircommander-integration-tests` | The tests that cross the border of the crates | `phaircommander-archive`, `phaircommander-config`, `phaircommander-core`, `phaircommander-keymap`, `phaircommander-ops`, `phaircommander-ui` | The applications and the platform |
+| Build helpers | `xtask` | The checks of the workspace behind one command | — | The product code |
 
 ---
 

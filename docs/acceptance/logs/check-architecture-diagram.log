@@ -1,0 +1,5 @@
+Packages of the workspace : 16
+Rows of the module table  : 33
+Findings                 : 0
+
+RESULT: PASS — the document names every package of the workspace and every relation of the manifests.

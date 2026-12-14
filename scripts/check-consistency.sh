@@ -44,6 +44,7 @@ GATES=(
     "scripts/check-requirement-ids.py"
     "scripts/check-acceptance-ids.py"
     "scripts/check-module-headers.py"
+    "scripts/check-architecture-diagram.py"
 )
 
 fehler=0

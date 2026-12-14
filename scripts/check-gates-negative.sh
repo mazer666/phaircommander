@@ -1062,6 +1062,32 @@ show "^RESULT" "$SCRATCH/module-headers-positive.log"
 report "the gate is green again" 0 "$positive"
 echo
 
+echo "Gate 25 — the architecture document: scripts/check-architecture-diagram.py"
+echo "=============================================================="
+echo "25.1 negative run (a relation of the manifests stands in no row of the table):"
+cp "$COPY/docs/ARCHITECTURE.md" "$SCRATCH/architecture.md"
+python3 - "$COPY/docs/ARCHITECTURE.md" <<'PYTHON'
+import sys, pathlib
+path = pathlib.Path(sys.argv[1])
+text = path.read_text(encoding="utf-8")
+alt = "`phaircommander-platform` | The native menu, the dialogs, the trash, the rights | `phaircommander-core` |"
+neu = "`phaircommander-platform` | The native menu, the dialogs, the trash, the rights | — |"
+assert alt in text, "the row of the platform was not found"
+path.write_text(text.replace(alt, neu, 1), encoding="utf-8")
+PYTHON
+(cd "$COPY" && python3 scripts/check-architecture-diagram.py) > "$SCRATCH/architecture-negative.log" 2>&1
+negative=$?
+show "FEHLER|RESULT" "$SCRATCH/architecture-negative.log"
+report "the gate is red when a relation of the manifests stands in no row" 1 "$negative"
+echo
+cp "$SCRATCH/architecture.md" "$COPY/docs/ARCHITECTURE.md"
+echo "25.2 positive run (the row names the relation again):"
+(cd "$COPY" && python3 scripts/check-architecture-diagram.py) > "$SCRATCH/architecture-positive.log" 2>&1
+positive=$?
+show "^RESULT" "$SCRATCH/architecture-positive.log"
+report "the gate is green again" 0 "$positive"
+echo
+
 echo "=============================================================="
 if [ "$failures" -eq 0 ]; then
   echo "RESULT: PASS — every gate turned red on a broken state and green again."

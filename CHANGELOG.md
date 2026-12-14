@@ -119,6 +119,8 @@ The milestone column follows the roadmap of the binding specification,
   build of the pipeline; the generator therefore calls the formatter itself, and the line of the
   licence is written with the file again.
 
+- **The architecture document describes the workspace — and a gate proves it.** NFR-17c asks that every crate of the workspace appears in a diagram of `docs/ARCHITECTURE.md` and that every relation of the manifests appears in a diagram. The script that compares the two did not exist, and the criterion of the acceptance said so. It exists now: `scripts/check-architecture-diagram.py` holds the document to three rules. The document needed work with it: the mobile bridge and the package of the integration tests stood in no diagram, and the module table of the modules named no relation at all — it carries a column "May use" now, and it names every relation that the manifests declare. The gate stands in the collection of the consistency gates.
+
 ### Changed
 
 - **The project is called PhairCommander from now on.** The owner renamed the project, and
