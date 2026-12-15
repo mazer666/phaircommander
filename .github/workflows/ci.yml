@@ -360,11 +360,12 @@ jobs:
   #   https://github.com/cross-rs/cross/blob/main/docker/Dockerfile.x86_64-unknown-freebsd
   #   https://github.com/cross-rs/cross/blob/main/docker/Dockerfile.x86_64-unknown-netbsd
 #
-  # Stand des 15.12.2026: der Container fuer FreeBSD baut das Projekt, der
-  # Container fuer NetBSD nicht — ihm fehlt die Bibliothek "libexecinfo", und
-  # die Linkzeile von "sevenz-rust2" verlangt sie. Das ist ein rotes Tor des
-  # Meilensteins M3 und kein Fehler des Projekts: die Bibliothek gehoert zum
-  # Container, nicht zu unserem Code.
+  # Stand des 15.12.2026: der Container fuer FreeBSD baut das Projekt. Der
+  # Container fuer NetBSD traegt im Sysroot nur den Linker-Symlink der
+  # Bibliothek "libexecinfo", nicht die Bibliothek selbst, und der Rust-Compiler
+  # verlangt sie fuer jede Datei, die er fuer NetBSD bindet. Das Skript
+  # "scripts/prepare-netbsd-sysroot.sh" holt die Bibliothek aus dem Basissatz
+  # von NetBSD und legt sie dem Container bei.
   # ---------------------------------------------------------------------------
   bsd:
     name: BSD (${{ matrix.label }})
@@ -518,6 +519,16 @@ jobs:
         run: >-
           cargo bench -p phaircommander-desktop
           --bench sequential_copy
+          -- --output-format bencher
+
+      - name: Messungen der Pruefsumme
+        # WHY: the verified copy computes the checksum of the source while
+        #       it copies and the checksum of the target after it. The
+        #       checksum therefore has to be faster than the medium that
+        #       carries the copy, and the benchmark fails when it is not.
+        run: >-
+          cargo bench -p phaircommander-core
+          --bench checksum_throughput
           -- --output-format bencher
 
       - name: Ergebnisse ausgeben

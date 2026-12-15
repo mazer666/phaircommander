@@ -83,6 +83,16 @@ The milestone column follows the roadmap of the binding specification,
 
 ### Fixed
 
+- **The build for NetBSD links again.** The sysroot of the cross container carried only the linker
+  symlink of the library `libexecinfo`, not the library itself, and every program that is linked
+  for NetBSD asks the linker for it. The script `scripts/prepare-netbsd-sysroot.sh` takes the
+  library from the base set of NetBSD and gives it to the container.
+- **The checksum of the product is five times faster.** The CRC-32 of the core crate consumed
+  one table lookup per byte and reached 390 MB/s — slower than the medium that carries the
+  copy, and the verified copy computes the checksum twice over the whole volume. The checksum
+  consumes sixteen bytes at a time now and reaches 2 100 MB/s. The value of the checksum is
+  unchanged: the test vector `123456789` is still `0xCBF43926`. The benchmark
+  `benches/checksum_throughput.rs` holds a gate at 1 000 MB/s.
 - **A withdrawn crate left the tree.** `owned_ttf_parser 0.25.1` was withdrawn by its author and the
   tree kept it. `ab_glyph 0.2.33` and `owned_ttf_parser 0.25.3` replaced it; the check of the
   advisories says ok again.

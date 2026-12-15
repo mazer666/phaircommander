@@ -29,12 +29,24 @@ use std::sync::OnceLock;
 /// The size of the block that is read from a file.
 const READ_BLOCK_SIZE: usize = 64 * 1024;
 
-/// The table of the CRC-32 polynomial.
-fn table() -> &'static [u32; 256] {
-    static TABLE: OnceLock<[u32; 256]> = OnceLock::new();
-    TABLE.get_or_init(|| {
-        let mut table = [0u32; 256];
-        for (index, entry) in table.iter_mut().enumerate() {
+/// The number of slices that the fast path consumes at a time.
+const SLICES: usize = 16;
+
+/// The number of bytes that the fast path consumes at a time.
+const SLICE_SIZE: usize = 16;
+
+/// The tables of the CRC-32 polynomial, one per slice.
+///
+/// WHY: the fast path consumes sixteen bytes at a time, and every slice of
+///       them needs a table of its own. The table of the first slice is the
+///       plain table of the polynomial; the table of the next slice carries
+///       the result of the previous one eight bits further. The tables are
+///       built once and kept for the life of the program.
+fn slices() -> &'static [[u32; 256]; SLICES] {
+    static TABLES: OnceLock<[[u32; 256]; SLICES]> = OnceLock::new();
+    TABLES.get_or_init(|| {
+        let mut tables = [[0_u32; 256]; SLICES];
+        for (index, entry) in tables[0].iter_mut().enumerate() {
             let mut value = index as u32;
             for _ in 0..8 {
                 value = if value & 1 == 1 {
@@ -45,7 +57,17 @@ fn table() -> &'static [u32; 256] {
             }
             *entry = value;
         }
-        table
+        // WHY: the base table and the previous slice are copied into the
+        //       stack, because a table that is written and a table that is
+        //       read may not be the same table.
+        let base = tables[0];
+        for slice in 1..SLICES {
+            let previous = tables[slice - 1];
+            for (index, entry) in tables[slice].iter_mut().enumerate() {
+                *entry = (previous[index] >> 8) ^ base[(previous[index] & 0xFF) as usize];
+            }
+        }
+        tables
     })
 }
 
@@ -90,6 +112,13 @@ impl Crc32 {
 
     /// Adds a block of bytes to the checksum.
     ///
+    /// WHY: the block is consumed sixteen bytes at a time. The plain
+    ///       algorithm costs one table lookup and one shift per byte, and
+    ///       the verified copy of the product moves the file through the
+    ///       machine once more for the checksum. The fast path computes the
+    ///       *same* checksum with sixteen lookups per sixteen bytes, and
+    ///       it needs no dependency of its own.
+    ///
     /// EXAMPLE:
     /// ```no_run
     /// use phaircommander_core::checksum::Crc32;
@@ -98,11 +127,36 @@ impl Crc32 {
     /// checksum.update(b"data");
     /// ```
     pub fn update(&mut self, bytes: &[u8]) {
-        let table = table();
+        let tables = slices();
         let mut state = self.state;
-        for byte in bytes {
+        let (blocks, remainder) = bytes.as_chunks::<SLICE_SIZE>();
+        for block in blocks {
+            // WHY: the byte that enters the checksum first is shifted the
+            //       most — it passes through fifteen tables, the byte that
+            //       enters last through one. The four bytes of a group
+            //       therefore use the four tables of their group, and the
+            //       group of the first bytes uses the highest ones.
+            state ^= u32::from_le_bytes([block[0], block[1], block[2], block[3]]);
+            state = tables[15][(state & 0xFF) as usize]
+                ^ tables[14][((state >> 8) & 0xFF) as usize]
+                ^ tables[13][((state >> 16) & 0xFF) as usize]
+                ^ tables[12][((state >> 24) & 0xFF) as usize]
+                ^ tables[11][block[4] as usize]
+                ^ tables[10][block[5] as usize]
+                ^ tables[9][block[6] as usize]
+                ^ tables[8][block[7] as usize]
+                ^ tables[7][block[8] as usize]
+                ^ tables[6][block[9] as usize]
+                ^ tables[5][block[10] as usize]
+                ^ tables[4][block[11] as usize]
+                ^ tables[3][block[12] as usize]
+                ^ tables[2][block[13] as usize]
+                ^ tables[1][block[14] as usize]
+                ^ tables[0][block[15] as usize];
+        }
+        for byte in remainder {
             let index = ((state ^ u32::from(*byte)) & 0xFF) as usize;
-            state = table[index] ^ (state >> 8);
+            state = tables[0][index] ^ (state >> 8);
         }
         self.state = state;
     }
@@ -261,6 +315,56 @@ mod tests {
 
         // assert
         assert_eq!(whole.finish(), piecewise.finish());
+    }
+
+    /// The checksum of the plain algorithm, byte by byte.
+    ///
+    /// WHY: the fast path of the product consumes sixteen bytes at a time.
+    ///       A test that compares it with the plain algorithm proves that
+    ///       the fast path computes the same checksum and not another one.
+    fn plain_checksum(bytes: &[u8]) -> u32 {
+        let mut table = [0_u32; 256];
+        for (index, entry) in table.iter_mut().enumerate() {
+            let mut value = index as u32;
+            for _ in 0..8 {
+                value = if value & 1 == 1 {
+                    0xEDB8_8320 ^ (value >> 1)
+                } else {
+                    value >> 1
+                };
+            }
+            *entry = value;
+        }
+        let mut state = 0xFFFF_FFFF_u32;
+        for byte in bytes {
+            let index = ((state ^ u32::from(*byte)) & 0xFF) as usize;
+            state = table[index] ^ (state >> 8);
+        }
+        state ^ 0xFFFF_FFFF
+    }
+
+    #[test]
+    fn the_fast_path_computes_the_same_checksum_as_the_plain_one() {
+        // arrange
+        // WHY: the data is not a text and not a repetition — the blocks of
+        //       sixteen bytes have to differ from each other, otherwise a
+        //       wrong table would still give the right answer.
+        let mut data: Vec<u8> = (0..4096_u32)
+            .map(|index| (index.wrapping_mul(2_654_435_761) >> 13) as u8)
+            .collect();
+
+        // act
+        for length in 0..=data.len() {
+            let fast = crc32_bytes(&data[..length]);
+            let plain = plain_checksum(&data[..length]);
+
+            // assert
+            assert_eq!(
+                fast, plain,
+                "the two algorithms differ at the length {length}"
+            );
+            data.rotate_left(1);
+        }
     }
 
     #[test]

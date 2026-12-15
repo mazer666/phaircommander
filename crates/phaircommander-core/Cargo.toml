@@ -26,5 +26,15 @@ publish = false
 [dependencies]
 thiserror = { workspace = true }
 
+# The benchmark of the throughput of the checksum (NFR-06). It needs the
+# criterion and the checksum of this crate, and both live here.
+[dev-dependencies]
+criterion = { workspace = true }
+
+[[bench]]
+name = "checksum_throughput"
+path = "benches/checksum_throughput.rs"
+harness = false
+
 [lints]
 workspace = true
