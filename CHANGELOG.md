@@ -14,6 +14,14 @@ The milestone column follows the roadmap of the binding specification,
 
 ### Added
 
+- **Five integration tests of the queue of the jobs** in
+  `crates/phaircommander-ops/tests/` — `queued_job_is_editable`,
+  `running_job_can_be_paused_and_cancelled`, `job_reports_progress_and_can_be_cancelled`,
+  `a_job_collects_its_errors` and `failed_items_are_retried_on_their_own`. They close the
+  criteria AC-M1-13, AC-M1-14, AC-M1-16, AC-M1-17 and AC-M2-09, and they carry the
+  helpers of the tests of the crate in `crates/phaircommander-ops/tests/common/mod.rs` —
+  among them a file system that releases the items one by one, so that a test can see a
+  job while it runs (FR-22i, FR-22j, FR-24, FR-25, FR-22k).
 - **The benchmark of the throughput of the checksum of the archive** in
   `crates/phaircommander-archive/benches/checksum_throughput.rs` — it measures the checksum
   of the archive adapter and fails when it is slower than 500 MB/s. The benchmark measures the
@@ -92,6 +100,17 @@ The milestone column follows the roadmap of the binding specification,
 
 ### Fixed
 
+- **The conflict policy of a job was lost when the job started** — the queue wrote the
+  change of the policy into the history of the job and nowhere else, so the copy of the
+  job ran with the policy of the moment it was created. The job carries the policy now,
+  the snapshot shows it, and the execution works with it (FR-22i).
+- **The rate and the estimate of the rest of a job never reached the interface** — the
+  fields were in the progress of the job, but the sink of the queue did not write them
+  into the snapshot. The cue of the job shows the bytes per second and the seconds that
+  are left (FR-24, FR-22g).
+- **The pipeline builds with the lock of the versions** — every build, every test run and
+  every measurement of the pipeline carries the flag `--locked`, so that no dependency is
+  resolved anew in a job (NFR-21, AC-M0-13).
 - **The gate of the copy measured the machine and not the copy.** The benchmark of the sequential
   copy took the median of the factors of the nine rounds, and the rounds alternate their order —
   the raw copy pays for the writeback of its neighbour in every second round. The median sat on

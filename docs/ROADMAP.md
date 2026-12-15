@@ -11,7 +11,7 @@ The separation to the other documents is strict:
 | Question | Document |
 |---|---|
 | What must the product be able to do? | [`REQUIREMENTS.md`](REQUIREMENTS.md) — the requirements FR-xx and NFR-xx |
-| How is every detail verified? | [`ACCEPTANCE-CRITERIA.md`](ACCEPTANCE-CRITERIA.md) — 121 acceptance criteria with "How to Verify" and "Pass Condition" |
+| How is every detail verified? | [`ACCEPTANCE-CRITERIA.md`](ACCEPTANCE-CRITERIA.md) — 123 acceptance criteria with "How to Verify" and "Pass Condition" |
 | Which requirement belongs to which milestone? | [`REQUIREMENTS-IDS.md`](REQUIREMENTS-IDS.md) — the catalogue with 154 rows |
 | **How do I know where I stand?** | **this document** |
 | Was a milestone accepted? | [`acceptance/`](acceptance/) — one document per milestone with the evidence |
@@ -113,8 +113,8 @@ archives.
 |---|---|---|
 | The twelve common rules R-01 to R-22 | all gates | in work — measured again at the end |
 | The file system model with `Entry`, `EntryKind`, `Source`, `MutableSource` | `phaircommander-core` | fulfilled |
-| The job queue with progress, rate, cancellation and the collection of the failures | `phaircommander-ops` | fulfilled |
-| The rename engine with the placeholders, the replacing and the counter | `phaircommander-ops` | in work — the tests are measured again |
+| The job queue with progress, rate, cancellation and the collection of the failures | `phaircommander-ops` | fulfilled — five integration tests stand on the criteria AC-M1-13, AC-M1-14, AC-M1-16, AC-M1-17 and AC-M2-09; the conflict policy of a job and the rate of a job were found to be lost on the way and are fixed |
+| The rename engine with the placeholders, the replacing and the counter | `phaircommander-ops` | fulfilled — the tests of the rename, of the series and of the forbidden characters stand on the criteria AC-M1-19 to AC-M1-21 and AC-M1-26 to AC-M1-29 |
 | The series template: the detection, the season with two and three digits, the Windows characters | `config/templates/series.toml` | fulfilled — with a test for the two-digit season |
 | The jump list of the conflicts with F3 and Shift+F3 | `phaircommander-ops` | fulfilled |
 | The viewer stage 1: text, hex, images, archive contents, metadata | `phaircommander-viewer` | fulfilled |

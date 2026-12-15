@@ -35,6 +35,7 @@ use std::path::PathBuf;
 use std::time::SystemTime;
 
 use crate::copy::{CopyMode, CopyPolicy};
+use crate::edit::ConflictPolicy;
 use crate::error::JobError;
 
 /// The identifier of a job.
@@ -344,6 +345,13 @@ pub struct JobSnapshot {
     ///       it, and the rules are a part of that state — the user has to
     ///       be able to see whether the copy compares the checksums.
     pub rules: CopyPolicy,
+
+    /// The policy that decides what happens to a file that exists already.
+    ///
+    /// WHY: the policy belongs to the state of the job, because the user
+    ///       changes it while the job waits (FR-22i) and the changed policy
+    ///       has to be the one the job works with.
+    pub policy: ConflictPolicy,
 }
 
 /// A job of the queue.
@@ -384,6 +392,15 @@ pub struct Job {
     /// a managed one — and the difference between the two is the setting,
     /// not the program (section 9.8).
     pub rules: CopyPolicy,
+
+    /// The policy that decides what happens to a file that exists already.
+    ///
+    /// WHY: the policy of the job is the policy the job works with. A job
+    ///       that was given the policy "never overwrite" and that copied
+    ///       with "always overwrite" would surprise the user twice: once
+    ///       with the file that was overwritten and once with the rule that
+    ///       was shown next to it in the list of the jobs (FR-22i).
+    pub policy: ConflictPolicy,
 }
 
 impl Job {
@@ -408,7 +425,25 @@ impl Job {
             failed_items: Vec::new(),
             restricted_items: None,
             rules: CopyPolicy::strict(),
+            policy: ConflictPolicy::default(),
         }
+    }
+
+    /// Sets the policy that decides what happens to a file that exists
+    /// already.
+    ///
+    /// EXAMPLE:
+    /// ```no_run
+    /// use phaircommander_ops::edit::ConflictPolicy;
+    /// use phaircommander_ops::job::{Job, JobKind, Priority};
+    ///
+    /// let job = Job::new(JobKind::Delete { paths: Vec::new() }, Priority::Normal)
+    ///     .with_policy(ConflictPolicy::Never);
+    /// assert_eq!(job.policy, ConflictPolicy::Never);
+    /// ```
+    pub fn with_policy(mut self, policy: ConflictPolicy) -> Self {
+        self.policy = policy;
+        self
     }
 
     /// Sets the rules that decide how the job treats the files it touches.
@@ -533,6 +568,7 @@ impl Job {
             failed_items: self.failed_items.clone(),
             restricted_items: self.restricted_items.clone(),
             rules: self.rules,
+            policy: self.policy,
         }
     }
 }

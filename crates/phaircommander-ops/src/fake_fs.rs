@@ -58,6 +58,13 @@ pub struct FakeFileSystem {
     checksums: AtomicU64,
     corrupt_next: AtomicBool,
     failing: Mutex<std::collections::HashSet<PathBuf>>,
+    /// The clock that names the time stamp of every file the fake copies.
+    ///
+    /// WHY: the clock counts up, so that every copy gets a time stamp of its
+    ///       own and the time stamps grow. A test can then see whether a
+    ///       file was written again — the retry of a job must touch the
+    ///       files that failed and nothing else (FR-22k).
+    clock: AtomicU64,
 }
 
 impl FakeFileSystem {
@@ -87,6 +94,7 @@ impl FakeFileSystem {
             checksums: AtomicU64::new(0),
             corrupt_next: AtomicBool::new(false),
             failing: Mutex::new(std::collections::HashSet::new()),
+            clock: AtomicU64::new(0),
         }
     }
 
@@ -109,7 +117,7 @@ impl FakeFileSystem {
                 FakeEntry {
                     kind: EntryKind::Directory,
                     content: Vec::new(),
-                    modified: UNIX_EPOCH,
+                    modified: UNIX_EPOCH + Duration::from_secs(1),
                 },
             );
         }
@@ -118,7 +126,7 @@ impl FakeFileSystem {
             FakeEntry {
                 kind: EntryKind::File,
                 content: content.to_vec(),
-                modified: UNIX_EPOCH + Duration::from_secs(1),
+                modified: UNIX_EPOCH,
             },
         );
         Ok(())
@@ -169,7 +177,7 @@ impl FakeFileSystem {
                 FakeEntry {
                     kind: EntryKind::Directory,
                     content: Vec::new(),
-                    modified: UNIX_EPOCH,
+                    modified: UNIX_EPOCH + Duration::from_secs(1),
                 },
             );
         }
@@ -178,7 +186,7 @@ impl FakeFileSystem {
             FakeEntry {
                 kind: EntryKind::Symlink,
                 content: target.to_string_lossy().as_bytes().to_vec(),
-                modified: UNIX_EPOCH + Duration::from_secs(1),
+                modified: UNIX_EPOCH,
             },
         );
         Ok(())
@@ -416,6 +424,31 @@ impl FakeFileSystem {
         self.corrupt_next.store(true, Ordering::SeqCst);
     }
 
+    /// The time stamp of a file that the fake copies.
+    ///
+    /// WHY: the clock counts up, so that every copy carries a time stamp of
+    ///       its own. A file that was written a second time has a new time
+    ///       stamp, and a file that was not touched keeps the one it had —
+    ///       and that is how a test proves that the retry of a job touched
+    ///       the failed files and nothing else (FR-22k).
+    ///
+    /// EXAMPLE:
+    /// ```no_run
+    /// use phaircommander_ops::fake_fs::FakeFileSystem;
+    /// use phaircommander_ops::port::FileSystem;
+    /// use std::path::Path;
+    ///
+    /// let fs = FakeFileSystem::new();
+    /// fs.write_file(Path::new("/a.txt"), b"one").unwrap_or_default();
+    /// fs.write_file(Path::new("/a.txt"), b"two").unwrap_or_default();
+    /// let stamp = fs.metadata(Path::new("/a.txt")).map(|info| info.modified);
+    /// assert!(stamp.is_ok());
+    /// ```
+    fn stamp(&self) -> SystemTime {
+        let seconds = 1_000 + self.clock.fetch_add(1, Ordering::SeqCst);
+        UNIX_EPOCH + Duration::from_secs(seconds)
+    }
+
     /// Locks the trash of the file system.
     fn lock_trash(&self) -> std::sync::MutexGuard<'_, HashMap<PathBuf, FakeEntry>> {
         self.trash.lock().unwrap_or_else(|error| error.into_inner())
@@ -529,7 +562,7 @@ impl FakeFileSystem {
             FakeEntry {
                 kind: EntryKind::File,
                 content: written,
-                modified: entry.modified,
+                modified: self.stamp(),
             },
         );
         Ok(crate::port::CopyResult { bytes, checksum })
@@ -623,7 +656,7 @@ impl FileSystem for FakeFileSystem {
             FakeEntry {
                 kind: EntryKind::Symlink,
                 content: entry.content,
-                modified: entry.modified,
+                modified: self.stamp(),
             },
         );
         Ok(())

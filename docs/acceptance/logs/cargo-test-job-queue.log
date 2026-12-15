@@ -1,0 +1,44 @@
+$ cargo test -p phaircommander-ops --locked --test queued_job_is_editable --test running_job_can_be_paused_and_cancelled --test job_reports_progress_and_can_be_cancelled --test a_job_collects_its_errors --test failed_items_are_retried_on_their_own
+# measured on 16.12.2026 on the Linux machine of the developer
+
+     Running tests/a_job_collects_its_errors.rs (/tmp/target-central/debug/deps/a_job_collects_its_errors-5e7bf1d7523d5e15)
+
+running 2 tests
+test a_job_processes_every_entry_and_collects_every_failure ... ok
+test the_failures_of_the_job_are_readable_for_every_job ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running tests/failed_items_are_retried_on_their_own.rs (/tmp/target-central/debug/deps/failed_items_are_retried_on_their_own-c8dd1e230ad3eaa3)
+
+running 1 test
+test the_retry_runs_the_failed_items_only ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/job_reports_progress_and_can_be_cancelled.rs (/tmp/target-central/debug/deps/job_reports_progress_and_can_be_cancelled-d548287191a14602)
+
+running 2 tests
+test a_cancel_ends_the_job_and_keeps_what_was_written ... ok
+test a_running_job_reports_the_bytes_the_rate_and_the_estimate ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.65s
+
+     Running tests/queued_job_is_editable.rs (/tmp/target-central/debug/deps/queued_job_is_editable-6405574dda423ea3)
+
+running 5 tests
+test a_change_that_the_state_of_the_job_forbids_is_refused ... ok
+test a_change_to_a_job_that_does_not_exist_is_refused ... ok
+test a_queued_job_accepts_the_four_changes_and_the_job_works_with_them ... ok
+test the_change_of_the_priority_moves_the_job_in_the_queue ... ok
+test the_changed_job_writes_into_the_new_destination_with_the_new_policy_and_mode ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/running_job_can_be_paused_and_cancelled.rs (/tmp/target-central/debug/deps/running_job_can_be_paused_and_cancelled-792d07be3b570c7e)
+
+running 2 tests
+test a_cancel_ends_the_job_and_keeps_what_was_written ... ok
+test a_pause_stops_the_job_and_a_resume_continues_it ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.91s

@@ -134,6 +134,7 @@ mod tests {
     fn failed_snapshot() -> JobSnapshot {
         let long = PathBuf::from("/photos/ein-sehr-langer-ordner-der-nicht-mehr-passt");
         JobSnapshot {
+            policy: phaircommander_ops::edit::ConflictPolicy::Ask,
             id: JobId::new(7),
             kind: phaircommander_ops::job::JobKind::Copy {
                 source: PathBuf::from("/photos/a.txt"),

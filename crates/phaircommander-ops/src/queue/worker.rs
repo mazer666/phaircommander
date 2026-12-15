@@ -186,6 +186,11 @@ impl ProgressSink for QueueSink {
         record.job.progress.bytes_total = update.bytes_total;
         record.job.progress.current_item = update.current_item;
         record.job.progress.verification = update.verification;
+        // WHY: the cue of the job shows the rate and the estimate of the
+        //       rest (FR-24, FR-22g). A snapshot without them would show a
+        //       progress that never says how long the job will take.
+        record.job.progress.bytes_per_second = update.bytes_per_second;
+        record.job.progress.eta_seconds = update.eta_seconds;
         if update.state != JobState::Running {
             record.job.state = update.state;
         }

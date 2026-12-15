@@ -78,7 +78,7 @@ jobs:
         run: cargo clippy --workspace --all-targets --all-features -- -D warnings
 
       - name: Tests
-        run: cargo test --workspace --all-features
+        run: cargo test --locked --workspace --all-features
 
       - name: Crate-Grenzen prüfen
         run: ./scripts/check-crate-boundaries.sh
@@ -200,10 +200,10 @@ jobs:
         run: cargo clippy --workspace --all-targets --all-features -- -D warnings
 
       - name: Tests
-        run: cargo test --workspace --all-features
+        run: cargo test --locked --workspace --all-features
 
       - name: Release-Build
-        run: cargo build --workspace --release
+        run: cargo build --locked --workspace --release
 
       - name: cargo-deny installieren
         run: cargo install cargo-deny --version "$CARGO_DENY_VERSION" --locked
@@ -330,7 +330,7 @@ jobs:
           if [ -n "${{ matrix.crates }}" ]; then
             cargo check -p ${{ matrix.crates }} --target ${{ matrix.target }}
           else
-            cargo build --workspace --target ${{ matrix.target }}
+            cargo build --locked --workspace --target ${{ matrix.target }}
           fi
 
       - name: Ergebnis melden
@@ -453,7 +453,7 @@ jobs:
             "${extra_volume[@]}" \
             "${extra_env[@]}" \
             "${{ matrix.image }}" \
-            /cargo/bin/cargo build --workspace --release --target "${{ matrix.target }}"
+            /cargo/bin/cargo build --locked --workspace --release --target "${{ matrix.target }}"
 
       # Der Beweis, dass der Bau etwas erzeugt hat: die Datei ist eine
       # ELF-Datei des Zielsystems und haengt an der Laufzeitbibliothek des
@@ -517,7 +517,7 @@ jobs:
         #       option "--output-format" and refuses it. The benchmarks are
         #       therefore named one by one.
         run: >-
-          cargo bench -p phaircommander-integration-tests
+          cargo bench --locked -p phaircommander-integration-tests
           --bench directory_listing
           --bench interaction
           --bench copy_verification_read_volume
@@ -532,7 +532,7 @@ jobs:
         #       against the bandwidth of the medium, and it fails when the
         #       copy is slower than 80 % of it.
         run: >-
-          cargo bench -p phaircommander-desktop
+          cargo bench --locked -p phaircommander-desktop
           --bench sequential_copy
           -- --output-format bencher
 
@@ -542,7 +542,7 @@ jobs:
         #       checksum therefore has to be faster than the medium that
         #       carries the copy, and the benchmark fails when it is not.
         run: >-
-          cargo bench -p phaircommander-core
+          cargo bench --locked -p phaircommander-core
           --bench checksum_throughput
           -- --output-format bencher
 
@@ -555,7 +555,7 @@ jobs:
         #       carried reached 184 MB/s, and the threshold of 500 MB/s
         #       separates it from the fast path.
         run: >-
-          cargo bench -p phaircommander-archive
+          cargo bench --locked -p phaircommander-archive
           --bench checksum_throughput
           -- --output-format bencher
 
@@ -611,4 +611,4 @@ jobs:
           cargo +nightly fuzz run rename_rule -- -max_total_time=600
 
       - name: Tests ohne Cache
-        run: cargo test --workspace --all-features
+        run: cargo test --locked --workspace --all-features

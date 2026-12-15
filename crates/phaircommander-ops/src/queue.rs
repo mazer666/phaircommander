@@ -107,7 +107,10 @@ impl JobQueue {
     /// WHY: the number of workers is bounded, because a queue that starts one
     /// thread per job would flood the disk with seeks and would take the
     /// machine away from the program that shows the progress. A number of
-    /// zero means one worker.
+    /// zero means that the queue takes the jobs and leaves them in the state
+    /// queued: the buffer of the composition root before it starts its
+    /// workers — and the way a test holds a job in the state queued,
+    /// without racing a worker that would take it.
     ///
     /// EXAMPLE:
     /// ```no_run
@@ -128,7 +131,7 @@ impl JobQueue {
             wake: Condvar::new(),
         });
 
-        let count = workers.max(1);
+        let count = workers;
         let mut threads = Vec::with_capacity(count);
         for _ in 0..count {
             let inner = Arc::clone(&inner);
@@ -319,11 +322,15 @@ impl JobQueue {
                         });
                     }
                 },
-                Edit::ConflictPolicy(_) => {
-                    record
-                        .job
-                        .history
-                        .push(history("the conflict policy changed"));
+                Edit::ConflictPolicy(policy) => {
+                    // WHY: the policy is the rule of the job, and a job
+                    //       that was changed while it waited has to work
+                    //       with the new rule (FR-22i).
+                    record.job.policy = *policy;
+                    record.job.history.push(history(&format!(
+                        "the conflict policy changed to {}",
+                        policy.as_str()
+                    )));
                 }
                 Edit::VerificationMode(mode) => match &mut record.job.kind {
                     JobKind::Copy { mode: job_mode, .. } | JobKind::Move { mode: job_mode, .. } => {

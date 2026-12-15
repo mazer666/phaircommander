@@ -103,6 +103,11 @@ pub fn execute(
             let request = CopyRequest::new(source.clone(), destination.clone())
                 .with_mode(*mode)
                 .with_rules(job.rules)
+                // WHY: the policy of the job is the policy the job works
+                //       with. A job that was changed while it waited has to
+                //       copy with the new rule and not with the rule of the
+                //       moment it was created (FR-22i).
+                .with_policy(job.policy)
                 .with_restriction(job.restricted_items.clone());
             let outcome = execute_copy(fs, &request, context)?;
             Ok(JobResult {
@@ -119,6 +124,7 @@ pub fn execute(
         } => {
             let request = CopyRequest::new(source.clone(), destination.clone())
                 .with_mode(*mode)
+                .with_policy(job.policy)
                 .with_restriction(job.restricted_items.clone());
             let outcome = execute_copy(fs, &request, context)?;
             let mut errors = outcome.errors;

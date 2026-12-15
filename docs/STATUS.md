@@ -1,6 +1,6 @@
 # The state of the project
 
-**Last updated:** 15.12.2026 · **State on GitHub:** see `git log` — the last commit carries the measurement
+**Last updated:** 16.12.2026 · **State on GitHub:** see `git log` — the last commit carries the measurement
 
 This document is the **status board**. It says where the project stands, what is running and what
 comes next. The roadmap says *what* the milestones contain; this document says *how far* they are.
@@ -36,8 +36,8 @@ commit — with the commit hash in the headline.
 
 | What | Number |
 |---|---|
-| Tests | **1585 green, 0 red, 0 skipped** — measured on 15.12.2026 on the Linux machine of the developer |
-| Test binaries | 66 test binaries and 15 doctest collections |
+| Tests | **1599 green, 0 red, 0 skipped** — measured on 16.12.2026 on the Linux machine of the developer |
+| Test binaries | 71 test binaries and 15 doctest collections |
 | Gates that prove themselves | **60 runs of the negative test** — every one of them turns red on a broken state and green again after the repair. Last measured on 15.12.2026 after the new gate of the thresholds of the benchmarks and after the repair of the gate of the copy: **PASS**, 60 of 60. One run of the first attempt failed for a reason of the machine — the disk of the container was full — and not for a reason of the gate; the run was repeated on a disk with room and it was green |
 | The linter | `cargo clippy --workspace --all-targets --locked -- -D warnings` — **no warning** |
 | The formatting | `cargo fmt --all -- --check` — **without a deviation** |
@@ -232,6 +232,72 @@ and in the tests:
 107. **Two criteria of the synchronisation blamed a crate that has been implemented for a long time.** AC-M2-07 (FR-22e) and AC-M2-08 (FR-22f) read "NOT RUN — the synchronisation arrives in M1 and M2; `crates/phaircommander-ops` contains no implementation yet" — and the synchronisation is in the crate: the plan with the state of every file, the fingerprint of the plan and the approval of the user. The two integration tests exist now — `sync_mirror_plan_lists_the_deletion` and `synchronisation_produces_a_plan` — and the criteria stand on their result. The plan of the mode "sync-mirror" names the deletion of the file that exists only in the destination, and the file is still there while the plan is shown: the plan moves nothing, and the file is gone only after the user confirmed the plan. The plans of the other five modes hold no deletion entry — the mode "sync-mirror" is the only one that deletes.
 108. **Two criteria of the viewer blamed a crate that has been implemented for a long time.** AC-M1-31 (FR-51) and AC-M1-32 (FR-52) read "NOT RUN — the viewer arrives in M1; `crates/phaircommander-viewer` contains no implementation yet" — and the viewer is in the crate: the recognition of the character set with the byte order mark of UTF-8, UTF-16 in the little-endian order and UTF-16 in the big-endian order, and the hex dump with its three columns. The two integration tests exist now — `text_encoding_detection` and `hex_dump` — and the criteria stand on their result. The recognition errs on the side of the text: a file that carries null bytes in every second place is read as UTF-16 even when it is no text, and the test proves that rule as well. The dump of the sequence 0x00 0x01 0x41 0x42 0xff shows the offset, the bytes and the printable characters, and the letters "A" and "B" and a point for every other byte.
 109. **Four criteria of the archive blamed a crate that has been implemented for a long time.** AC-M1-37 (FR-65), AC-M1-38 (FR-66), AC-M1-39 (FR-67) and AC-M1-40 (FR-68) read "NOT RUN — the archive adapters arrive in M1; `crates/phaircommander-archive` holds only the hardened path resolution today" — and the crate holds the adapters, the extraction and the integrity check since a long time. The two integration tests exist now — `archive_is_a_virtual_directory` and `archive_formats` — and the criteria stand on their result: every format of the specification, ZIP, TAR, TAR.GZ, TAR.BZ2, TAR.XZ, TAR.ZST and 7z, is written, read again and the content of the entry compared with the content that was written; and the archive lists its entries without changing a single byte of the file on the disk. Two criteria of the four stay open, and they say why now: the entries of an archive have to be listed in the panel of the user and copied into the other panel — that is the application, and the application opens no window in this environment; and the encrypted containers of FR-68 are not implemented at all. The reason of the "NOT RUN" was wrong in every case, and a reason has to name what is missing.
+110. **The conflict policy of a job was lost when the job started.** The queue accepted a
+change of the policy of a queued job and wrote it into the history of the job — and
+nothing else. The field that the execution reads did not exist, so the copy of the job
+ran with the policy of the moment the job was created. A user who changed the policy of
+a job to "always overwrite" saw a job that skipped the file instead. The job carries
+the policy now, the snapshot shows it, and the execution works with it. The test
+`queued_job_is_editable` proves it: the job that was changed writes into the new
+destination and overwrites the file that was there, instead of leaving it alone.
+
+111. **The rate of a job never reached the interface.** The progress of a job has known
+the bytes per second and the estimate of the rest since FR-22g and FR-24 — the fields
+were in the structure of the progress. The sink of the queue did not write them into the
+snapshot: the interface read the bytes that were done and no rate. A user who waited for
+a copy of ten gigabytes saw a progress that never said how long the rest would take.
+The sink writes both values now, and the test
+`job_reports_progress_and_can_be_cancelled` proves that the rate is missing while the
+job has not run a second and that it appears with the estimate afterwards.
+
+112. **The file system of the memory could not tell a file that was written again from
+one that was not touched.** Every file of the fake file system carried the same time
+stamp, so a test could not prove that the retry of a job touched the failed files and
+nothing else — the criterion AC-M2-09 asks for exactly that proof, with the time stamps
+of the seven files that succeeded. Every copy of the fake file system now carries a time
+stamp of its own, and the files that the fake writes keep the time stamp they had. The
+test `failed_items_are_retried_on_their_own` proves that the seven files keep their
+time stamp through the retry and that the three failed files are in the target
+afterwards.
+
+113. **The queue of the jobs could not hold a job without a worker.** A queue started at
+least one worker, and the worker took the job that was submitted in the same instant.
+A test that wanted to change a queued job therefore raced a worker that took it away.
+A queue may be built without a worker now: it takes the jobs and leaves them in the
+state queued. That is the buffer of the composition root before it starts its workers,
+and it is the way the tests of the queue hold a job in the state queued.
+
+114. **Sixteen criteria stood on "NOT RUN" with a reason that was no longer true.**
+Twelve of them name a test that exists and is green: the five tests of the queue that
+were written for this round — `queued_job_is_editable`,
+`running_job_can_be_paused_and_cancelled`,
+`job_reports_progress_and_can_be_cancelled`, `a_job_collects_its_errors` and
+`failed_items_are_retried_on_their_own` — and seven that existed already and were never
+counted: `rename_conflict_jump`, `series_detects_season_and_episode`,
+`series_name_defaults_to_the_parent`, `series_zero_padding`,
+`rename_reports_forbidden_characters`, `the_filter_matches_without_a_dialog`,
+`the_filter_pattern_language`, `the_filter_can_be_limited_to_a_kind`,
+`the_filter_searches_deeper` and `the_filter_survives_a_directory_change`. Four of the
+sixteen stand on a measured half, because their manual part needs a machine with a
+display. The reasons of the other forty-four criteria of the "NOT RUN" block said that
+the implementation arrives in M1 and that the crate holds no implementation yet — and
+both were wrong. Every one of them names now what is missing: the test that was never
+written, the section of the configuration that does not exist, or the machine with the
+screen.
+
+115. **The pipeline built without the lock of the versions.** The lock file of the
+workspace is committed, but no call of the pipeline passed the flag --locked, so a
+dependency could have been resolved anew in a job without anyone noticing. Every build,
+every test run and every measurement of the pipeline carries the flag now, and the
+criterion AC-M0-13 (NFR-21) can stand on the run of the pipeline.
+
+116. **The wording of AC-M0-10 contradicts the decision about MPL.** The criterion
+expects the licence check to refuse MPL; the configuration of `deny.toml` allows
+MPL-2.0 on purpose, because MPL is a weak copyleft that obliges only the files of the
+dependency itself. The check of the licences runs in the pipeline and is green, and the
+dependency tree carries no copyleft — but the wording of the criterion has to be brought
+into line with the decision before it can stand on a result.
+
 ## 6. The rules that follow from this milestone
 
 These rules came out of the errors. They stand here, because the next time they are just as easy to
