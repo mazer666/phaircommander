@@ -232,9 +232,11 @@ reports the success.
   Apple, a shared library of Android needs the NDK of Google, and neither is in a container of
   Linux. The cross build therefore checks and does not link, and the pipeline says so in the
   comment of the step. The SDK and the NDK come with the milestones M4 and M5.
-- **The container of NetBSD is still red.** The link line of `sevenz-rust2` asks for the library
-  `libexecinfo`, and the library belongs to the container and not to the code of the project. The
-  row of the matrix stays a red gate and is documented in the workflow and in the roadmap.
+- **The container of NetBSD is green since the 15th of December 2026.** The link line of
+  `sevenz-rust2` asked for the library `libexecinfo`, and the container carried only the linker
+  symlink of it — the file the symlink points to was not copied into the image. The script
+  `scripts/prepare-netbsd-sysroot.sh` takes the library from the base set of NetBSD and gives it
+  to the container, and the row of the matrix is green.
 - **The numbers of the performance goals are the numbers of this machine.** The listing of a
   hundred thousand files took 74.5 ms and the deletion of twenty thousand files took 355.8 ms on
   the Linux machine of the developer (`docs/acceptance/logs/bench-bulk-operations.log`). The runner

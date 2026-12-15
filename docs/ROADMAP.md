@@ -196,7 +196,7 @@ hardcoded and in which a new language needs a single file.
 | The twelve common rules R-01 to R-22 | all gates | **fulfilled** — 1277 tests, 38 gates |
 | The Windows port with the `longPathAware` manifest and the plain-language message on the path length | `apps/`, `docs/` | **fulfilled** — the first Windows build is the proof |
 | The Linux port with the Wayland path and the fallback to X11 | `apps/` | **fulfilled** — winit decides, the decision is visible and tested |
-| The FreeBSD and NetBSD builds | The CI matrix | **partially** — the job of its own with the cross toolchain stands; the container for FreeBSD builds the project, the one for NetBSD misses the library `libexecinfo` that the link line of `sevenz-rust2` asks for |
+| The FreeBSD and NetBSD builds | The CI matrix | **fulfilled** — the job of its own with the cross toolchain builds the project for both systems. The container for NetBSD carried only the linker symlink of the library `libexecinfo`, and the script `scripts/prepare-netbsd-sysroot.sh` gives it the library from the base set of NetBSD (15.12.2026). The manual test protocol on the machines themselves stays open. |
 | The packaging for the three platforms | `docs/guides/` | **fulfilled** — MSIX, portable, Flatpak, AppImage, deb/rpm/PKGBUILD/APKBUILD, Ports and pkgsrc |
 | The manual test protocol for the platform-specific behaviour | `docs/acceptance/` | **open** — needs a Windows and a BSD machine |
 | The first real Windows build, the release signing and the notarisation | `docs/acceptance/M3-ACCEPTANCE.md` | **open** — the certificates come from the owner |

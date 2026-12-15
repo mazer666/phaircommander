@@ -43,6 +43,7 @@ commit — with the commit hash in the headline.
 | The formatting | `cargo fmt --all -- --check` — **without a deviation** |
 | The licences | `cargo deny check` — advisories, bans, licences, sources: **ok** |
 | The consistency gates | **19 in the collection** of `scripts/check-consistency.sh`, all green — and they run in **every** job of the matrix, not only in the one that checks the quality |
+| The pipeline | **12 of 12 jobs green** on the commit `1b13ced` (15.12.2026) — Linux, macOS, Windows, FreeBSD, **NetBSD**, Android, iOS, the three cross builds, the performance and the night run. The build for NetBSD was red for a week and is green since the 15th of December |
 | The language catalogues | 3 languages, 158 keys, the same set of keys |
 
 ## 4. The decisions of the owner
