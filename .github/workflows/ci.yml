@@ -546,6 +546,19 @@ jobs:
           --bench checksum_throughput
           -- --output-format bencher
 
+      - name: Messungen der Pruefsumme des Archives
+        # WHY: the integrity check of an archive (FR-71) reads every entry
+        #       and computes its checksum. The checksum of the archive
+        #       adapter carries its own implementation — a crate below
+        #       crates/ may not depend on a sibling crate — and it holds a
+        #       threshold of its own: the bitwise algorithm that the crate
+        #       carried reached 184 MB/s, and the threshold of 500 MB/s
+        #       separates it from the fast path.
+        run: >-
+          cargo bench -p phaircommander-archive
+          --bench checksum_throughput
+          -- --output-format bencher
+
       - name: Ergebnisse ausgeben
         run: |
           echo "Die Zielwerte der Spezifikation stehen in docs/REQUIREMENTS.md"

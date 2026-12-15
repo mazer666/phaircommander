@@ -3419,6 +3419,7 @@ version = "0.1.0"
 dependencies = [
  "bitflags 2.13.2",
  "bzip2",
+ "criterion",
  "flate2",
  "lzma-rust2",
  "rustix 1.1.6",

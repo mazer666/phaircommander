@@ -14,6 +14,15 @@ The milestone column follows the roadmap of the binding specification,
 
 ### Added
 
+- **The benchmark of the throughput of the checksum of the archive** in
+  `crates/phaircommander-archive/benches/checksum_throughput.rs` — it measures the checksum
+  of the archive adapter and fails when it is slower than 500 MB/s. The benchmark measures the
+  plain algorithm in the same run and asserts that the plain algorithm stays *below* the
+  threshold, so that the threshold is a gate and not a number (FR-71, AC-M2-16).
+- **The test of the integrity check of an archive** in
+  `crates/phaircommander-archive/tests/archive_integrity.rs` — it writes an archive, checks
+  it, damages one entry and checks it again. The intact archive reports nothing, and the
+  damaged one names the entry that differs (FR-71, AC-M2-16).
 - **The benchmark of the throughput of the copy** in
   `apps/phaircommander-desktop/benches/sequential_copy.rs` — it measures the copy of the
   product against the reading and the writing of the same volume on the same medium, and it
@@ -24,7 +33,7 @@ The milestone column follows the roadmap of the binding specification,
 - **The gate of the thresholds of the benchmarks** in
   `scripts/check-benchmark-thresholds.py` — every benchmark of the project names a threshold
   and checks the measurement against it. A benchmark that only prints a number holds no
-  gate, and nothing proved that the six benchmarks of the project held one.
+  gate, and nothing proved that the benchmarks of the project held one.
 - **The release plan** in [`docs/ROADMAP.md`](docs/ROADMAP.md) — the schedule that
   triggers the shipping of the binaries:
   - The releases **Alpha 1** (0.1.0-alpha.1) through **Release 1.0** (1.0.0), each with the
@@ -83,6 +92,12 @@ The milestone column follows the roadmap of the binding specification,
 
 ### Fixed
 
+- **The checksum of the archive is eleven times faster.** The archive crate carries its own
+  CRC-32 — a crate below `crates/` may not depend on a sibling crate — and that
+  implementation was the bitwise one: eight shifts per byte and 184 MB/s. It sits in the hot
+  path of the integrity check of FR-71, which computes the checksum of every entry it reads.
+  The checksum consumes sixteen bytes at a time now and reaches 2 108 MB/s. The value of the
+  checksum is unchanged: the test vector `123456789` is still `0xCBF43926`.
 - **The build for NetBSD links again.** The sysroot of the cross container carried only the linker
   symlink of the library `libexecinfo`, not the library itself, and the shared object that the C
   library of `sevenz-rust2` builds is linked against it. The script

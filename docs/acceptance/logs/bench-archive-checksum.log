@@ -1,0 +1,20 @@
+start 2026-12-15T14:05:00Z
+tree: commit (working tree of the round), machine: Linux x86_64, filesystem: overlay
+command: cargo bench -p phaircommander-archive --bench checksum_throughput -- --warm-up-time 1 --measurement-time 2
+
+--- the run before the repair (the bitwise algorithm of the crate) -------------------------
+checksum/crc32_64_mib   time:   [358.43 ms 366.21 ms 375.69 ms]
+checksum of 67108864 bytes in 363.864902ms => 184433463 bytes per second (threshold 500000000, value 673b234b)
+the threshold of the benchmark was not reached: the benchmark ended with the failure
+"the checksum reached 184433463 bytes per second, the threshold is 500000000"
+
+--- the run after the repair (sixteen bytes at a time) ------------------------------------
+checksum/crc32_64_mib   time:   [32.495 ms 34.143 ms 35.532 ms]
+                        change: [-3.0431% +0.9359% +5.3539%] (p = 0.69 > 0.05)
+                        No change in performance detected.
+checksum of 67108864 bytes in 31.829247ms => 2108402501 bytes per second (threshold 500000000, value 673b234b)
+the plain algorithm checksums 67108864 bytes in 371.142821ms => 180816818 bytes per second (value 673b234b)
+
+factor: 2108402501 / 184433463 = 11.43
+the checksum of the test vector "123456789" is 0xcbf43926 before and after the repair
+the plain algorithm stays below the threshold of 500000000 — the threshold has teeth

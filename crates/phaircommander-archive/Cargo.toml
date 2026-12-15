@@ -49,5 +49,22 @@ lzma-rust2 = { workspace = true }
 zstd = { workspace = true }
 thiserror = { workspace = true }
 
+[dev-dependencies]
+# The benchmark of the throughput of the checksum of the archive (FR-71).
+# It needs the criterion and the checksum of this crate, and both live here.
+criterion = { workspace = true }
+# The container crate itself, for the test of the integrity check. The test
+# writes an archive with the method "stored" — without a compression — so
+# that the content of the entry lies in the file as it is and the test can
+# damage exactly this byte. The adapter of the project writes the archive
+# with a compression, and the damage of the file would fall into the
+# compressed stream and not into the content.
+zip = { workspace = true }
+
+[[bench]]
+name = "checksum_throughput"
+path = "benches/checksum_throughput.rs"
+harness = false
+
 [lints]
 workspace = true

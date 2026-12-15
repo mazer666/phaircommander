@@ -150,12 +150,12 @@ adapts itself to the context. The languages follow in **M2b**.
 | The retry of the failed entries only | `phaircommander-ops` | **fulfilled** |
 | The comparison of directories by content, date and size | `phaircommander-ops` | **fulfilled** |
 | The undo, with the visible limitation | `phaircommander-ops` | **fulfilled** |
-| The check of the archive without unpacking it | `phaircommander-archive` | **fulfilled** |
+| The check of the archive without unpacking it | `phaircommander-archive` | **fulfilled** — the check computes the checksum of every entry it reads, and the checksum of the archive crate consumes sixteen bytes at a time (2 108 MB/s) |
 | The interface profiles `clean` and `full` are effective, not only described | `config/profiles/` | **fulfilled** |
 | Every action switchable on its own: `visible`, `palette`, `hidden` | `phaircommander-ui` | **fulfilled** |
 | A profile contains nothing but decisions of the surface | `scripts/check-interface-profiles.py` | **fulfilled** |
 | The about dialog names the number of the formats that are really supported | `phaircommander-viewer` | open |
-| The performance goals NFR-01 to NFR-08 are measured | `benches/`, `docs/acceptance/logs/` | open |
+| The performance goals NFR-01 to NFR-08 are measured | `benches/`, `docs/acceptance/logs/` | open — NFR-01, NFR-02, NFR-03, NFR-06 and NFR-08 stand on a measured number of 15.12.2026; NFR-04, NFR-05 and NFR-07 need a macOS machine with the running application or a search over 100,000 files |
 
 ## M2b — Internationalisation
 

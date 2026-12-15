@@ -1,39 +1,444 @@
-$ ./scripts/check-gates-negative.sh
 ==============================================================
-PhairCommander - negative test of the QA gates
+PhairCommander — negative test of the QA gates
 ==============================================================
-The gates of the run, in the order of the script:
-Gate 1 — telemetry: scripts/check-no-telemetry.sh
-Gate 2 — file size: scripts/check-file-size.sh
-Gate 3 — link check: scripts/check-docs-links.py
-Gate 4 — crate boundaries: scripts/check-crate-boundaries.sh
-Gate 5 — requirement identifiers: scripts/check-requirement-ids.py
-Gate 6 — acceptance identifiers: scripts/check-acceptance-ids.py
-Gate 7 — action identifiers: scripts/check-action-ids.py
-Gate 8 — configuration schema: scripts/check-config-schema.py
-Gate 9 — keymap consistency: scripts/check-keymap-consistency.py
-Gate 10 — interface profiles: scripts/check-interface-profiles.py
-Gate 11 — formatting: cargo fmt --all --check
-Gate 12 — static analysis: cargo clippy --all-targets -- -D warnings
-Gate 13 — tests: cargo test --workspace
-Gate 14 — licence: cargo deny check
-Gate 15 — advisories: cargo audit
-Gate 16 — localisation: scripts/check-i18n-keys.py
-Gate 17 — hardcoded texts: scripts/check-i18n-hardcoded.py
-Gate 18 — the language of the documentation: scripts/check-docs-language.py
-Gate 19 — the commands of the surface: scripts/check-commands.py
-Gate 20 — the functions that nobody calls: scripts/check-dead-code.py
-Gate 21 — the licence of the project: scripts/check-licence.py
-Gate 22 — the pipeline of the project: scripts/check-workflow.py
-Gate 23 — the table of the acceptance: scripts/check-acceptance-ids.py
-Gate 24 — the headers of the modules: scripts/check-module-headers.py
-Gate 25 — the architecture document: scripts/check-architecture-diagram.py
-Gate 26 — the thresholds of the benchmarks: scripts/check-benchmark-thresholds.py
+repository : /workspace/phaircommander
+scratch    : /tmp/phaircommander-gate-test-gMOXZU
+cargo home : /tmp/cargo-central
+target dir : /tmp/phaircommander-gate-test-gMOXZU/target
 
-Every gate was run twice: once on a broken state, where it has to turn red,
-and once on the repaired state, where it has to turn green again.
+==============================================================
+Gate 1 — telemetry: scripts/check-no-telemetry.sh
+==============================================================
+1.1 negative run (a dependency of the forbidden category is simulated
+    by pointing the list of the script at a crate that IS in the tree):
+VIOLATION  ./Cargo.toml  references the forbidden crate 'egui'
+VIOLATION  ./Cargo.toml  references the forbidden crate 'zip'
+VIOLATION  ./apps/phaircommander-desktop/Cargo.toml  references the forbidden crate 'egui'
+VIOLATION  ./crates/phaircommander-archive/Cargo.toml  references the forbidden crate 'zip'
+VIOLATION  ./crates/phaircommander-ui/Cargo.toml  references the forbidden crate 'egui'
+Violations            : 5
+RESULT: FAIL — a dependency of the telemetry category is referenced.
+  expected exit code 1, got 1 — the gate is red on a violating dependency
+  RESULT: PASS — the gate is effective
+
+1.2 positive run (the repository as it is):
+Violations            : 0
+RESULT: PASS — no dependency of the telemetry or analytics category is referenced.
+  expected exit code 0, got 0 — the gate is green on the repository
+  RESULT: PASS — the gate is effective
+
+==============================================================
+Gate 2 — file size: scripts/check-file-size.sh
+==============================================================
+2.1 negative run (a source file with 901 lines, above the hard limit of 900):
+MAX   901 lines  ./crates/demo/src/huge.rs
+Maximum violations    : 1
+RESULT: FAIL — a source file exceeds the hard limit of 900 lines. Split it.
+  expected exit code 1, got 1 — the gate is red above the hard limit
+  RESULT: PASS — the gate is effective
+
+2.2 positive run with a warning (a source file with 601 lines, above the target value of 600):
+OVER  601 lines  ./crates/demo/src/over.rs
+Target-value warnings : 1
+RESULT: PASS with warnings — 1 file(s) exceed the target value of 600 lines.
+  expected exit code 0, got 0 — the gate reports the target value as a warning and stays green
+  RESULT: PASS — the gate is effective
+
+2.3 positive run (the same file with 100 lines, below the target value of 600):
+Target-value warnings : 0
+Maximum violations    : 0
+RESULT: PASS — every source file stays at or below the target value of 600 lines.
+  expected exit code 0, got 0 — the gate is green below the target value
+  RESULT: PASS — the gate is effective
+
+==============================================================
+Gate 3 — link check: scripts/check-docs-links.py
+==============================================================
+3.1 negative run (a document with a link to a file that does not exist):
+docs/broken.md:3  does-not-exist.md  BROKEN  (create the file or fix the link)
+Broken links           : 1
+RESULT: FAIL — a dead link is a documentation defect.
+  expected exit code 1, got 1 — the gate is red on a dead link
+  RESULT: PASS — the gate is effective
+
+3.2 positive run (the same document with a link to a file that exists):
+Broken links           : 0
+RESULT: PASS — every repository link resolves.
+  expected exit code 0, got 0 — the gate is green on a live link
+  RESULT: PASS — the gate is effective
+
+==============================================================
+Gate 4 — crate boundaries: scripts/check-crate-boundaries.sh
+==============================================================
+4.1 negative run (a crate below crates/ gets a dependency on a sibling):
+18 path dependencies checked, 1 violations
+  expected exit code 1, got 1 — the gate is red on a dependency between two crates of the same level
+  RESULT: PASS — the gate is effective
+
+4.2 positive run (the dependency is removed again):
+18 path dependencies checked, 0 violations
+  expected exit code 0, got 0 — the gate is green again
+  RESULT: PASS — the gate is effective
+
+==============================================================
+Gate 5 — requirement identifiers: scripts/check-requirement-ids.py
+==============================================================
+5.1 negative run (a requirement of the catalogue is removed):
+        FR-22c is in the specification but not in the catalogue
+        FR-22c is in the specification but not in the catalogue
+RESULT: FAIL — 2 of 7 checks failed
+  expected exit code 1, got 1 — the gate is red when a requirement is missing
+  RESULT: PASS — the gate is effective
+
+5.2 negative run (a requirement of the catalogue is written twice):
+        duplicate id FR-22c on lines 64 and 256
+RESULT: FAIL — 1 of 7 checks failed
+  expected exit code 1, got 1 — the gate is red when a requirement is written twice
+  RESULT: PASS — the gate is effective
+
+5.3 positive run (the catalogue of the repository):
+RESULT: PASS — 7 of 7 checks passed
+  expected exit code 0, got 0 — the gate is green on the catalogue of the repository
+  RESULT: PASS — the gate is effective
+
+==============================================================
+Gate 6 — acceptance identifiers: scripts/check-acceptance-ids.py
+==============================================================
+6.1 negative run (the acceptance criterion of a requirement is removed):
+        FR-22c (M1) has no acceptance criterion
+        FR-22c names the criterion AC-M1-10 in the catalogue, but the acceptance document holds no criterion
+RESULT: FAIL — 3 of 7 checks failed
+  expected exit code 1, got 1 — the gate is red when a criterion is missing
+  RESULT: PASS — the gate is effective
+
+6.2 negative run (a criterion references a requirement that does not exist):
+        line 33: AC-M0-02 references FR-99, which is not in the catalogue
+RESULT: FAIL — 3 of 7 checks failed
+  expected exit code 1, got 1 — the gate is red on a criterion that points at nothing
+  RESULT: PASS — the gate is effective
+
+6.3 positive run (the acceptance document of the repository):
+RESULT: PASS — 7 of 7 checks passed
+  expected exit code 0, got 0 — the gate is green on the acceptance document of the repository
+  RESULT: PASS — the gate is effective
+
+==============================================================
+Gate 7 — action identifiers: scripts/check-action-ids.py
+==============================================================
+7.1 negative run (the binding of an action is removed from a context):
+        input.keyboard: the action panel.copy is missing
+        the action panel.copy occurs 2 times, expected 3
+        input.keyboard: panel.copy is bound to 'None', the specification names 'F5'
+        keymap: the override of 'panel.copy' names an unknown action
+RESULT: FAIL — 4 of 10 checks failed
+  expected exit code 1, got 1 — the gate is red when an action has no binding
+  RESULT: PASS — the gate is effective
+
+7.2 negative run (an action is bound to two keys in the same context):
+keymap    : /tmp/phaircommander-gate-test-gMOXZU/keymap-conflict.toml
+RESULT: FAIL — 2 of 10 checks failed
+  expected exit code 1, got 1 — the gate is red when a key is bound to two actions
+  RESULT: PASS — the gate is effective
+
+7.3 positive run (the keymap of the repository):
+RESULT: PASS — 10 of 10 checks passed
+  expected exit code 0, got 0 — the gate is green on the keymap of the repository
+  RESULT: PASS — the gate is effective
+
+
+==============================================================
+Gate 8 — configuration schema: scripts/check-config-schema.py
+==============================================================
+8.1 negative run (the default of the conflict policy is changed):
+  expected exit code 1, got 1 — the gate is red when a default value is changed
+  RESULT: PASS — the gate is effective
+
+8.2 negative run (a key of the configuration file loses its comment):
+  expected exit code 1, got 1 — the gate is red when a key has no comment
+  RESULT: PASS — the gate is effective
+
+8.3 positive run (the configuration of the repository):
+RESULT: PASS — 7 of 7 checks passed
+  expected exit code 0, got 0 — the gate is green on the configuration of the repository
+  RESULT: PASS — the gate is effective
+
+==============================================================
+Gate 9 — keymap consistency: scripts/check-keymap-consistency.py
+==============================================================
+9.1 negative run (the binding of the copy action does not match the key table of the specification):
+  F5             panel.copy                 F9               DEVIATION
+  keyboard / pointer / touch / dpad / controller : DEVIATION
+RESULT: FAIL — the three descriptions do not agree.
+  expected exit code 1, got 1 — the gate is red when a binding differs from the specification
+  RESULT: PASS — the gate is effective
+
+9.2 positive run (the keymap of the repository):
+RESULT: PASS — specification, catalogue and reference agree.
+  expected exit code 0, got 0 — the gate is green on the keymap of the repository
+  RESULT: PASS — the gate is effective
+
+9.3 negative run (the defaults of the code do not match the file):
+  keyboard / pointer / touch / dpad / controller : DEVIATION
+  - the defaults of the code do not match the file: FEHLER: /tmp/phaircommander-gate-test-gMOXZU/keymap/crates/phaircommander-ui/src/keymap_view/defaults.rs ist nicht auf dem Stand der Konfigurationsdatei. Bitte scripts/generate-keymap-defaults.py laufen lassen.
+RESULT: FAIL — the three descriptions do not agree.
+  expected exit code 1, got 1 — the gate is red when the defaults of the code do not match the file
+  RESULT: PASS — the gate is effective
+
+9.4 positive run (the defaults of the repository):
+RESULT: PASS — specification, catalogue and reference agree.
+  expected exit code 0, got 0 — the gate is green with the defaults of the repository
+  RESULT: PASS — the gate is effective
+
+==============================================================
+Gate 10 — interface profiles: scripts/check-interface-profiles.py
+==============================================================
+10.1 negative run (the clean profile shows the toolbar):
+ValueError: '/tmp/phaircommander-gate-test-gMOXZU/profiles-copy/clean.toml' is not in the subpath of '/run/csi/mount-root/nas/eab0d61a99b6696edb3d2aff87b585e8/phaircommander' OR one path is relative and the other is absolute.
+  expected exit code 1, got 1 — the gate is red when a profile does not hold the values of its name
+  RESULT: PASS — the gate is effective
+
+10.2 positive run (the profiles of the repository):
+RESULT: PASS — 4 of 4 checks passed
+  expected exit code 0, got 0 — the gate is green on the profiles of the repository
+  RESULT: PASS — the gate is effective
+
+==============================================================
+Gate 11 — formatting: cargo fmt --all --check
+==============================================================
+11.1 negative run (one source file is not formatted):
+Diff in /tmp/phaircommander-gate-test-gMOXZU/repo/crates/phaircommander-core/src/checksum.rs:430:
+  expected exit code 1, got 1 — the gate is red on a source file that is not formatted
+  RESULT: PASS — the gate is effective
+
+11.2 positive run (the file is formatted again):
+  expected exit code 0, got 0 — the gate is green again
+  RESULT: PASS — the gate is effective
+
+==============================================================
+Gate 12 — static analysis: cargo clippy --all-targets -- -D warnings
+==============================================================
+12.1 negative run (one source file carries a lint of clippy):
+error: length comparison to zero
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#len_zero
+    = help: to override `-D warnings` add `#[allow(clippy::len_zero)]`
+error: could not compile `phaircommander-core` (lib) due to 1 previous error
+  expected exit code nonzero, got 101 — the gate is red on a lint of clippy
+  RESULT: PASS — the gate is effective
+
+12.2 positive run (the lint is removed again):
+  expected exit code 0, got 0 — the gate is green again
+  RESULT: PASS — the gate is effective
+
+==============================================================
+Gate 13 — tests: cargo test --workspace
+==============================================================
+13.1 negative run (one test expects a value that is wrong):
+error: this file contains an unclosed delimiter
+ 40 |     assert_eq!(1, 2, "the QA gate probe fails on purpose"); {
+error: could not compile `phaircommander-integration-tests` (test "config_defaults") due to 1 previous error
+  expected exit code nonzero, got 101 — the gate is red when a test fails
+  RESULT: PASS — the gate is effective
+
+13.2 positive run (the test is repaired):
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+  expected exit code 0, got 0 — the gate is green again
+  RESULT: PASS — the gate is effective
+
+==============================================================
+Gate 14 — licence: cargo deny check
+==============================================================
+14.1 negative run (a copyleft dependency enters the dependency graph):
+error[rejected]: failed to satisfy license requirements
+5 │ license = "GPL-3.0-only"
+  │            rejected: license is not explicitly allowed
+licenses FAILED
+  expected exit code nonzero, got 4 — the gate is red on a copyleft dependency
+  RESULT: PASS — the gate is effective
+
+14.2 positive run (the copyleft dependency is removed again):
+licenses ok
+  expected exit code 0, got 0 — the gate is green again
+  RESULT: PASS — the gate is effective
+
+==============================================================
+Gate 15 — advisories: cargo audit
+==============================================================
+15.1 positive run (the dependency graph of the repository):
+    Scanning Cargo.lock for vulnerabilities (594 crate dependencies)
+  expected exit code 0, got 0 — the gate is green on the dependency graph of the repository
+  RESULT: PASS — the gate is effective
+
+==============================================================
+Gate 16 — localisation: scripts/check-i18n-keys.py
+==============================================================
+16.1 negative run (a key is missing in the French catalogue):
+            fr: 166 keys
+DIFF  fr: the key 'panel-column-name' is missing
+RESULT: FAIL — 1 of 3 locales differ
+  expected exit code nonzero, got 1 — the gate is red on a missing translation
+  RESULT: PASS — the gate is effective
+
+16.2 positive run (the catalogues are complete again):
+RESULT: PASS — 3 locales hold the same 167 keys
+  expected exit code 0, got 0 — the gate is green again
+  RESULT: PASS — the gate is effective
+
+==============================================================
+Gate 17 — hardcoded texts: scripts/check-i18n-hardcoded.py
+==============================================================
+17.1 negative run (a text is written down in the source):
+Visible texts in the code : 1
+RESULT: FAIL — the interface carries texts that are written down in
+  expected exit code nonzero, got 1 — the gate is red on a text that is written down in the source
+  RESULT: PASS — the gate is effective
+
+17.2 positive run (the text is removed again):
+Visible texts in the code : 0
+RESULT: PASS — the interface layer holds no text of its own.
+  expected exit code 0, got 0 — the gate is green again
+  RESULT: PASS — the gate is effective
+
+==============================================================
+Gate 18 — the language of the documentation: scripts/check-docs-language.py
+==============================================================
+18.1 negative run (a document of the project carries German text):
+Files with German text   : 1
+RESULT: FAIL — the documentation of the project is English. The exceptions are the user guide, the glossary and the archive of the handovers of 2026.
+  expected exit code nonzero, got 1 — the gate is red on a German text in the documentation
+  RESULT: PASS — the gate is effective
+
+18.2 positive run (the German text is removed again):
+Files with German text   : 0
+RESULT: PASS — the documentation of the project is English.
+  expected exit code 0, got 0 — the gate is green again
+  RESULT: PASS — the gate is effective
+
+==============================================================
+Gate 19 — the commands of the surface: scripts/check-commands.py
+==============================================================
+19.1 negative run (a command is produced and never carried out):
+Traceback (most recent call last):
+  File "<stdin>", line 22, in <module>
+AssertionError
+  FEHLER: the command Sync is produced and never carried out — the user presses a key and nothing happens
+  FEHLER: the command Undo is produced and never carried out — the user presses a key and nothing happens
+  FEHLER: the command Deferred is produced and never carried out — the user presses a key and nothing happens
+RESULT: FAIL — a command of the surface leads nowhere.
+  expected exit code 1, got 1 — the gate is red when a command leads nowhere
+  RESULT: PASS — the gate is effective
+
+19.2 positive run (the command is carried out again):
+RESULT: PASS — every command of the surface leads somewhere.
+  expected exit code 0, got 0 — the gate is green again
+  RESULT: PASS — the gate is effective
+
+Gate 20 — the functions that nobody calls: scripts/check-dead-code.py
+==============================================================
+20.1 negative run (a function is called nowhere):
+  FRAGE: the function `close_viewer` is defined in crates/phaircommander-ui/src/surface.rs and is called nowhere in the workspace
+RESULT: FAIL — a function of the workspace is called nowhere.
+  expected exit code 1, got 1 — the gate is red when a function is called nowhere
+  RESULT: PASS — the gate is effective
+
+20.2 positive run (the function is called again):
+RESULT: PASS — every function of the workspace is called somewhere.
+  expected exit code 0, got 0 — the gate is green again
+  RESULT: PASS — the gate is effective
+
+Gate 21 — the licence of the project: scripts/check-licence.py
+==============================================================
+21.1 negative run (a manifest names another licence):
+  FEHLER: Cargo.toml: the licence is 'MIT OR Apache-2.0' and ADR-0007 decides 'AGPL-3.0-or-later'
+RESULT: FAIL — the licence of the project is not the one that ADR-0007 decides.
+  expected exit code 1, got 1 — the gate is red when a manifest names another licence
+  RESULT: PASS — the gate is effective
+
+21.2 positive run (the manifest names the licence of the ADR again):
+RESULT: PASS — the licence of the project is the one of ADR-0007.
+  expected exit code 0, got 0 — the gate is green again
+  RESULT: PASS — the gate is effective
+
+Gate 22 — the pipeline of the project: scripts/check-workflow.py
+==============================================================
+22.1 negative run (the schedule stands in the job instead of the file):
+  FEHLER: Zeile 573: der Job 'nightly' hat den Schlüssel 'schedule', den GitHub im Job nicht kennt — die ganze Datei wird abgelehnt
+RESULT: FAIL — the pipeline file carries a defect: one that GitHub rejects, or one that lets a job run in a shell it was not written for.
+  expected exit code 1, got 1 — the gate is red when the pipeline carries a defect that GitHub rejects
+  RESULT: PASS — the gate is effective
+
+22.2 positive run (the schedule stands next to the trigger again):
+RESULT: PASS — the pipeline file is one that GitHub accepts, and every job names the shell of its steps.
+  expected exit code 0, got 0 — the gate is green again
+  RESULT: PASS — the gate is effective
+
+22.3 negative run (the job does not name its shell):
+  FEHLER: Zeile 152: der Job 'desktop' nennt die Shell nicht (defaults.run.shell) — auf Windows ist die Standard-Shell PowerShell, und die Schritte des Jobs laufen dann nicht so, wie sie geschrieben sind
+RESULT: FAIL — the pipeline file carries a defect: one that GitHub rejects, or one that lets a job run in a shell it was not written for.
+  expected exit code 1, got 1 — the gate is red when a job does not name its shell
+  RESULT: PASS — the gate is effective
+
+22.4 positive run (the job names its shell again):
+RESULT: PASS — the pipeline file is one that GitHub accepts, and every job names the shell of its steps.
+  expected exit code 0, got 0 — the gate is green again
+  RESULT: PASS — the gate is effective
+
+Gate 23 — the table of the acceptance: scripts/check-acceptance-ids.py
+==============================================================
+23.1 negative run (a row of the table loses a column):
+FAIL  the acceptance identifiers are unique and gapless
+FAIL  every row that names a criterion has the six columns of the table
+        line 155: the criterion AC-M2-46 has 5 columns and not the six of the table — the gate cannot judge a row it cannot read
+FAIL  every requirement of M0, M1 and M2 has a criterion
+FAIL  the catalogue and the acceptance document name each other
+RESULT: FAIL — 4 of 7 checks failed
+  expected exit code 1, got 1 — the gate is red when a row of the table cannot be read
+  RESULT: PASS — the gate is effective
+
+23.2 positive run (the row carries its six columns again):
+RESULT: PASS — 7 of 7 checks passed
+  expected exit code 0, got 0 — the gate is green again
+  RESULT: PASS — the gate is effective
+
+Gate 24 — the headers of the modules: scripts/check-module-headers.py
+==============================================================
+24.1 negative run (a module loses the line that names what it owns):
+  FEHLER: crates/phaircommander-core/src/error.rs: the header does not name WHAT:
+RESULT: FAIL — a module does not name what it owns, why it exists and where its boundary lies.
+  expected exit code 1, got 1 — the gate is red when a module does not name what it owns
+  RESULT: PASS — the gate is effective
+
+24.2 positive run (the module names what it owns again):
+RESULT: PASS — every module names what it owns, why it exists and where its boundary lies.
+  expected exit code 0, got 0 — the gate is green again
+  RESULT: PASS — the gate is effective
+
+Gate 25 — the architecture document: scripts/check-architecture-diagram.py
+==============================================================
+25.1 negative run (a relation of the manifests stands in no row of the table):
+  FEHLER: the relation phaircommander-platform -> phaircommander-core of the manifests stands in no row of the module table
+RESULT: FAIL — the document does not describe the workspace.
+  expected exit code 1, got 1 — the gate is red when a relation of the manifests stands in no row
+  RESULT: PASS — the gate is effective
+
+25.2 positive run (the row names the relation again):
+RESULT: PASS — the document names every package of the workspace and every relation of the manifests.
+  expected exit code 0, got 0 — the gate is green again
+  RESULT: PASS — the gate is effective
+
+==============================================================
+Gate 26 — the thresholds of the benchmarks: scripts/check-benchmark-thresholds.py
+==============================================================
+26.1 negative run (the check of the benchmark against its threshold is removed):
+FEHLER: benches/directory_listing.rs: the benchmark checks no measurement
+RESULT: FAIL — 1 of 8 benchmarks only print a number.
+  expected exit code 1, got 1 — the gate is red when a benchmark only prints a number
+  RESULT: PASS — the gate is effective
+
+26.2 positive run (the check of the benchmark is there again):
+RESULT: PASS — every benchmark holds a threshold and checks the measurement.
+  expected exit code 0, got 0 — the gate is green again
+  RESULT: PASS — the gate is effective
 
 ==============================================================
 RESULT: PASS — every gate turned red on a broken state and green again.
 Gates proved: 60
-EXIT=0
