@@ -43,7 +43,11 @@ run 3: 12 rounds, the raw copy needs 0.4751 s in the middle, the copy of the
 run 4: 12 rounds, the raw copy needs 0.4683 s in the middle, the copy of the
        product 0.4802 s, the factor is 0.975
 
+the run in the pipeline (the machine of the runner):
+       12 rounds, the raw copy needs 0.1575 s in the middle, the copy of the
+       product 0.1564 s, the factor is 1.007 (threshold 0.80)
+
 The negative proof of the gate: the copy that moves the volume of the file
 three times over the medium — the defect of the finding 100 — reaches the
-factor 0.327, 0.328, 0.333 and 0.330. It stands clearly below the threshold
-of 0.80, and the threshold has teeth.
+factor 0.327, 0.328, 0.333, 0.330 and 0.313 on the machine of the runner. It
+stands clearly below the threshold of 0.80, and the threshold has teeth.
