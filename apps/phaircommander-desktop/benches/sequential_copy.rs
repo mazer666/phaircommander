@@ -2,11 +2,13 @@
 //! Criterion benchmark: the throughput of a sequential copy.
 //!
 //! WHAT: the benchmark copies a file of 64 mebibytes twice on the same
-//!       medium: once with the raw calls of the standard library and once
-//!       with the copy of the product — the adapter of the host machine and
-//!       the mode `Quick` of the operations. It compares the two
-//!       throughputs and checks the threshold of the specification: the copy
-//!       of the product has to reach at least 80 % of the bandwidth of the
+//!       medium: once with the raw calls of the standard library — the
+//!       block copy that the tool "dd" does, and the reference that the
+//!       criterion of the acceptance names — and once with the copy of
+//!       the product, the adapter of the host machine and the mode
+//!       `Quick` of the operations. It compares the two throughputs and
+//!       checks the threshold of the specification: the copy of the
+//!       product has to reach at least 80 % of the bandwidth of the
 //!       medium.
 //! WHY:  the specification makes the target values of the performance
 //!       section binding gates: "Die folgenden Zielwerte sind verbindende
@@ -14,24 +16,21 @@
 //!       prints a number does not hold a gate; a benchmark that fails when
 //!       the number is too big does.
 //!
-//!       The comparison is the point, not the absolute number: a copy that
-//!       is much slower than the medium costs the user the time of the
-//!       copy, and the number of the machine is a number of the machine.
+//!       The reference is a copy and not the reading and the writing
+//!       apart, because the criterion names "dd" on the same medium. A
+//!       copy does exactly what the raw copy does — read the file in
+//!       blocks and write it in blocks — and a copy that reads its
+//!       source twice, or that copies a file and then reads the target
+//!       again to verify it, needs more time than the raw copy. The
+//!       factor says so.
 //!
-//!       The reference is not a second copy: it is the *reading* and the
-//!       *writing* of the same volume on the same medium, measured
-//!       separately. A copy does exactly those two things, so the sum of
-//!       the two is the time the medium needs for the work of a copy. A
-//!       copy that reads its source twice, or that copies a file block by
-//!       block and then reads the target again to verify it, needs more
-//!       time than that sum — and the factor says so.
-//!
-//!       The rounds alternate their order, because the medium of a shared
-//!       machine is not quiet: the writeback of one round slows the next
-//!       one down. An order that never changes would measure that
-//!       neighbour and not the copy. The median over the rounds is the
-//!       number that means something, because a single round can be
-//!       delayed by the machine and a median cannot.
+//!       Both paths write to the *same* target file, because the medium
+//!       of a shared machine is not quiet: the writeback of one file
+//!       slows the next write down, and two files would let one path
+//!       pay for the other. The rounds alternate their order, so that
+//!       neither path always pays for the writeback of its neighbour,
+//!       and the factor of every round is compared with the factor of
+//!       the middle round.
 //!
 //! EXAMPLE:
 //! cargo bench -p phaircommander-desktop --bench sequential_copy
@@ -63,7 +62,7 @@ const ROUNDS: usize = 9;
 ///
 /// WHY: the specification demands 80 % of the bandwidth of the medium. The
 ///       copy reads the file and writes it, and it does the two things that
-///       the reading and the writing do — nothing more.
+///       the raw copy does — nothing more.
 const FACTOR_THRESHOLD: f64 = 0.8;
 
 /// The sink that throws the reports of the job away.
@@ -77,8 +76,7 @@ impl ProgressSink for Silent {
 struct BenchmarkMedium {
     directory: PathBuf,
     source: PathBuf,
-    write_target: PathBuf,
-    copy_target: PathBuf,
+    target: PathBuf,
 }
 
 impl BenchmarkMedium {
@@ -91,8 +89,7 @@ impl BenchmarkMedium {
             panic!("the directory {directory:?} could not be created: {error}");
         }
         let source = directory.join("source.bin");
-        let write_target = directory.join("write.bin");
-        let copy_target = directory.join("copy.bin");
+        let target = directory.join("target.bin");
 
         // The file is written in blocks, so that the benchmark does not need
         // 64 mebibytes of memory at once.
@@ -112,8 +109,7 @@ impl BenchmarkMedium {
         Self {
             directory,
             source,
-            write_target,
-            copy_target,
+            target,
         }
     }
 }
@@ -125,16 +121,26 @@ impl Drop for BenchmarkMedium {
     }
 }
 
-/// Reads the file and throws the content away.
+/// Copies the file with the raw calls of the standard library.
 ///
-/// WHY: the reference is the reading of the medium, and the reading has to
-///       do the same work as the reading inside a copy: read the file
-///       block by block until the end.
-fn read_only(source: &Path) -> Duration {
+/// WHY: this is the reference of the criterion — the copy that the tool
+///       "dd" does. It reads the file in blocks and writes the blocks to
+///       the target, and it computes no checksum, because the criterion
+///       compares the copy of the product with the raw bandwidth of the
+///       medium and not with a verified copy.
+///
+///       The file handle of the target is closed before the clock is read.
+///       The close costs time on a shared medium, and the copy of the
+///       product closes its handle inside the measured time as well.
+fn raw_copy(source: &Path, target: &Path) -> Duration {
     let start = Instant::now();
     let mut input = match fs::File::open(source) {
         Ok(file) => file,
         Err(error) => panic!("the file {source:?} could not be opened: {error}"),
+    };
+    let mut output = match fs::File::create(target) {
+        Ok(file) => file,
+        Err(error) => panic!("the file {target:?} could not be created: {error}"),
     };
     let mut block = vec![0_u8; BLOCK_SIZE];
     let mut bytes = 0_u64;
@@ -146,39 +152,15 @@ fn read_only(source: &Path) -> Duration {
         if read == 0 {
             break;
         }
-        bytes += read as u64;
-    }
-    black_box(bytes);
-    // WHY: the file handle is closed before the clock is read. The close
-    //       costs time on a shared medium, and the copy of the product
-    //       closes its handle inside the measured time as well.
-    drop(input);
-    start.elapsed()
-}
-
-/// Writes a file of the size of the source and throws the content away.
-///
-/// WHY: the reference is the writing of the medium, and the writing has to
-///       do the same work as the writing inside a copy: write the volume
-///       block by block to a file of the medium.
-fn write_only(target: &Path) -> Duration {
-    let start = Instant::now();
-    let mut output = match fs::File::create(target) {
-        Ok(file) => file,
-        Err(error) => panic!("the file {target:?} could not be created: {error}"),
-    };
-    let block = vec![b'w'; BLOCK_SIZE];
-    let mut written = 0_u64;
-    while (written as usize) < FILE_SIZE {
-        if let Err(error) = output.write_all(&block) {
+        if let Err(error) = output.write_all(&block[..read]) {
             panic!("the file {target:?} could not be written: {error}");
         }
-        written += block.len() as u64;
+        bytes += read as u64;
     }
     if let Err(error) = output.flush() {
         panic!("the file {target:?} could not be flushed: {error}");
     }
-    black_box(written);
+    black_box(bytes);
     drop(output);
     start.elapsed()
 }
@@ -204,13 +186,13 @@ fn product_copy(source: &Path, target: &Path) -> Duration {
     start.elapsed()
 }
 
-/// The median of a list of durations.
+/// The median of a list of numbers.
 ///
 /// WHY: the medium of a shared machine is not quiet, and a single round can
 ///       be delayed by the writeback of its neighbour. The median is the
-///       value that a delay does not move.
-fn median(values: &mut [Duration]) -> Duration {
-    values.sort();
+///       value that such a delay does not move.
+fn median(values: &mut [f64]) -> f64 {
+    values.sort_by(|left, right| left.partial_cmp(right).unwrap_or(std::cmp::Ordering::Equal));
     values[values.len() / 2]
 }
 
@@ -221,47 +203,41 @@ fn sequential_copy(criterion: &mut Criterion) {
     // WHY: both paths run once before the measurement. The first run
     //       fills the page cache of the system, and a comparison between a
     //       warm path and a cold one would say nothing about the copy.
-    product_copy(&medium.source, &medium.copy_target);
-    read_only(&medium.source);
-    write_only(&medium.write_target);
+    raw_copy(&medium.source, &medium.target);
+    product_copy(&medium.source, &medium.target);
 
     let mut group = criterion.benchmark_group("sequential_copy");
     group.sample_size(10);
     group.bench_function("copy_64_mib", |bencher| {
-        bencher.iter(|| product_copy(&medium.source, &medium.copy_target));
+        bencher.iter(|| product_copy(&medium.source, &medium.target));
     });
     group.finish();
 
     // The threshold check: the copy of the product has to reach at least
-    // 80 % of the bandwidth of the medium. The reference is the reading and
-    // the writing of the same volume on the same medium.
-    let mut reads = Vec::with_capacity(ROUNDS);
-    let mut writes = Vec::with_capacity(ROUNDS);
-    let mut copies = Vec::with_capacity(ROUNDS);
+    // 80 % of the bandwidth of the medium. The reference is the raw copy
+    // of the criterion, on the same medium and on the same target file.
+    let mut factors = Vec::with_capacity(ROUNDS);
     for round in 0..ROUNDS {
         // WHY: the order of the round changes. A fixed order would let the
         //       writeback of the previous round fall on the same path in
         //       every round, and the benchmark would measure the machine
         //       instead of the copy.
-        if round % 2 == 0 {
-            reads.push(read_only(&medium.source));
-            writes.push(write_only(&medium.write_target));
-            copies.push(product_copy(&medium.source, &medium.copy_target));
+        let (raw, product) = if round % 2 == 0 {
+            let raw = raw_copy(&medium.source, &medium.target);
+            let product = product_copy(&medium.source, &medium.target);
+            (raw, product)
         } else {
-            copies.push(product_copy(&medium.source, &medium.copy_target));
-            writes.push(write_only(&medium.write_target));
-            reads.push(read_only(&medium.source));
-        }
+            let product = product_copy(&medium.source, &medium.target);
+            let raw = raw_copy(&medium.source, &medium.target);
+            (raw, product)
+        };
+        factors.push(raw.as_secs_f64() / product.as_secs_f64());
     }
 
-    let read_time = median(&mut reads);
-    let write_time = median(&mut writes);
-    let copy_time = median(&mut copies);
-    let reference = read_time + write_time;
-    let factor = reference.as_secs_f64() / copy_time.as_secs_f64();
+    let factor = median(&mut factors.clone());
     println!(
-        "sequential copy of {FILE_SIZE} bytes: reading {read_time:?}, writing {write_time:?}, \
-         copy {copy_time:?}, factor {factor:.3} (threshold {FACTOR_THRESHOLD:.2})"
+        "sequential copy of {FILE_SIZE} bytes: {ROUNDS} rounds, factor {factor:.3} \
+         (threshold {FACTOR_THRESHOLD:.2})"
     );
     assert!(
         factor >= FACTOR_THRESHOLD,
