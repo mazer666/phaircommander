@@ -92,6 +92,15 @@ The milestone column follows the roadmap of the binding specification,
 
 ### Fixed
 
+- **The gate of the copy measured the machine and not the copy.** The benchmark of the sequential
+  copy took the median of the factors of the nine rounds, and the rounds alternate their order —
+  the raw copy pays for the writeback of its neighbour in every second round. The median sat on
+  the seam between two distributions and flipped with every change of the number of the rounds:
+  the pipeline measured 0.789 in one run and 1.008 in the next, with the same code and the same
+  threshold. The factor is the quotient of the median of the durations of the one path and the
+  median of the durations of the other path now. The benchmark measures a copy that moves the
+  volume of the file three times over the medium as well — it stands at 0.33, and the threshold
+  of 0.80 has teeth.
 - **The checksum of the archive is eleven times faster.** The archive crate carries its own
   CRC-32 — a crate below `crates/` may not depend on a sibling crate — and that
   implementation was the bitwise one: eight shifts per byte and 184 MB/s. It sits in the hot

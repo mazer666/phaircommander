@@ -1,17 +1,49 @@
-start 2026-12-15T08:30:18Z
-tree: commit 798e116, machine: Linux x86_64, filesystem: overlay
+start 2026-12-15T20:55:00Z
+tree: commit (working tree of the round), machine: Linux x86_64, filesystem: overlay
 command: cargo bench -p phaircommander-desktop --bench sequential_copy -- --warm-up-time 1 --measurement-time 5
-   Compiling phaircommander-desktop v0.1.0 (/run/csi/mount-root/nas/eab0d61a99b6696edb3d2aff87b585e8/phaircommander/apps/phaircommander-desktop)
-    Finished `bench` profile [optimized] target(s) in 7.13s
-     Running benches/sequential_copy.rs (/tmp/target-central/release/deps/sequential_copy-980ae1e0217e88ee)
-Gnuplot not found, using plotters backend
-Benchmarking sequential_copy/copy_64_mib
-Benchmarking sequential_copy/copy_64_mib: Warming up for 1.0000 s
-Benchmarking sequential_copy/copy_64_mib: Collecting 10 samples in estimated 8.0139 s (20 iterations)
-Benchmarking sequential_copy/copy_64_mib: Analyzing
-sequential_copy/copy_64_mib
-                        time:   [473.32 ms 474.21 ms 475.04 ms]
-                        change: [−1.7423% +0.0343% +2.0410%] (p = 0.98 > 0.05)
-                        No change in performance detected.
 
-sequential copy of 67108864 bytes: 9 rounds, factor 0.995 (threshold 0.80)
+--- the design before the repair -------------------------------------------------
+The factor of every single round was computed, and the median of the nine
+factors was the result. The probe of the round showed the factors of the
+single rounds:
+
+round  raw_ms  product_ms  factor  order
+    0   111.4      115.8   0.962  raw-first
+    1   478.8      432.6   1.107  product-first
+    2   471.3      481.4   0.979  raw-first
+    3   490.3      492.0   0.996  product-first
+    4   479.1      470.1   1.019  raw-first
+    5   483.5      488.8   0.989  product-first
+    6   449.9      473.9   0.949  raw-first
+    7   476.0      476.5   0.999  product-first
+    8   487.9      473.4   1.031  raw-first
+    9   511.1      518.8   0.985  product-first
+   10   430.2      482.4   0.892  raw-first
+   11   568.9      488.3   1.165  product-first
+
+The factors of the rounds alternate: the raw copy pays for the writeback of
+the round before it in every second round, and the copy of the product pays
+for it in the other rounds. The median of such a mixture sits on the seam
+between the two distributions and flips with the number of the rounds. The
+run in the pipeline measured 0.789 in one run and 1.008 in the next — the
+same code, the same threshold, one red and one green.
+
+--- the design after the repair -------------------------------------------------
+The median of the durations of the one path and the median of the durations
+of the other path, and the quotient of the two medians. Twelve rounds, and
+the order of the rounds alternates so that neither path always pays for the
+writeback of its neighbour.
+
+run 1: 12 rounds, the raw copy needs 0.4699 s in the middle, the copy of the
+       product 0.4915 s, the factor is 0.956 (threshold 0.80)
+run 2: 12 rounds, the raw copy needs 0.4700 s in the middle, the copy of the
+       product 0.4716 s, the factor is 0.997
+run 3: 12 rounds, the raw copy needs 0.4751 s in the middle, the copy of the
+       product 0.4714 s, the factor is 1.008
+run 4: 12 rounds, the raw copy needs 0.4683 s in the middle, the copy of the
+       product 0.4802 s, the factor is 0.975
+
+The negative proof of the gate: the copy that moves the volume of the file
+three times over the medium — the defect of the finding 100 — reaches the
+factor 0.327, 0.328, 0.333 and 0.330. It stands clearly below the threshold
+of 0.80, and the threshold has teeth.

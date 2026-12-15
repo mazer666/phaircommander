@@ -4,8 +4,8 @@
 //! WHAT: the benchmark copies a file of 64 mebibytes twice on the same
 //!       medium: once with the raw calls of the standard library — the
 //!       block copy that the tool "dd" does, and the reference that the
-//!       criterion of the acceptance names — and once with the copy of
-//!       the product, the adapter of the host machine and the mode
+//!       criterion of the acceptance names — and once with the copy of the
+//!       product, the adapter of the host machine and the mode
 //!       `Quick` of the operations. It compares the two throughputs and
 //!       checks the threshold of the specification: the copy of the
 //!       product has to reach at least 80 % of the bandwidth of the
@@ -28,9 +28,26 @@
 //!       of a shared machine is not quiet: the writeback of one file
 //!       slows the next write down, and two files would let one path
 //!       pay for the other. The rounds alternate their order, so that
-//!       neither path always pays for the writeback of its neighbour,
-//!       and the factor of every round is compared with the factor of
-//!       the middle round.
+//!       neither path always pays for the writeback of its neighbour.
+//!
+//!       The factor is the quotient of the two *medians* and not the
+//!       median of the quotients. The median of a list of quotients
+//!       takes the middle of a mixture of two distributions — the rounds
+//!       in which the raw copy paid for the writeback and the rounds in
+//!       which the copy of the product paid for it — and the middle of
+//!       such a mixture sits on the seam between the two and flips with
+//!       every change of the number of the rounds. The median of the
+//!       durations of the one path and the median of the durations of
+//!       the other path each stand in the middle of their own
+//!       distribution, and their quotient says what the criterion asks.
+//!
+//!       The benchmark measures a third path as well: a copy that moves
+//!       the volume of the file three times over the medium. It is the
+//!       negative proof of the gate — a copy that reads its source twice
+//!       was the defect of the finding 100 of the status document, and it
+//!       reached 45 % of the bandwidth of the medium. The defective copy
+//!       has to stay *below* the threshold: a threshold that the defect
+//!       of the past would also have reached would hold nothing.
 //!
 //! EXAMPLE:
 //! cargo bench -p phaircommander-desktop --bench sequential_copy
@@ -56,7 +73,26 @@ const FILE_SIZE: usize = 64 * 1024 * 1024;
 const BLOCK_SIZE: usize = 64 * 1024;
 
 /// The number of the rounds that are measured.
-const ROUNDS: usize = 9;
+///
+/// WHY: the number is even, so that the raw copy and the copy of the
+///       product pay for the writeback of their neighbour exactly as
+///       often.
+const ROUNDS: usize = 12;
+
+/// The number of the rounds of the negative proof.
+///
+/// WHY: the proof needs fewer rounds than the measurement. Every round
+///       of it moves the volume of the file three times, and the machine
+///       of the pipeline would spend a minute on it.
+const PROOF_ROUNDS: usize = 6;
+
+/// The number of times the defective copy moves the volume of the file.
+///
+/// WHY: three times is enough to sit clearly below the threshold, and the
+///       number is the same on every machine: the copy reads the source
+///       and writes the target three times, and the raw copy reads it once
+///       and writes it once.
+const DEFECTIVE_PASSES: usize = 3;
 
 /// The factor the copy has to reach.
 ///
@@ -186,6 +222,50 @@ fn product_copy(source: &Path, target: &Path) -> Duration {
     start.elapsed()
 }
 
+/// Copies the file and moves its volume over the medium more than once.
+///
+/// WHY: this is the negative proof of the gate. A copy that reads its
+///       source a second time was the defect of the finding 100 of the
+///       status document, and it reached 45 % of the bandwidth of the
+///       medium. The path here moves the volume of the file three times:
+///       it reads the source three times and writes the target three
+///       times, and it therefore stands clearly below the threshold on
+///       every machine.
+fn defective_copy(source: &Path, target: &Path) -> Duration {
+    let start = Instant::now();
+    let mut block = vec![0_u8; BLOCK_SIZE];
+    let mut bytes = 0_u64;
+    for _ in 0..DEFECTIVE_PASSES {
+        let mut input = match fs::File::open(source) {
+            Ok(file) => file,
+            Err(error) => panic!("the file {source:?} could not be opened: {error}"),
+        };
+        let mut output = match fs::File::create(target) {
+            Ok(file) => file,
+            Err(error) => panic!("the file {target:?} could not be created: {error}"),
+        };
+        loop {
+            let read = match input.read(&mut block) {
+                Ok(read) => read,
+                Err(error) => panic!("the file {source:?} could not be read: {error}"),
+            };
+            if read == 0 {
+                break;
+            }
+            if let Err(error) = output.write_all(&block[..read]) {
+                panic!("the file {target:?} could not be written: {error}");
+            }
+            bytes += read as u64;
+        }
+        if let Err(error) = output.flush() {
+            panic!("the file {target:?} could not be flushed: {error}");
+        }
+        drop(output);
+    }
+    black_box(bytes);
+    start.elapsed()
+}
+
 /// The median of a list of numbers.
 ///
 /// WHY: the medium of a shared machine is not quiet, and a single round can
@@ -216,33 +296,63 @@ fn sequential_copy(criterion: &mut Criterion) {
     // The threshold check: the copy of the product has to reach at least
     // 80 % of the bandwidth of the medium. The reference is the raw copy
     // of the criterion, on the same medium and on the same target file.
-    let mut factors = Vec::with_capacity(ROUNDS);
+    let mut raw_durations = Vec::with_capacity(ROUNDS);
+    let mut product_durations = Vec::with_capacity(ROUNDS);
     for round in 0..ROUNDS {
         // WHY: the order of the round changes. A fixed order would let the
         //       writeback of the previous round fall on the same path in
         //       every round, and the benchmark would measure the machine
         //       instead of the copy.
-        let (raw, product) = if round % 2 == 0 {
-            let raw = raw_copy(&medium.source, &medium.target);
-            let product = product_copy(&medium.source, &medium.target);
-            (raw, product)
+        if round % 2 == 0 {
+            raw_durations.push(raw_copy(&medium.source, &medium.target).as_secs_f64());
+            product_durations.push(product_copy(&medium.source, &medium.target).as_secs_f64());
         } else {
-            let product = product_copy(&medium.source, &medium.target);
-            let raw = raw_copy(&medium.source, &medium.target);
-            (raw, product)
-        };
-        factors.push(raw.as_secs_f64() / product.as_secs_f64());
+            product_durations.push(product_copy(&medium.source, &medium.target).as_secs_f64());
+            raw_durations.push(raw_copy(&medium.source, &medium.target).as_secs_f64());
+        }
     }
 
-    let factor = median(&mut factors.clone());
+    let raw_median = median(&mut raw_durations.clone());
+    let product_median = median(&mut product_durations.clone());
+    let factor = raw_median / product_median;
     println!(
-        "sequential copy of {FILE_SIZE} bytes: {ROUNDS} rounds, factor {factor:.3} \
-         (threshold {FACTOR_THRESHOLD:.2})"
+        "sequential copy of {FILE_SIZE} bytes: {ROUNDS} rounds, the raw copy needs \
+         {raw_median:.4} s in the middle, the copy of the product {product_median:.4} s, \
+         the factor is {factor:.3} (threshold {FACTOR_THRESHOLD:.2})"
     );
     assert!(
         factor >= FACTOR_THRESHOLD,
         "the copy reached the factor {factor:.3} of the bandwidth of the medium, \
          the threshold is {FACTOR_THRESHOLD:.2}"
+    );
+
+    // The negative proof: the copy that moves the volume of the file three
+    // times has to stay below the threshold. Without this check the
+    // threshold would be a number that the defect of the past would also
+    // have reached.
+    let mut defective_durations = Vec::with_capacity(PROOF_ROUNDS);
+    for round in 0..PROOF_ROUNDS {
+        if round % 2 == 0 {
+            defective_durations.push(defective_copy(&medium.source, &medium.target).as_secs_f64());
+            raw_durations.push(raw_copy(&medium.source, &medium.target).as_secs_f64());
+        } else {
+            raw_durations.push(raw_copy(&medium.source, &medium.target).as_secs_f64());
+            defective_durations.push(defective_copy(&medium.source, &medium.target).as_secs_f64());
+        }
+    }
+
+    let defective_median = median(&mut defective_durations.clone());
+    let defective_factor = raw_median / defective_median;
+    println!(
+        "the copy that moves the volume of the file {DEFECTIVE_PASSES} times needs \
+         {defective_median:.4} s in the middle, the factor is {defective_factor:.3} — \
+         the threshold has teeth"
+    );
+    assert!(
+        defective_factor < FACTOR_THRESHOLD,
+        "the copy that moves the volume of the file {DEFECTIVE_PASSES} times reached the \
+         factor {defective_factor:.3} and would not have failed the threshold \
+         {FACTOR_THRESHOLD:.2} — the threshold has no teeth"
     );
 }
 
