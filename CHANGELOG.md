@@ -84,9 +84,10 @@ The milestone column follows the roadmap of the binding specification,
 ### Fixed
 
 - **The build for NetBSD links again.** The sysroot of the cross container carried only the linker
-  symlink of the library `libexecinfo`, not the library itself, and every program that is linked
-  for NetBSD asks the linker for it. The script `scripts/prepare-netbsd-sysroot.sh` takes the
-  library from the base set of NetBSD and gives it to the container.
+  symlink of the library `libexecinfo`, not the library itself, and the shared object that the C
+  library of `sevenz-rust2` builds is linked against it. The script
+  `scripts/prepare-netbsd-sysroot.sh` takes the library from the base set of NetBSD and gives it
+  to the container.
 - **The checksum of the product is five times faster.** The CRC-32 of the core crate consumed
   one table lookup per byte and reached 390 MB/s — slower than the medium that carries the
   copy, and the verified copy computes the checksum twice over the whole volume. The checksum

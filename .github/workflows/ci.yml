@@ -363,7 +363,7 @@ jobs:
   # Stand des 15.12.2026: der Container fuer FreeBSD baut das Projekt. Der
   # Container fuer NetBSD traegt im Sysroot nur den Linker-Symlink der
   # Bibliothek "libexecinfo", nicht die Bibliothek selbst, und der Rust-Compiler
-  # verlangt sie fuer jede Datei, die er fuer NetBSD bindet. Das Skript
+  # verlangt sie fuer die shared objects, die er fuer NetBSD bindet. Das Skript
   # "scripts/prepare-netbsd-sysroot.sh" holt die Bibliothek aus dem Basissatz
   # von NetBSD und legt sie dem Container bei.
   # ---------------------------------------------------------------------------

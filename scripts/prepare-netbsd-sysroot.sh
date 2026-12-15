@@ -9,9 +9,10 @@
 #       library that the symlink points to. The symlink points at
 #       "libexecinfo.so.0.0", and that file was not copied into the image.
 #       The standard library of Rust uses the functions of "libexecinfo" for
-#       the backtrace, and every program that is linked for NetBSD asks the
-#       linker for "-lexecinfo". The linker finds the dangling symlink and
-#       refuses the link:
+#       the backtrace, and the shared object that the C library of
+#       "sevenz-rust2" builds is linked against it. The linker therefore
+#       asks for "-lexecinfo", finds the dangling symlink and refuses the
+#       link:
 #
 #         ld: cannot find -lexecinfo
 #
