@@ -83,6 +83,9 @@ The milestone column follows the roadmap of the binding specification,
 
 ### Fixed
 
+- **A withdrawn crate left the tree.** `owned_ttf_parser 0.25.1` was withdrawn by its author and the
+  tree kept it. `ab_glyph 0.2.33` and `owned_ttf_parser 0.25.3` replaced it; the check of the
+  advisories says ok again.
 - **The copy of the product reads every source only once.** The plain copy of the file system of
   the host machine called the copy of the system and computed the checksum of the source in a
   second pass over the file, and the copy reached 45 % of the bandwidth of the medium. The
