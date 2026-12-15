@@ -44,7 +44,7 @@ commit — with the commit hash in the headline.
 | The licences | `cargo deny check` — advisories, bans, licences, sources: **ok** |
 | The consistency gates | **19 in the collection** of `scripts/check-consistency.sh`, all green — and they run in **every** job of the matrix, not only in the one that checks the quality |
 | The benchmarks of the project | **8 benchmarks**, every one of them with a threshold that it checks the measurement against — and two of them prove that the threshold has teeth by measuring the old algorithm in the same run |
-| The pipeline | **12 of 12 jobs green** on the commit `1b13ced` (15.12.2026) — Linux, macOS, Windows, FreeBSD, **NetBSD**, Android, iOS, the three cross builds, the performance and the night run. The build for NetBSD was red for a week and is green since the 15th of December |
+| The pipeline | **12 of 12 jobs green** on the commit `dce8cb0` (15.12.2026) — Linux, macOS, Windows, FreeBSD, **NetBSD**, Android, iOS, the three cross builds, the performance and the night run. The performance job measured the factor of the copy at 1.007 and the defective copy that moves the volume of the file three times at 0.313 — the gate of the copy holds on the machine of the runner. The build for NetBSD was red for a week and is green since the 15th of December |
 | The language catalogues | 3 languages, 158 keys, the same set of keys |
 
 ## 4. The decisions of the owner
