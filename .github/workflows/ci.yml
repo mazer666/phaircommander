@@ -426,8 +426,21 @@ jobs:
       # Die Verzeichnisse haengen an /cargo und /rustup und nicht an /root:
       # der Container laeuft mit der Kennung des Laeufer, und ein Benutzer
       # ohne Rechte darf /root nicht betreten.
+      - name: Sysroot von NetBSD vorbereiten
+        if: matrix.target == 'x86_64-unknown-netbsd'
+        run: ./scripts/prepare-netbsd-sysroot.sh "$RUNNER_TEMP/netbsd-lib"
+
       - name: Bauen
         run: |
+          # WHY: die Bibliothek wird nur dem Container fuer NetBSD
+          #       beigesteuert. Der Container fuer FreeBSD traegt sie
+          #       selbst, und der Suchpfad waere dort ueberfluessig.
+          extra_volume=()
+          extra_env=()
+          if [ "${{ matrix.target }}" = "x86_64-unknown-netbsd" ]; then
+            extra_volume=(--volume "$RUNNER_TEMP/netbsd-lib:/netbsd-lib:ro")
+            extra_env=(--env "CARGO_TARGET_X86_64_UNKNOWN_NETBSD_RUSTFLAGS=-L /netbsd-lib")
+          fi
           docker run --rm \
             --volume "$PWD:/project" \
             --workdir /project \
@@ -437,6 +450,8 @@ jobs:
             --env RUSTUP_HOME=/rustup \
             --env RUSTUP_TOOLCHAIN=stable-x86_64-unknown-linux-gnu \
             --user "$(id -u):$(id -g)" \
+            "${extra_volume[@]}" \
+            "${extra_env[@]}" \
             "${{ matrix.image }}" \
             /cargo/bin/cargo build --workspace --release --target "${{ matrix.target }}"
 
