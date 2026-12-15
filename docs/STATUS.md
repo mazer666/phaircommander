@@ -44,7 +44,7 @@ commit — with the commit hash in the headline.
 | The licences | `cargo deny check` — advisories, bans, licences, sources: **ok** |
 | The consistency gates | **19 in the collection** of `scripts/check-consistency.sh`, all green — and they run in **every** job of the matrix, not only in the one that checks the quality |
 | The benchmarks of the project | **8 benchmarks**, every one of them with a threshold that it checks the measurement against — and two of them prove that the threshold has teeth by measuring the old algorithm in the same run |
-| The pipeline | **12 of 12 jobs green** on the commit `dce8cb0` (15.12.2026) — Linux, macOS, Windows, FreeBSD, **NetBSD**, Android, iOS, the three cross builds, the performance and the night run. The performance job measured the factor of the copy at 1.007 and the defective copy that moves the volume of the file three times at 0.313 — the gate of the copy holds on the machine of the runner. Every run after that one ended with 11 of 12 jobs and with the job of macOS cancelled: GitHub had no runner for it ("The job was not acquired by Runner of type hosted even after multiple attempts"), and not one step of the job ran. GitHub writes the reason itself: "Due to capacity constraints, jobs targeting macOS arm64 runners may experience longer queue times." The commits after `dce8cb0` carry no change of the code.. The build for NetBSD was red for a week and is green since the 15th of December |
+| The pipeline | **12 of 12 jobs green** on the commit `188cbe7` (16.12.2026) — Linux, macOS, Windows, FreeBSD, **NetBSD**, Android, iOS, the three cross builds, the performance and the night run. The performance job measured the factor of the copy at **0.995** and the defective copy that moves the volume of the file three times at **0.332**; the checksum of the core reached **3.00 GB/s** and the checksum of the archive **2.98 GB/s**, while the plain algorithm of the archive stayed at 168 MB/s — the gate of the copy and the two gates of the checksum hold on the machine of the runner. The run was interrupted once: GitHub cancelled the jobs of Windows and of the night run with the reason "a higher priority waiting request for CI-refs/heads/main exists"; both jobs were run again and were green. Every job of the pipeline builds with the lock of the versions since this commit, and the lock file of the workspace was not changed by the build. The runs between the 15th and the 16th of December ended with 11 of 12 jobs and with the job of macOS cancelled — GitHub had no runner for it ("The job was not acquired by Runner of type hosted even after multiple attempts"), and not one step of the job ran; GitHub writes the reason itself: "Due to capacity constraints, jobs targeting macOS arm64 runners may experience longer queue times." |
 | The language catalogues | 3 languages, 158 keys, the same set of keys |
 
 ## 4. The decisions of the owner
@@ -289,14 +289,17 @@ screen.
 workspace is committed, but no call of the pipeline passed the flag --locked, so a
 dependency could have been resolved anew in a job without anyone noticing. Every build,
 every test run and every measurement of the pipeline carries the flag now, and the
-criterion AC-M0-13 (NFR-21) can stand on the run of the pipeline.
+criterion AC-M0-13 (NFR-21) can stand on the run of the pipeline. The run 49668648410 on the
+commit 188cbe7 was green in all twelve jobs, and the lock file of the workspace was not changed
+by the build.
 
 116. **The wording of AC-M0-10 contradicts the decision about MPL.** The criterion
 expects the licence check to refuse MPL; the configuration of `deny.toml` allows
 MPL-2.0 on purpose, because MPL is a weak copyleft that obliges only the files of the
-dependency itself. The check of the licences runs in the pipeline and is green, and the
-dependency tree carries no copyleft — but the wording of the criterion has to be brought
-into line with the decision before it can stand on a result.
+dependency itself. The check of the licences runs in the pipeline and is green (the run
+49668648410 on the commit 188cbe7), and the dependency tree carries no copyleft — but the
+wording of the criterion has to be brought into line with the decision before it can stand on
+a result.
 
 ## 6. The rules that follow from this milestone
 
