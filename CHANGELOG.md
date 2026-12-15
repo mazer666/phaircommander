@@ -14,6 +14,13 @@ The milestone column follows the roadmap of the binding specification,
 
 ### Added
 
+- **The benchmark of the throughput of the copy** in
+  `apps/phaircommander-desktop/benches/sequential_copy.rs` — it measures the copy of the
+  product against the reading and the writing of the same volume on the same medium, and it
+  fails when the factor falls below 0.80 (NFR-06, AC-M2-31).
+- **The benchmark of the listing of an archive** in `benches/archive_listing.rs` — it measures
+  the listing of an archive of 5,000 entries and fails when the time is above 500 ms
+  (NFR-08, AC-M2-32).
 - **The release plan** in [`docs/ROADMAP.md`](docs/ROADMAP.md) — the schedule that
   triggers the shipping of the binaries:
   - The releases **Alpha 1** (0.1.0-alpha.1) through **Release 1.0** (1.0.0), each with the
@@ -72,6 +79,11 @@ The milestone column follows the roadmap of the binding specification,
 
 ### Fixed
 
+- **The copy of the product reads every source only once.** The plain copy of the file system of
+  the host machine called the copy of the system and computed the checksum of the source in a
+  second pass over the file, and the copy reached 45 % of the bandwidth of the medium. The
+  interface of the file system separates the two now: `copy_file` copies without a checksum,
+  `copy_file_checked` computes the checksum over the blocks that go to the target.
 - **Two files crossed the hard limit of nine hundred lines.** The name of the crates carries two
   letters more than before, and the formatter wraps the lines that grew too wide. The shell of
   the interface is now the state and the drawing, and the dispatch of the actions lives in

@@ -1,0 +1,17 @@
+start 2026-12-15T07:19:31Z
+tree: commit 07e7618, machine: Linux x86_64, filesystem: overlay
+command: cargo bench -p phaircommander-integration-tests --bench archive_listing -- --warm-up-time 1 --measurement-time 5
+     Running ../benches/archive_listing.rs (/tmp/target-central/release/deps/archive_listing-0c9d7017093e5f4f)
+Gnuplot not found, using plotters backend
+Benchmarking archive_listing/list_5_000_entries
+Benchmarking archive_listing/list_5_000_entries: Warming up for 1.0000 s
+Benchmarking archive_listing/list_5_000_entries: Collecting 20 samples in estimated 8.3280 s (420 iterations)
+Benchmarking archive_listing/list_5_000_entries: Analyzing
+archive_listing/list_5_000_entries
+                        time:   [18.817 ms 19.345 ms 19.913 ms]
+                        change: [−2.6516% +0.2161% +2.8862%] (p = 0.89 > 0.05)
+                        No change in performance detected.
+Found 1 outliers among 20 measurements (5.00%)
+  1 (5.00%) high mild
+
+listing of an archive with 5000 entries: median 19.549981ms (threshold 500ms)

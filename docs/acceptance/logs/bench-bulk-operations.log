@@ -1,17 +1,31 @@
-start 2026-12-10T07:24:51Z
-tree: commit ec6d2fb, machine: Linux x86_64, filesystem: overlay
-command: cargo bench -p phocommander-integration-tests --bench bulk_operations
+start 2026-12-15T07:19:31Z
+tree: commit 07e7618, machine: Linux x86_64, filesystem: overlay
+command: cargo bench -p phaircommander-integration-tests --bench bulk_operations -- --warm-up-time 1 --measurement-time 5
+     Running ../benches/bulk_operations.rs (/tmp/target-central/release/deps/bulk_operations-8211d4558968324d)
+Gnuplot not found, using plotters backend
 Benchmarking a directory with a hundred thousand files
 Benchmarking a directory with a hundred thousand files: Warming up for 1.0000 s
-Benchmarking a directory with a hundred thousand files: Collecting 100 samples in estimated 9.4202 s (100 iterations)
+Benchmarking a directory with a hundred thousand files: Collecting 100 samples in estimated 6.7432 s (200 iterations)
 Benchmarking a directory with a hundred thousand files: Analyzing
 a directory with a hundred thousand files
-                        time:   [96.291 ms 107.06 ms 119.01 ms]
-NFR-33: the listing of 100000 files took 74.504212ms (the requirement allows 1s)
+                        time:   [33.687 ms 34.143 ms 34.650 ms]
+Found 11 outliers among 100 measurements (11.00%)
+  7 (7.00%) high mild
+  4 (4.00%) high severe
+
+NFR-33: the listing of 100000 files took 39.041207ms (the requirement allows 1s)
 Benchmarking a directory that holds a thousand files
 Benchmarking a directory that holds a thousand files: Warming up for 1.0000 s
-Benchmarking a directory that holds a thousand files: Collecting 100 samples in estimated 10.508 s (100 iterations)
+
+Warning: Unable to complete 100 samples in 5.0s. You may wish to increase target time to 7.8s, or reduce sample count to 60.
+Benchmarking a directory that holds a thousand files: Collecting 100 samples in estimated 7.7693 s (100 iterations)
 Benchmarking a directory that holds a thousand files: Analyzing
 a directory that holds a thousand files
-                        time:   [96.439 ms 102.53 ms 110.79 ms]
-NFR-34: the deletion of 20000 files took 355.820303ms (the requirement allows 2s)
+                        time:   [89.701 ms 90.789 ms 92.076 ms]
+Found 18 outliers among 100 measurements (18.00%)
+  5 (5.00%) low severe
+  2 (2.00%) low mild
+  2 (2.00%) high mild
+  9 (9.00%) high severe
+
+NFR-34: the deletion of 20000 files took 182.471197ms (the requirement allows 2s)

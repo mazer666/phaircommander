@@ -197,7 +197,10 @@ pub struct CopyResult {
 ///     fn metadata(&self, _path: &Path) -> Result<FileInfo, OpError> {
 ///         Err(OpError::NotFound { path: Path::new("").to_path_buf() })
 ///     }
-///     fn copy_file(&self, _from: &Path, _to: &Path) -> Result<CopyResult, OpError> {
+///     fn copy_file(&self, _from: &Path, _to: &Path) -> Result<u64, OpError> {
+///         Err(OpError::Cancelled)
+///     }
+///     fn copy_file_checked(&self, _from: &Path, _to: &Path) -> Result<CopyResult, OpError> {
 ///         Err(OpError::Cancelled)
 ///     }
 ///     fn rename(&self, _from: &Path, _to: &Path) -> Result<(), OpError> {
@@ -240,13 +243,25 @@ pub trait FileSystem: Send + Sync {
     /// Reports the size and the modification time of the file at {path}.
     fn metadata(&self, path: &Path) -> Result<FileInfo, OpError>;
 
-    /// Copies the file at {from} to {to} and reports what was written.
+    /// Copies the file at {from} to {to} and reports the number of bytes.
     ///
-    /// WHY: the number of bytes is what the progress of the job counts, and
-    /// the checksum of the copied content is what the verification compares
-    /// with the destination. A copy that cannot report them would make the
-    /// progress a guess and the verification impossible.
-    fn copy_file(&self, from: &Path, to: &Path) -> Result<CopyResult, OpError>;
+    /// WHY: the plain copy is the copy of the file system and nothing more.
+    ///       It computes no checksum, because the plain copy verifies
+    ///       nothing — a checksum that nobody compares costs time on every
+    ///       byte of every copy, and the criterion of the performance section
+    ///       asks the plain copy for at least 80 % of the bandwidth of the
+    ///       medium (NFR-06).
+    fn copy_file(&self, from: &Path, to: &Path) -> Result<u64, OpError>;
+
+    /// Copies the file at {from} to {to} and reports what was written and
+    /// the checksum of the content.
+    ///
+    /// WHY: the verified copy compares the checksum of the source with the
+    ///       checksum of the destination. The checksum of the source is
+    ///       computed *while* the file is copied, so that the verification
+    ///       does not read the source a second time and the read volume
+    ///       stays at twice the copied volume (NFR-09a).
+    fn copy_file_checked(&self, from: &Path, to: &Path) -> Result<CopyResult, OpError>;
 
     /// Moves or renames the file or the directory at {from} to {to}.
     fn rename(&self, from: &Path, to: &Path) -> Result<(), OpError>;
@@ -297,8 +312,12 @@ impl FileSystem for Box<dyn FileSystem> {
         (**self).metadata(path)
     }
 
-    fn copy_file(&self, from: &Path, to: &Path) -> Result<CopyResult, OpError> {
+    fn copy_file(&self, from: &Path, to: &Path) -> Result<u64, OpError> {
         (**self).copy_file(from, to)
+    }
+
+    fn copy_file_checked(&self, from: &Path, to: &Path) -> Result<CopyResult, OpError> {
+        (**self).copy_file_checked(from, to)
     }
 
     fn rename(&self, from: &Path, to: &Path) -> Result<(), OpError> {

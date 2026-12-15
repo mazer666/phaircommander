@@ -3456,6 +3456,7 @@ dependencies = [
 name = "phaircommander-desktop"
 version = "0.1.0"
 dependencies = [
+ "criterion",
  "eframe",
  "egui",
  "phaircommander-archive",

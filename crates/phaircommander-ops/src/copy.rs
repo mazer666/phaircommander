@@ -151,11 +151,13 @@ pub fn copy_one_file(
 ) -> Result<u64, OpError> {
     match mode {
         CopyMode::Quick => {
-            let result = fs.copy_file(source, target)?;
-            Ok(result.bytes)
+            // WHY: the plain copy computes no checksum. The quick mode
+            //       verifies nothing, and a checksum that nobody compares
+            //       costs time on every byte of every copy.
+            fs.copy_file(source, target)
         }
         CopyMode::Verified => {
-            let result = fs.copy_file(source, target)?;
+            let result = fs.copy_file_checked(source, target)?;
             if !rules.verifies_checksums() {
                 // WHY: the rule "checksum_on_copy" is switched off, so the
                 // comparison is not executed. The destination is not read a

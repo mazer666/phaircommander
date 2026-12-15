@@ -45,5 +45,16 @@ phaircommander-platform = { path = "../../platform/phaircommander-platform" }
 phaircommander-ui = { path = "../../crates/phaircommander-ui" }
 phaircommander-viewer = { path = "../../crates/phaircommander-viewer" }
 
+# The benchmark of the throughput of the copy (NFR-06). It needs the
+# criterion and the adapter of the file system of the host machine, and the
+# adapter lives in this package — the benchmark therefore lives here too.
+[dev-dependencies]
+criterion = { workspace = true }
+
+[[bench]]
+name = "sequential_copy"
+path = "benches/sequential_copy.rs"
+harness = false
+
 [lints]
 workspace = true

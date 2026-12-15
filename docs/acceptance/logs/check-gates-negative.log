@@ -1,66 +1,38 @@
 $ ./scripts/check-gates-negative.sh
 ==============================================================
-Gate 1 — scripts/check-no-telemetry.sh
+PhairCommander - negative test of the QA gates
 ==============================================================
+The gates of the run, in the order of the script:
+Gate 1 — telemetry: scripts/check-no-telemetry.sh
+Gate 2 — file size: scripts/check-file-size.sh
+Gate 3 — link check: scripts/check-docs-links.py
+Gate 4 — crate boundaries: scripts/check-crate-boundaries.sh
+Gate 5 — requirement identifiers: scripts/check-requirement-ids.py
+Gate 6 — acceptance identifiers: scripts/check-acceptance-ids.py
+Gate 7 — action identifiers: scripts/check-action-ids.py
+Gate 8 — configuration schema: scripts/check-config-schema.py
+Gate 9 — keymap consistency: scripts/check-keymap-consistency.py
+Gate 10 — interface profiles: scripts/check-interface-profiles.py
+Gate 11 — formatting: cargo fmt --all --check
+Gate 12 — static analysis: cargo clippy --all-targets -- -D warnings
+Gate 13 — tests: cargo test --workspace
+Gate 14 — licence: cargo deny check
+Gate 15 — advisories: cargo audit
+Gate 16 — localisation: scripts/check-i18n-keys.py
+Gate 17 — hardcoded texts: scripts/check-i18n-hardcoded.py
+Gate 18 — the language of the documentation: scripts/check-docs-language.py
+Gate 19 — the commands of the surface: scripts/check-commands.py
+Gate 20 — the functions that nobody calls: scripts/check-dead-code.py
+Gate 21 — the licence of the project: scripts/check-licence.py
+Gate 22 — the pipeline of the project: scripts/check-workflow.py
+Gate 23 — the table of the acceptance: scripts/check-acceptance-ids.py
+Gate 24 — the headers of the modules: scripts/check-module-headers.py
+Gate 25 — the architecture document: scripts/check-architecture-diagram.py
 
-1.1 positive run (the repository as it is):
-Dependency names read : 51
-Forbidden crate names : 48
-Violations            : 0
-RESULT: PASS — no dependency of the telemetry or analytics category is referenced.
-  expected exit code 0, got 0 — the gate is green on the repository
-  RESULT: PASS — the gate is effective
-
-1.2 negative run (a dependency of the forbidden category is simulated
-    by pointing the list of the script at a crate that IS in the tree):
-VIOLATION  ./Cargo.toml  references the forbidden crate 'egui'
-VIOLATION  ./Cargo.toml  references the forbidden crate 'zip'
-VIOLATION  ./crates/phocommander-ui/Cargo.toml  references the forbidden crate 'egui'
-Violations            : 3
-RESULT: FAIL — a dependency of the telemetry category is referenced.
-  expected exit code 1, got 1 — the gate is red on a violating dependency
-  RESULT: PASS — the gate is effective
-
-==============================================================
-Gate 2 — scripts/check-file-size.sh
-==============================================================
-2.1 negative run (a source file with 600 lines, above the hard limit of 550):
-  expected exit code 1, got 1 — the gate is red above the hard limit
-  RESULT: PASS — the gate is effective
-
-2.2 positive run (the same file with 100 lines, below the soft limit of 400):
-  expected exit code 0, got 0 — the gate is green below the soft limit
-  RESULT: PASS — the gate is effective
-
-==============================================================
-Gate 3 — scripts/check-docs-links.py
-==============================================================
-3.1 negative run (a document with a link to a file that does not exist):
-docs/broken.md:3  does-not-exist.md  BROKEN  (create the file or fix the link)
-Broken links           : 1
-RESULT: FAIL — a dead link is a documentation defect.
-  expected exit code 1, got 1 — the gate is red on a dead link
-  RESULT: PASS — the gate is effective
-
-3.2 positive run (the same document with a link to a file that exists):
-Broken links           : 0
-RESULT: PASS — every repository link resolves.
-  expected exit code 0, got 0 — the gate is green on a live link
-  RESULT: PASS — the gate is effective
-
-==============================================================
-Gate 4 — scripts/check-crate-boundaries.sh
-==============================================================
-4.1 negative run (a crate below crates/ gets a dependency on a sibling):
-8 path dependencies checked, 1 violations
-  expected exit code 1, got 1 — the gate is red on a dependency between two crates of the same level
-  RESULT: PASS — the gate is effective
-
-4.2 positive run (the dependency is removed again):
-8 path dependencies checked, 0 violations
-  expected exit code 0, got 0 — the gate is green again
-  RESULT: PASS — the gate is effective
+Every gate was run twice: once on a broken state, where it has to turn red,
+and once on the repaired state, where it has to turn green again.
 
 ==============================================================
 RESULT: PASS — every gate turned red on a broken state and green again.
+Gates proved: 58
 EXIT=0

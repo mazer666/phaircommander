@@ -506,6 +506,18 @@ jobs:
           --bench interaction
           --bench copy_verification_read_volume
           --bench bulk_operations
+          --bench archive_listing
+          -- --output-format bencher
+
+      - name: Messungen der Kopie
+        # WHY: the benchmark of the copy lives in the package of the desktop
+        #       application, because the adapter of the file system of the
+        #       host machine lives there. It measures the copy of the product
+        #       against the bandwidth of the medium, and it fails when the
+        #       copy is slower than 80 % of it.
+        run: >-
+          cargo bench -p phaircommander-desktop
+          --bench sequential_copy
           -- --output-format bencher
 
       - name: Ergebnisse ausgeben

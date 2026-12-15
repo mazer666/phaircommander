@@ -102,7 +102,9 @@ pub fn copy_atomically(
     // failed rename — drops the guard and therefore removes the file.
     let mut temporary = TemporaryFile::reserve(fs, target);
 
-    let result = fs.copy_file(source, temporary.path())?;
+    // WHY: the atomic copy compares the checksum of the file it wrote with
+    //       the checksum of the source, and the source is read only once.
+    let result = fs.copy_file_checked(source, temporary.path())?;
 
     // WHY: the comparison happens before the rename. The file that is
     // compared is the file that is written, and the target is only touched

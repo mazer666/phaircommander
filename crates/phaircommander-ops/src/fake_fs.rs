@@ -449,55 +449,19 @@ fn fake_checksum(content: &[u8]) -> u64 {
     sum
 }
 
-impl FileSystem for FakeFileSystem {
-    fn read_dir(&self, path: &Path) -> Result<Vec<DirEntry>, OpError> {
-        let entries = self.lock();
-        if !entries.contains_key(path) {
-            return Err(OpError::NotFound {
-                path: path.to_path_buf(),
-            });
-        }
-
-        let mut result: Vec<DirEntry> = Vec::new();
-        for (entry_path, entry) in entries.iter() {
-            if entry_path.parent() != Some(path) {
-                continue;
-            }
-            let name = entry_path
-                .file_name()
-                .map(|name| name.to_string_lossy().to_string())
-                .unwrap_or_default();
-            let size = if entry.kind == EntryKind::File {
-                Some(entry.content.len() as u64)
-            } else {
-                None
-            };
-            result.push(DirEntry {
-                name,
-                kind: entry.kind,
-                size,
-                modified: Some(entry.modified),
-            });
-        }
-        result.sort_by(|left, right| left.name.cmp(&right.name));
-        Ok(result)
-    }
-
-    fn metadata(&self, path: &Path) -> Result<FileInfo, OpError> {
-        let entries = self.lock();
-        match entries.get(path) {
-            Some(entry) => Ok(FileInfo {
-                kind: entry.kind,
-                size: entry.content.len() as u64,
-                modified: Some(entry.modified),
-            }),
-            None => Err(OpError::NotFound {
-                path: path.to_path_buf(),
-            }),
-        }
-    }
-
-    fn copy_file(&self, from: &Path, to: &Path) -> Result<crate::port::CopyResult, OpError> {
+impl FakeFileSystem {
+    /// Copies the file and reports the bytes and the checksum of the source.
+    ///
+    /// WHY: the fake keeps the checksum of the source in the result of the
+    ///       copy, exactly like the adapter of the host machine. The
+    ///       verified copy compares it with the checksum of the destination,
+    ///       and the two must come from the same function of the same file
+    ///       system — otherwise every verification would fail.
+    fn copy_with_checksum(
+        &self,
+        from: &Path,
+        to: &Path,
+    ) -> Result<crate::port::CopyResult, OpError> {
         // WHY: the failure of one entry is asked for by the test, so that the
         //       job can collect it and carry on with the next entry.
         if self.fails_to_copy(from) {
@@ -569,6 +533,70 @@ impl FileSystem for FakeFileSystem {
             },
         );
         Ok(crate::port::CopyResult { bytes, checksum })
+    }
+}
+
+impl FileSystem for FakeFileSystem {
+    fn read_dir(&self, path: &Path) -> Result<Vec<DirEntry>, OpError> {
+        let entries = self.lock();
+        if !entries.contains_key(path) {
+            return Err(OpError::NotFound {
+                path: path.to_path_buf(),
+            });
+        }
+
+        let mut result: Vec<DirEntry> = Vec::new();
+        for (entry_path, entry) in entries.iter() {
+            if entry_path.parent() != Some(path) {
+                continue;
+            }
+            let name = entry_path
+                .file_name()
+                .map(|name| name.to_string_lossy().to_string())
+                .unwrap_or_default();
+            let size = if entry.kind == EntryKind::File {
+                Some(entry.content.len() as u64)
+            } else {
+                None
+            };
+            result.push(DirEntry {
+                name,
+                kind: entry.kind,
+                size,
+                modified: Some(entry.modified),
+            });
+        }
+        result.sort_by(|left, right| left.name.cmp(&right.name));
+        Ok(result)
+    }
+
+    fn metadata(&self, path: &Path) -> Result<FileInfo, OpError> {
+        let entries = self.lock();
+        match entries.get(path) {
+            Some(entry) => Ok(FileInfo {
+                kind: entry.kind,
+                size: entry.content.len() as u64,
+                modified: Some(entry.modified),
+            }),
+            None => Err(OpError::NotFound {
+                path: path.to_path_buf(),
+            }),
+        }
+    }
+
+    fn copy_file(&self, from: &Path, to: &Path) -> Result<u64, OpError> {
+        // WHY: the plain copy computes no checksum. The quick mode verifies
+        //       nothing, and a checksum that nobody compares costs time on
+        //       every byte of every copy.
+        Ok(self.copy_with_checksum(from, to)?.bytes)
+    }
+
+    fn copy_file_checked(
+        &self,
+        from: &Path,
+        to: &Path,
+    ) -> Result<crate::port::CopyResult, OpError> {
+        self.copy_with_checksum(from, to)
     }
 
     fn copy_symlink(&self, from: &Path, to: &Path) -> Result<(), OpError> {

@@ -1,6 +1,6 @@
 # The state of the project
 
-**Last updated:** 11.12.2026 · **State on GitHub:** see `git log` — the last commit carries the measurement
+**Last updated:** 15.12.2026 · **State on GitHub:** see `git log` — the last commit carries the measurement
 
 This document is the **status board**. It says where the project stands, what is running and what
 comes next. The roadmap says *what* the milestones contain; this document says *how far* they are.
@@ -36,7 +36,7 @@ commit — with the commit hash in the headline.
 
 | What | Number |
 |---|---|
-| Tests | **1546 green, 0 red, 0 skipped** — measured on 11.12.2026 on the Linux machine of the developer |
+| Tests | **1546 green, 0 red, 0 skipped** — measured on 15.12.2026 on the Linux machine of the developer |
 | Test binaries | 55 test binaries and 15 doctest collections |
 | Gates that prove themselves | **58 runs of the negative test** — every one of them turns red on a broken state and green again after the repair. Last measured on 11.12.2026 after the two new gates of the headers and of the architecture document: **PASS**, 58 of 58 |
 | The linter | `cargo clippy --workspace --all-targets --locked -- -D warnings` — **no warning** |
@@ -209,6 +209,9 @@ and in the tests:
 
 96. **The architecture document described a workspace that no longer existed.** NFR-17c asks that every crate of the workspace appears in a diagram of `docs/ARCHITECTURE.md` and that every relation of the manifests appears in a diagram — and the script that compares the two did not exist. The criterion of the acceptance read accordingly: "NOT RUN — the script that compares the document with the manifests does not exist yet". It exists now: `scripts/check-architecture-diagram.py` reads the sixteen packages of the workspace and the document, and it holds the document to three rules — every package is named, every name of the form "phaircommander-..." in the document is a package of the workspace, and every relation between two packages stands in the row of the crate that uses the other one. The document needed work: the mobile bridge and the package of the integration tests stood in no diagram, and the module table named no relation at all. The table carries a column "May use" now, and it names the eight crates of the desktop application, the core under the platform, the core under the bridge and the six crates under the tests. A gate that compares the document with the manifests is a gate that catches a rename: the diagrams carried the old name of the project for a week, and nobody noticed.
 
+
+97. **The copy of the product read every source twice.** The plain copy of the file system of the host machine called the copy of the system and then computed the checksum of the source in a second pass over the file — the bytes of the source went through the machine twice, and the copy reached 45 % of the bandwidth of the medium. The benchmark that found it did not exist: the criterion of the acceptance read "NOT RUN — the benchmark of the sequential copy does not exist yet". It exists now (`apps/phaircommander-desktop/benches/sequential_copy.rs`), and it holds a gate: it fails when the factor falls below 0.80. The reference of the factor is the reading and the writing of the same volume on the same medium — the two things a copy does — and not a second copy, because the writeback of a shared machine slows the neighbour down and the difference of two copies would measure the machine and not the copy. The interface of the file system now separates the two: `copy_file` copies without a checksum, `copy_file_checked` computes the checksum over the blocks that go to the target, and the source is read only once. The measured factor on the machine of the developer is 0.910 and 1.017 in two runs; the criterion of the acceptance AC-M2-31 is green.
+
 ## 6. The rules that follow from this milestone
 
 These rules came out of the errors. They stand here, because the next time they are just as easy to
@@ -231,7 +234,7 @@ break:
 | # | What | Why |
 |---|---|---|
 | 1 | The manual protocol of M1 on a macOS machine | The sandbox has a Linux system and no screen. The acceptance needs this protocol, otherwise M1 stays open |
-| 2 | The benchmarks of NFR-02, NFR-03 and NFR-09a | They need the release profile and a quiet tree |
+| 2 | The benchmarks of NFR-02, NFR-03, NFR-06, NFR-08 and NFR-09a | They were measured on the machine of the developer on 15.12.2026 and the criteria stand in `docs/ACCEPTANCE-CRITERIA.md`. What is missing is the number of the machine of the CI, which is a quieter one than the shared volume of the developer |
 | 3 | The third language as a product promise | The French catalogue exists and is complete, and it proves that a new language needs no change of the code. What is missing is the decision of the owner, whether the French version is shipped and maintained. |
 | 4 | The layout of the finger in M4 | The interface of the telephone stacks the panels, the rows are 44 points high, the dialogs come as a sheet from the bottom, and there is no hover |
 | 5 | The defaults of the bindings in the CI | `scripts/generate-keymap-defaults.py --check` belongs beside the other gates, so that the file of the defaults does not become stale |

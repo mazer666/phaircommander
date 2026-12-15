@@ -88,11 +88,21 @@ impl<F: FileSystem> FileSystem for CountingFileSystem<F> {
         self.inner.metadata(path)
     }
 
-    fn copy_file(&self, from: &Path, to: &Path) -> Result<CopyResult, OpError> {
+    fn copy_file(&self, from: &Path, to: &Path) -> Result<u64, OpError> {
         // WHY: the copy reads the whole file, and the volume of the read is
         //       what the requirement speaks about.
         let bytes = self.inner.metadata(from).map(|info| info.size).unwrap_or(0);
         let ergebnis = self.inner.copy_file(from, to)?;
+        self.volume.add(bytes.max(ergebnis));
+        Ok(ergebnis)
+    }
+
+    fn copy_file_checked(&self, from: &Path, to: &Path) -> Result<CopyResult, OpError> {
+        // WHY: the copy that computes the checksum reads the whole file as
+        //       well — the checksum is computed over the blocks that go to
+        //       the target, and the file is not read a second time.
+        let bytes = self.inner.metadata(from).map(|info| info.size).unwrap_or(0);
+        let ergebnis = self.inner.copy_file_checked(from, to)?;
         self.volume.add(bytes.max(ergebnis.bytes));
         Ok(ergebnis)
     }

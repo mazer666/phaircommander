@@ -1,0 +1,16 @@
+start 2026-12-15T07:19:31Z
+tree: commit 07e7618, machine: Linux x86_64, filesystem: overlay
+command: cargo bench -p phaircommander-integration-tests --bench copy_verification_read_volume -- --warm-up-time 1 --measurement-time 5
+     Running ../benches/copy_verification_read_volume.rs (/tmp/target-central/release/deps/copy_verification_read_volume-6f990ad86bd11ddf)
+Gnuplot not found, using plotters backend
+the verified copy of 4194304 bytes read 8388608 bytes — the rule of NFR-09a allows 8388608
+Benchmarking the_verified_copy_reads_at_most_twice_the_volume
+Benchmarking the_verified_copy_reads_at_most_twice_the_volume: Warming up for 1.0000 s
+Benchmarking the_verified_copy_reads_at_most_twice_the_volume: Collecting 100 samples in estimated 5.2340 s (400 iterations)
+Benchmarking the_verified_copy_reads_at_most_twice_the_volume: Analyzing
+the_verified_copy_reads_at_most_twice_the_volume
+                        time:   [12.778 ms 12.880 ms 12.997 ms]
+Found 11 outliers among 100 measurements (11.00%)
+  6 (6.00%) high mild
+  5 (5.00%) high severe
+

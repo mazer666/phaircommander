@@ -128,5 +128,10 @@ name = "bulk_operations"
 path = "../benches/bulk_operations.rs"
 harness = false
 
+[[bench]]
+name = "archive_listing"
+path = "../benches/archive_listing.rs"
+harness = false
+
 [lints]
 workspace = true
