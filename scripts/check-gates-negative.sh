@@ -1088,6 +1088,36 @@ show "^RESULT" "$SCRATCH/architecture-positive.log"
 report "the gate is green again" 0 "$positive"
 echo
 
+
+# ---------------------------------------------------------------------------
+# Gate 26 — scripts/check-benchmark-thresholds.py
+# ---------------------------------------------------------------------------
+echo "=============================================================="
+echo "Gate 26 — the thresholds of the benchmarks: scripts/check-benchmark-thresholds.py"
+echo "=============================================================="
+cp "$COPY/benches/directory_listing.rs" "$SCRATCH/directory_listing.rs"
+echo "26.1 negative run (the check of the benchmark against its threshold is removed):"
+python3 - "$COPY/benches/directory_listing.rs" <<'PYTHON'
+import re, sys
+from pathlib import Path
+path = Path(sys.argv[1])
+text = path.read_text(encoding="utf-8")
+neu = re.sub(r"\n\s*assert!\(\n.*?\n\s*\);\n", "\n", text, flags=re.DOTALL)
+assert neu != text, "the check of the benchmark was not found"
+path.write_text(neu, encoding="utf-8")
+PYTHON
+(cd "$COPY" && python3 scripts/check-benchmark-thresholds.py) > "$SCRATCH/benchmarks-negative.log" 2>&1
+negative=$?
+show "FEHLER|RESULT" "$SCRATCH/benchmarks-negative.log"
+report "the gate is red when a benchmark only prints a number" 1 "$negative"
+echo
+cp "$SCRATCH/directory_listing.rs" "$COPY/benches/directory_listing.rs"
+echo "26.2 positive run (the check of the benchmark is there again):"
+(cd "$COPY" && python3 scripts/check-benchmark-thresholds.py) > "$SCRATCH/benchmarks-positive.log" 2>&1
+positive=$?
+show "^RESULT" "$SCRATCH/benchmarks-positive.log"
+report "the gate is green again" 0 "$positive"
+echo
 echo "=============================================================="
 if [ "$failures" -eq 0 ]; then
   echo "RESULT: PASS — every gate turned red on a broken state and green again."

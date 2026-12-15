@@ -28,11 +28,12 @@ Gate 22 — the pipeline of the project: scripts/check-workflow.py
 Gate 23 — the table of the acceptance: scripts/check-acceptance-ids.py
 Gate 24 — the headers of the modules: scripts/check-module-headers.py
 Gate 25 — the architecture document: scripts/check-architecture-diagram.py
+Gate 26 — the thresholds of the benchmarks: scripts/check-benchmark-thresholds.py
 
 Every gate was run twice: once on a broken state, where it has to turn red,
 and once on the repaired state, where it has to turn green again.
 
 ==============================================================
 RESULT: PASS — every gate turned red on a broken state and green again.
-Gates proved: 58
+Gates proved: 60
 EXIT=0

@@ -21,6 +21,10 @@ The milestone column follows the roadmap of the binding specification,
 - **The benchmark of the listing of an archive** in `benches/archive_listing.rs` — it measures
   the listing of an archive of 5,000 entries and fails when the time is above 500 ms
   (NFR-08, AC-M2-32).
+- **The gate of the thresholds of the benchmarks** in
+  `scripts/check-benchmark-thresholds.py` — every benchmark of the project names a threshold
+  and checks the measurement against it. A benchmark that only prints a number holds no
+  gate, and nothing proved that the six benchmarks of the project held one.
 - **The release plan** in [`docs/ROADMAP.md`](docs/ROADMAP.md) — the schedule that
   triggers the shipping of the binaries:
   - The releases **Alpha 1** (0.1.0-alpha.1) through **Release 1.0** (1.0.0), each with the
