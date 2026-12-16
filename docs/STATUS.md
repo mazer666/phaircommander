@@ -36,8 +36,8 @@ commit — with the commit hash in the headline.
 
 | What | Number |
 |---|---|
-| Tests | **1663 green, 0 red, 0 skipped** — measured on 17.12.2026 on the Linux machine of the developer |
-| Test binaries | 83 test binaries and 15 doctest collections |
+| Tests | **1668 green, 0 red, 0 skipped** — measured on 17.12.2026 on the Linux machine of the developer |
+| Test binaries | 84 test binaries and 15 doctest collections |
 | Gates that prove themselves | **60 runs of the negative test** — every one of them turns red on a broken state and green again after the repair. Last measured on 15.12.2026 after the new gate of the thresholds of the benchmarks and after the repair of the gate of the copy: **PASS**, 60 of 60. One run of the first attempt failed for a reason of the machine — the disk of the container was full — and not for a reason of the gate; the run was repeated on a disk with room and it was green |
 | The linter | `cargo clippy --workspace --all-targets --locked -- -D warnings` — **no warning** |
 | The formatting | `cargo fmt --all -- --check` — **without a deviation** |
@@ -367,6 +367,28 @@ file, and the product had no checksum to compare it with. The module
 value that `sha256sum` prints on a Linux machine and `shasum -a 256` prints on a macOS machine. The
 test compares the value of the product with the value of the tool for the same content, and the value
 is written down in the test next to the command that produced it.
+124. **The viewer knew five image formats and no size of an image.** AC-M1-33 (FR-53) names a test that
+opens one file per format — PNG, JPEG, GIF, WebP, BMP and TIFF — and asserts the detected format
+and the dimensions of the picture. The test did not exist, and the reason of the "NOT RUN" named
+only the missing test; the deeper gap was in the product: the viewer recognised five formats, knew
+no size of any picture, and refused the TIFF that the criterion names beside the other five. The
+module `crates/phaircommander-viewer/src/image/dimensions.rs` reads the size out of the head of the
+file, and every format keeps it in its own place: the PNG in the block of the head, the GIF in two
+bytes each, the bitmap in two different headers, the JPEG in a marker that may lie anywhere in the
+head, the WebP in its first block, the TIFF in a list of tags that may stand in either of the two byte
+orders. The six pictures of the test are real files that came with the repository, so that the test
+needs no tool of its own. The lesson is the one of the third round: a criterion names a test — and
+the test of the criterion often names a product that is missing as well.
+125. **A test of the queue raced with the worker, and the night run caught it.** The pipeline of the
+commit `049f256` ended with 11 of 12 jobs: the night run failed with the message "the change
+destination is not allowed while the job is done". The test built the queue with one worker and
+then changed the target of the job — but a change of the target is only allowed while the job
+waits (FR-22k), and the worker had carried the job out in the meantime. On the machine of the
+developer the test passed, because the worker was slower than the test; the race shows itself only
+on a fast machine, and the night run is the job that shows it. The queue of that test now gets no
+worker at all, so that the job waits for sure; thirty runs of the crate in a row are green. The
+lesson is the one of the first round: a test that wants a job in the state *waiting* must not race
+against a worker.
 
 ## 6. The rules that follow from this milestone
 

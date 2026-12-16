@@ -156,8 +156,12 @@ fn a_job_that_has_nothing_to_repeat_refuses_the_retry() {
 #[test]
 fn the_priority_of_a_job_can_be_changed_while_it_waits() {
     // arrange
+    // WHY: a change of the priority is only allowed while the job waits
+    //       (FR-22k). The queue therefore gets no worker at all — a worker
+    //       would take the job and the test would race with it. The night
+    //       run of the pipeline found this race on a fast machine.
     let fs = file_system();
-    let queue = JobQueue::new(fs.clone(), 1);
+    let queue = JobQueue::new(fs.clone(), 0);
     let id = queue.enqueue(copy_job("/photos", "/backup"));
 
     // act
@@ -192,8 +196,12 @@ fn the_list_of_the_jobs_shows_the_order_of_the_execution() {
 #[test]
 fn the_destination_of_a_job_can_be_changed_while_it_waits() {
     // arrange
+    // WHY: a new target is only allowed while the job waits (FR-22k). The
+    //       queue therefore gets no worker at all — a worker would take the
+    //       job and the test would race with it. The night run of the
+    //       pipeline found this race on a fast machine.
     let fs = file_system();
-    let queue = JobQueue::new(fs.clone(), 1);
+    let queue = JobQueue::new(fs.clone(), 0);
     let id = queue.enqueue(copy_job("/photos", "/backup"));
 
     // act

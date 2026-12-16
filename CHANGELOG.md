@@ -149,6 +149,12 @@ The milestone column follows the roadmap of the binding specification,
 
 ### Fixed
 
+- **A test of the queue raced with the worker** — the tests `the_destination_of_a_job_can_be_changed_while_it_waits`
+  and `the_priority_of_a_job_can_be_changed_while_it_waits` built the queue with one worker and
+  then changed the job. A change is only allowed while the job waits, and the worker had carried
+  the job out on a fast machine — the night run of the pipeline caught it. The queue of those
+  tests now gets no worker at all, so that the job waits for sure (FR-22k).
+
 - **The empty key produced an empty label** — the lookup answered a key that no catalogue knows
   with the key itself, and the empty key is the empty text. A label that is empty cannot be
   diagnosed, so the lookup answers the empty key with a question mark now (FR-122).
