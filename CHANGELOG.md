@@ -14,6 +14,18 @@ The milestone column follows the roadmap of the binding specification,
 
 ### Added
 
+- **Nine integration tests of the configuration, of the operations and of the surface** —
+  `copy_mode_defaults`, `the_security_rules_are_configurable`,
+  `the_corporate_profile_enables_every_rule` and `the_three_guarantees_cannot_be_switched_off`
+  in the crate of the configuration, `basic_operations`, `rename_is_atomic_per_selection` and
+  `directory_comparison` in the crate of the operations, and `contrast_ratios` and
+  `job_cue_shows_the_state` in the crate of the interface. They close the criteria AC-M1-09,
+  AC-M2-34, AC-M2-42, AC-M2-43, AC-M2-45, AC-M2-12 and AC-M2-17, and they carry AC-M1-05 and
+  AC-M1-11 on a measured half (FR-20, FR-22b, FR-22g, FR-41, FR-79, NFR-11, NFR-29, NFR-30,
+  NFR-32).
+- **The cue of the job carries the bytes and the item that is working** — the row of the list of
+  the surface knows the number of the bytes that are done, the number of the bytes that have to
+  be done and the name of the item the job is working on (FR-22g).
 - **Five integration tests of the queue of the jobs** in
   `crates/phaircommander-ops/tests/` — `queued_job_is_editable`,
   `running_job_can_be_paused_and_cancelled`, `job_reports_progress_and_can_be_cancelled`,
@@ -100,6 +112,10 @@ The milestone column follows the roadmap of the binding specification,
 
 ### Fixed
 
+- **A move with a selection moved nothing** — the executor removed the source of a move only
+  when the job carried no restriction, and every job of the application carries one. The items of
+  the selection go into the trash now, and the whole directory when the job is not limited
+  (FR-20).
 - **The conflict policy of a job was lost when the job started** — the queue wrote the
   change of the policy into the history of the job and nowhere else, so the copy of the
   job ran with the policy of the moment it was created. The job carries the policy now,

@@ -36,8 +36,8 @@ commit — with the commit hash in the headline.
 
 | What | Number |
 |---|---|
-| Tests | **1599 green, 0 red, 0 skipped** — measured on 16.12.2026 on the Linux machine of the developer |
-| Test binaries | 71 test binaries and 15 doctest collections |
+| Tests | **1636 green, 0 red, 0 skipped** — measured on 16.12.2026 on the Linux machine of the developer |
+| Test binaries | 80 test binaries and 15 doctest collections |
 | Gates that prove themselves | **60 runs of the negative test** — every one of them turns red on a broken state and green again after the repair. Last measured on 15.12.2026 after the new gate of the thresholds of the benchmarks and after the repair of the gate of the copy: **PASS**, 60 of 60. One run of the first attempt failed for a reason of the machine — the disk of the container was full — and not for a reason of the gate; the run was repeated on a disk with room and it was green |
 | The linter | `cargo clippy --workspace --all-targets --locked -- -D warnings` — **no warning** |
 | The formatting | `cargo fmt --all -- --check` — **without a deviation** |
@@ -300,6 +300,37 @@ dependency itself. The check of the licences runs in the pipeline and is green (
 49668648410 on the commit 188cbe7), and the dependency tree carries no copyleft — but the
 wording of the criterion has to be brought into line with the decision before it can stand on
 a result.
+
+117. **A move with a selection moved nothing.** The executor removed the source of a move only
+when the job carried no restriction — and every job of the application carries one, because the
+user selects the entries and the job is limited to the selection. Every move of the product
+therefore copied the files and left them where they were. The executor removes the items of the
+selection now, and the whole directory when the job is not limited. The test
+`basic_operations` proves it: the source of the move is in the trash and the target holds the
+content.
+
+118. **The cue of the job carried neither the bytes nor the item that was working.** The
+progress of a job knows the bytes that are done, the bytes that have to be done and the name of
+the current item since FR-22g — the fields were in the structure of the progress. The row of the
+list of the surface knew the number of the items, the rate and the estimate, and not the rest.
+The row carries the bytes and the name of the item now, and the adapter of the desktop hands
+them over. The test `job_cue_shows_the_state` reads the six values of the criterion.
+
+119. **Nine criteria of the configuration, of the operations and of the surface stood on "NOT
+RUN" with an implementation that has been there for a long time.** The switches of the six rules
+of section 9.7, the profiles `standard` and `corporate`, the three guarantees that no switch can
+break, the contrast ratio of the theme and the comparison of two directories — all of it is in
+the crates. The nine tests of this round close AC-M1-09, AC-M2-34, AC-M2-42, AC-M2-43, AC-M2-45,
+AC-M2-12 and AC-M2-17, and AC-M1-05 and AC-M1-11 stand on a measured half, because their manual
+part needs a machine with a display.
+
+120. **The registry of the container was older than the lock file of the workspace.** The cache
+held `ab_glyph 0.2.32`, the lock file names `0.2.33`, and every build with the flag `--offline`
+failed with the message that the package `bitflags` was not found. The cache of the workspace
+lies in `/workspace/cargo-home` and has to be copied to the local directory
+`/tmp/cargo-central` — 1.2 GB over the network of the container, and it takes more than four
+minutes. A build without the flag `--offline` fetches what is missing and is the way out of the
+hole.
 
 ## 6. The rules that follow from this milestone
 
