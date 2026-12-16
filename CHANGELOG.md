@@ -14,6 +14,18 @@ The milestone column follows the roadmap of the binding specification,
 
 ### Added
 
+- **The size of an image** — `crates/phaircommander-viewer/src/image/dimensions.rs`. The viewer
+  reads the width and the height out of the head of the file, and every format keeps them in its own
+  place: the PNG in the block of the head, the GIF in two bytes each, the bitmap in two different
+  headers, the JPEG in a marker that may lie anywhere in the head, the WebP in its first block, the
+  TIFF in a list of tags that may stand in either of the two byte orders.
+- **The format of the TIFF** — the viewer recognises it now, in both of its byte orders, and the
+  preview of the desktop carries it to the drawing with the extension `tif`.
+- **The test of the image formats** — `image_formats` in `crates/phaircommander-viewer/tests/`. It
+  opens one file per format (PNG, JPEG, GIF, BMP, WebP, TIFF), asserts the detected format and the
+  size of the picture. The six pictures live under `tests/fixtures/` and came with the repository.
+  It closes the criterion AC-M1-33.
+
 - **The profile system of the interface** — `crates/phaircommander-config/src/profile.rs` and
   `crates/phaircommander-config/src/profile/resolve.rs`. A profile is read from a TOML document,
   it decides about the areas of the surface, about the commands and about single commands, and it

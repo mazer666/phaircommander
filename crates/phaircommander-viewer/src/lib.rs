@@ -41,7 +41,7 @@ pub mod reader;
 pub use content::{ContentKind, OpenedFile};
 pub use encoding::Encoding;
 pub use hex::{HexDump, HexLine};
-pub use image::ImageFormat;
+pub use image::{ImageDimensions, ImageFormat};
 pub use metadata::{FileMetadata, MetadataError};
 pub use policy::{ReadPolicy, ReadTrigger};
 pub use reader::{ViewerError, ViewerReader};

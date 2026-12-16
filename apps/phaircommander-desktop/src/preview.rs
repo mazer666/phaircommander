@@ -283,6 +283,33 @@ mod tests {
     }
 
     #[test]
+    fn a_picture_of_the_tagged_format_is_shown_as_a_picture() {
+        // arrange
+        // WHY: the tagged format writes its head in one of two orders — the
+        //       preview must reach the drawing with both of them.
+        for (name, kopf) in [
+            (
+                "phaircommander-preview-picture.tif",
+                b"II\x2A\x00".as_slice(),
+            ),
+            (
+                "phaircommander-preview-picture-mm.tif",
+                b"MM\x00\x2A".as_slice(),
+            ),
+        ] {
+            let datei = TempFile::with_content(name, kopf);
+
+            // act
+            let vorschau = source().preview(&datei.path);
+
+            // assert
+            let vorschau = vorschau.unwrap_or_else(|| panic!("the file should have been read"));
+            assert!(vorschau.is_image());
+            assert_eq!(vorschau.image_extension(), Some("tif"));
+        }
+    }
+
+    #[test]
     fn a_file_that_does_not_exist_has_no_preview() {
         // arrange
         let source = source();

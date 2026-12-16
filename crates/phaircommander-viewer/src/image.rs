@@ -17,6 +17,10 @@
 //! assert_eq!(format, Some(ImageFormat::Png));
 //! ```
 
+mod dimensions;
+
+pub use dimensions::ImageDimensions;
+
 /// The format of an image.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash)]
 pub enum ImageFormat {
@@ -34,17 +38,26 @@ pub enum ImageFormat {
 
     /// The WebP of the Google.
     WebP,
+
+    /// The Tagged Image File Format.
+    ///
+    /// WHY: the criterion of the acceptance names the TIFF beside the other
+    ///       five formats, and the TIFF is common in the scanning of
+    ///       documents — a format the viewer would refuse would be a hole
+    ///       that the user meets at once.
+    Tiff,
 }
 
 impl ImageFormat {
     /// Every format, in a stable order.
-    pub const fn all() -> [ImageFormat; 5] {
+    pub const fn all() -> [ImageFormat; 6] {
         [
             ImageFormat::Png,
             ImageFormat::Jpeg,
             ImageFormat::Gif,
             ImageFormat::Bmp,
             ImageFormat::WebP,
+            ImageFormat::Tiff,
         ]
     }
 
@@ -56,6 +69,7 @@ impl ImageFormat {
             Self::Gif => "GIF",
             Self::Bmp => "BMP",
             Self::WebP => "WebP",
+            Self::Tiff => "TIFF",
         }
     }
 
@@ -71,6 +85,7 @@ impl ImageFormat {
             Self::Gif => "gif",
             Self::Bmp => "bmp",
             Self::WebP => "webp",
+            Self::Tiff => "tif",
         }
     }
 
@@ -86,6 +101,10 @@ impl ImageFormat {
             Self::Gif => b"GIF8",
             Self::Bmp => b"BM",
             Self::WebP => b"RIFF",
+            // WHY: the TIFF writes its numbers in one of two orders — the
+            //       mark that is given here is the one of the little end,
+            //       the other one stands in the reader.
+            Self::Tiff => b"II\x2A\x00",
         }
     }
 
@@ -118,6 +137,11 @@ impl ImageFormat {
                 // WHY: the RIFF format carries the name of the format
                 //       inside it, four bytes after the mark.
                 ImageFormat::WebP => bytes.starts_with(format.mark()) && &bytes[8..12] == b"WEBP",
+                // WHY: the TIFF writes its numbers in one of two orders, and
+                //       the mark says which one it is.
+                ImageFormat::Tiff => {
+                    bytes.starts_with(b"II\x2A\x00") || bytes.starts_with(b"MM\x00\x2A")
+                }
                 _ => bytes.starts_with(format.mark()),
             };
             if passt {
@@ -125,6 +149,22 @@ impl ImageFormat {
             }
         }
         None
+    }
+
+    /// Reads the size of the picture of this format.
+    ///
+    /// WHY: the size belongs to the picture and not to the name of the file.
+    ///       The reader therefore looks at the bytes of the file and not at
+    ///       its name (FR-53).
+    ///
+    /// EXAMPLE:
+    /// ```no_run
+    /// use phaircommander_viewer::image::ImageFormat;
+    ///
+    /// assert_eq!(ImageFormat::Png.dimensions(b"not an image"), None);
+    /// ```
+    pub fn dimensions(&self, bytes: &[u8]) -> Option<dimensions::ImageDimensions> {
+        dimensions::ImageDimensions::of(*self, bytes)
     }
 }
 
