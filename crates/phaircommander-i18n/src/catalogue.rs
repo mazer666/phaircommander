@@ -223,6 +223,15 @@ impl Translator {
             }
         }
 
+        // WHY: an empty key is a mistake of the caller and not a missing
+        //       translation. The key itself would be the empty text, and an
+        //       empty label cannot be diagnosed. The question mark is a sign
+        //       that no readable text stands behind the key, and it is the
+        //       same in every language.
+        if key.is_empty() {
+            return "?".to_string();
+        }
+
         key.to_string()
     }
 
@@ -305,18 +314,35 @@ impl Translator {
             bundles.push(bundle);
         }
 
+        Ok(Self::from_bundles(chain, bundles, keys))
+    }
+
+    /// Builds a translator out of the bundles that the caller supplies.
+    ///
+    /// WHY: the lookup walks the bundles of the chain in the order of the
+    ///       chain, and a bundle that lacks a key must not stop the walk.
+    ///       The reader of the shipped catalogues is one caller of this
+    ///       function, and the test of the fallback to English is another
+    ///       one: the promise of the fallback therefore does not depend on
+    ///       the files under `locales/`, which carry every key in every
+    ///       language.
+    fn from_bundles(
+        chain: Vec<Locale>,
+        bundles: Vec<FluentBundle<FluentResource>>,
+        keys: BTreeSet<String>,
+    ) -> Self {
         // WHY: the formats belong to the language of the translator — the
         //       first locale of the chain. A locale that the data of CLDR
         //       does not know falls back to English, which is the fallback of
         //       the whole product.
         let formats = LocaleFormat::for_tag(chain[0].as_str()).ok();
 
-        Ok(Self {
+        Self {
             chain,
             bundles,
             keys,
             formats,
-        })
+        }
     }
 }
 
@@ -412,6 +438,69 @@ fn build_bundle(
     Ok((bundle, identifiers))
 }
 
+/// Builds a bundle of a locale out of one source.
+///
+/// WHY: the helper belongs to the tests. The shipped catalogues carry every
+///       key in every language, so a catalogue that really lacks a key
+///       exists only in a test.
+///
+/// WHY: the shipped catalogues carry every key in every language, so a
+///       catalogue that really lacks a key cannot be read from the files
+///       under `locales/`. The function builds such a bundle, and the test
+///       of the fallback to English uses it to prove the promise of the
+///       specification (FR-122) with a catalogue that lacks the key.
+#[cfg(test)]
+fn bundle_from_source(
+    locale: &Locale,
+    source: &str,
+) -> Result<(FluentBundle<FluentResource>, BTreeSet<String>), CatalogueError> {
+    let language: LanguageIdentifier = locale.identifier().clone();
+
+    let mut bundle = FluentBundle::new(vec![language]);
+    // WHY: the isolation marks of Fluent are invisible characters around
+    //       every placeholder. They are correct for a bidirectional text and
+    //       wrong for a file manager that compares a translated label with a
+    //       key.
+    bundle.set_use_isolating(false);
+    bundle
+        .add_builtins()
+        .map_err(|error| CatalogueError::Rejected {
+            path: format!("the built-in functions of the locale {locale}"),
+            problems: vec![error.to_string()],
+        })?;
+
+    let mut identifiers = BTreeSet::new();
+    let path = format!("the source of the locale {locale}");
+
+    let resource = FluentResource::try_new(source.to_string()).map_err(|(_, errors)| {
+        CatalogueError::InvalidSyntax {
+            path: path.clone(),
+            problems: errors
+                .iter()
+                .map(|error| error.to_string())
+                .collect::<Vec<String>>(),
+        }
+    })?;
+
+    for entry in resource.entries() {
+        if let Entry::Message(message) = entry {
+            identifiers.insert(message.id.name.to_string());
+        }
+    }
+
+    bundle
+        .add_resource(resource)
+        .map_err(|errors| CatalogueError::Rejected {
+            path: path.clone(),
+            problems: errors
+                .iter()
+                .map(|error| error.to_string())
+                .collect::<Vec<String>>(),
+        })?;
+
+    Ok((bundle, identifiers))
+}
+
 /// Formats the message of a key, or {None} when the bundle does not hold it.
 fn format_message(
     bundle: &FluentBundle<FluentResource>,
@@ -472,66 +561,6 @@ pub enum CatalogueError {
 }
 
 #[cfg(test)]
-// WHY: a test may fail loudly when its arrangement is wrong. The rule that
-// forbids a panic applies to the production code, and it is enforced there.
-mod tests {
-    use super::*;
-
-    /// The translator of a locale, or a panic with the reason.
-    fn translator(directory: &str) -> Translator {
-        let locale = Locale::of(directory);
-        match Translator::new(locale) {
-            Ok(translator) => translator,
-            Err(error) => panic!("the catalogue should be readable: {error}"),
-        }
-    }
-
-    #[test]
-    fn a_number_that_carries_a_value_is_written_with_the_separators_of_the_locale() {
-        // act
-        let german = translator("de").text_with_arguments(
-            "panel-status-entries",
-            &[("count".to_string(), MessageValue::Number(1_234))],
-        );
-        let english = translator("en").text_with_arguments(
-            "panel-status-entries",
-            &[("count".to_string(), MessageValue::Number(1_234))],
-        );
-        let one = translator("en").text_with_arguments(
-            "panel-status-entries",
-            &[("count".to_string(), MessageValue::Number(1))],
-        );
-
-        // assert
-        // WHY: the number is handed over as a number and not as a text. The
-        //       catalogue therefore writes it with the separators of its own
-        //       language, and the German one carries the point where the
-        //       English one carries the comma (FR-123).
-        assert!(
-            german.contains("1.234"),
-            "the German catalogue should write the point: {german}"
-        );
-        assert!(
-            english.contains("1,234"),
-            "the English catalogue should write the comma: {english}"
-        );
-        // WHY: the plural rule selects with the raw number, and the text
-        //       shows the number of the language.
-        assert_eq!(one, "1 entry");
-    }
-
-    #[test]
-    fn a_text_that_carries_a_value_reaches_the_message() {
-        // act
-        let text = translator("en").text_with_arguments(
-            "error-transfer-same-panel",
-            &[("side".to_string(), MessageValue::Text("left".to_string()))],
-        );
-
-        // assert
-        assert!(
-            text.contains("left"),
-            "the message should carry the value: {text}"
-        );
-    }
-}
+// WHY: the tests live in a file of their own, so that the module of the
+//       catalogue stays small enough to be read at once.
+mod tests;

@@ -423,4 +423,37 @@ mod tests {
         // assert
         assert!(matches!(result, Err(FormatError::UnknownLocale { .. })));
     }
+
+    #[test]
+    fn locale_format_follows_the_locale_and_not_the_build_machine() {
+        // WHY: FR-123 — the numbers, the sizes, the dates and the times of
+        //       the interface follow the locale of the user. The rules live
+        //       in the data of CLDR, so the separators follow the locale and
+        //       not the machine on which the program was built.
+        // arrange
+        let english = format("en-US");
+        let german = format("de-DE");
+
+        // act
+        let english_size = english.size(1_234_567);
+        let german_size = german.size(1_234_567);
+        let english_date = english.date(moment());
+        let german_date = german.date(moment());
+        let english_time = english.time(moment());
+        let german_time = german.time(moment());
+
+        // assert
+        // WHY: a size of 1 234 567 bytes is 1,2 MB with the decimal units.
+        assert_eq!(english_size, "1.2 MB");
+        assert_eq!(german_size, "1,2 MB");
+        // WHY: English writes the month before the day, German writes the
+        //       day before the month.
+        assert!(english_date.starts_with("May"), "{english_date}");
+        assert!(german_date.starts_with("17"), "{german_date}");
+        assert!(german_date.contains("05.2024"), "{german_date}");
+        // WHY: English writes the afternoon with the twelve-hour form,
+        //       German with the twenty-four-hour form.
+        assert!(english_time.contains("PM"), "{english_time}");
+        assert_eq!(german_time, "14:30");
+    }
 }
