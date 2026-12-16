@@ -28,6 +28,7 @@
 pub mod edit;
 pub mod loader;
 pub mod notice;
+pub mod profile;
 pub mod rule;
 pub mod schema;
 pub mod security;
@@ -39,6 +40,9 @@ pub use loader::{
     parse_toml_or_safe,
 };
 pub use notice::{ConfigNotice, NoticeSeverity};
+pub use profile::{
+    CommandVisibility, PanelFlags, PlatformOverride, Profile, ProfileError, ResolvedInterface,
+};
 pub use rule::{SecurityRule, SecurityRuleId, SecurityRuleSource, SecurityRuleState};
 pub use schema::{
     Advanced, Appearance, Archives, Config, General, Input, InputBindings, KeymapOverrides, Panels,
