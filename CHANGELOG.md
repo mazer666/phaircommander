@@ -14,6 +14,15 @@ The milestone column follows the roadmap of the binding specification,
 
 ### Added
 
+- **The counters of the reports of the cue** — a job carries the number of the reports that the queue
+  passed on and the number of the reports that the queue dropped, and the state of the job carries
+  them too. The limit of ten reports per second is now visible instead of being a rule in a comment
+  (NFR-09b).
+- **Four integration tests of the queue** — `the_job_cue_update_rate`,
+  `the_interface_thread_is_not_blocked`, `no_operation_blocks_the_interface` and
+  `operations_target_the_active_panel` in `crates/phaircommander-ops/tests/`. They close the criteria
+  AC-M1-46, AC-M1-06, AC-M1-44 and AC-M1-02 (FR-16, FR-21, NFR-09, NFR-09b).
+
 - **The size of an image** — `crates/phaircommander-viewer/src/image/dimensions.rs`. The viewer
   reads the width and the height out of the head of the file, and every format keeps them in its own
   place: the PNG in the block of the head, the GIF in two bytes each, the bitmap in two different

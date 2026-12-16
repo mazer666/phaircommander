@@ -36,8 +36,8 @@ commit — with the commit hash in the headline.
 
 | What | Number |
 |---|---|
-| Tests | **1668 green, 0 red, 0 skipped** — measured on 17.12.2026 on the Linux machine of the developer |
-| Test binaries | 84 test binaries and 15 doctest collections |
+| Tests | **1672 green, 0 red, 0 skipped** — measured on 17.12.2026 on the Linux machine of the developer |
+| Test binaries | 88 test binaries and 15 doctest collections |
 | Gates that prove themselves | **60 runs of the negative test** — every one of them turns red on a broken state and green again after the repair. Last measured on 17.12.2026 on the commit `3c80453`, after the new gate of the thresholds of the benchmarks and after the repair of the gate of the copy: **PASS**, 60 of 60. One run of the first attempt failed for a reason of the machine — the disk of the container was full — and not for a reason of the gate; the run was repeated on a disk with room and it was green |
 | The linter | `cargo clippy --workspace --all-targets --locked -- -D warnings` — **no warning** |
 | The formatting | `cargo fmt --all -- --check` — **without a deviation** |
@@ -389,6 +389,16 @@ on a fast machine, and the night run is the job that shows it. The queue of that
 worker at all, so that the job waits for sure; thirty runs of the crate in a row are green. The
 lesson is the one of the first round: a test that wants a job in the state *waiting* must not race
 against a worker.
+126. **The limit of the reports of the cue had no counter, and four criteria had no test.** Four criteria
+of the queue stood on "NOT RUN" with the reason that the test was missing: the rate of the cue (NFR-09b),
+the thread of the interface that a copy may not block (FR-21, NFR-09) and the target of an operation
+(FR-16). The tests are written now, and the test of the rate showed what was missing in the product:
+the queue did pass on at most ten reports per second, but **nothing counted them**. A limit that cannot
+be counted cannot be watched — the interface had no way to tell a job that reports often from a job
+that reports rarely, and a test could only measure the rate with a clock in its hand. The state of a
+job carries the two counters now: the reports that the queue passed on and the reports that it
+dropped. The other three tests needed no change in the product: the work of the operations already
+ran on the threads of the queue, and the operation already named its target.
 
 ## 6. The rules that follow from this milestone
 

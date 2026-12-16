@@ -164,6 +164,10 @@ impl ProgressSink for QueueSink {
     fn report(&mut self, update: ProgressUpdate) {
         let now = Instant::now();
         if now.duration_since(self.last_report) < REPORT_INTERVAL {
+            // WHY: the report is counted as dropped, so that the state of
+            //       the job says how many reports the limit has swallowed
+            //       (NFR-09b).
+            self.count_dropped();
             return;
         }
         self.last_report = now;
@@ -191,9 +195,29 @@ impl ProgressSink for QueueSink {
         //       progress that never says how long the job will take.
         record.job.progress.bytes_per_second = update.bytes_per_second;
         record.job.progress.eta_seconds = update.eta_seconds;
+        record.job.updates += 1;
         if update.state != JobState::Running {
             record.job.state = update.state;
         }
+    }
+}
+
+impl QueueSink {
+    /// Counts the report that the limit has dropped.
+    fn count_dropped(&self) {
+        let mut state = self
+            .inner
+            .state
+            .lock()
+            .unwrap_or_else(|error| error.into_inner());
+        let Some(record) = state
+            .records
+            .iter_mut()
+            .find(|record| record.job.id == self.id)
+        else {
+            return;
+        };
+        record.job.dropped_updates += 1;
     }
 }
 

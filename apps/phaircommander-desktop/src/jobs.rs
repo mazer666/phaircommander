@@ -156,6 +156,8 @@ mod tests {
                 eta_seconds: None,
             },
             rules: phaircommander_ops::copy::CopyPolicy::strict(),
+            updates: 0,
+            dropped_updates: 0,
             errors: vec![
                 JobError::new(
                     PathBuf::from("/photos/a.txt"),

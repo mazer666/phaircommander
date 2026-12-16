@@ -352,6 +352,18 @@ pub struct JobSnapshot {
     ///       changes it while the job waits (FR-22i) and the changed policy
     ///       has to be the one the job works with.
     pub policy: ConflictPolicy,
+
+    /// The number of the reports that the queue passed on.
+    ///
+    /// WHY: the interface reads the state of the job, and the state has to
+    ///       say how often the job was told about its progress (NFR-09b).
+    pub updates: u64,
+
+    /// The number of the reports that the queue dropped.
+    ///
+    /// WHY: the queue passes on at most ten reports per second, and the
+    ///       reports it drops are the proof that the limit has teeth.
+    pub dropped_updates: u64,
 }
 
 /// A job of the queue.
@@ -401,6 +413,15 @@ pub struct Job {
     ///       with the file that was overwritten and once with the rule that
     ///       was shown next to it in the list of the jobs (FR-22i).
     pub policy: ConflictPolicy,
+
+    /// The number of the reports that the queue passed on.
+    ///
+    /// WHY: the counter belongs to the job, because the queue counts the
+    ///       reports of every job on its own (NFR-09b).
+    pub updates: u64,
+
+    /// The number of the reports that the queue dropped.
+    pub dropped_updates: u64,
 }
 
 impl Job {
@@ -426,6 +447,8 @@ impl Job {
             restricted_items: None,
             rules: CopyPolicy::strict(),
             policy: ConflictPolicy::default(),
+            updates: 0,
+            dropped_updates: 0,
         }
     }
 
@@ -569,6 +592,8 @@ impl Job {
             restricted_items: self.restricted_items.clone(),
             rules: self.rules,
             policy: self.policy,
+            updates: self.updates,
+            dropped_updates: self.dropped_updates,
         }
     }
 }
