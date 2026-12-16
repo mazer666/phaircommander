@@ -131,6 +131,18 @@ syntect = "5"
 tree-sitter = "0.27"
 
 # ---------------------------------------------------------------------------
+# Checksums of the metadata view.
+#
+# `sha2` computes the SHA-256 of a file. The metadata view of the viewer
+# shows the checksum of a file, and the value has to be the one that an
+# independent tool computes for the same file — `sha256sum` on a Linux
+# machine, `shasum -a 256` on a macOS machine. A checksum that only the
+# product can compute would be of no use to a user who wants to compare it
+# with a value from somewhere else.
+# ---------------------------------------------------------------------------
+sha2 = "0.11"
+
+# ---------------------------------------------------------------------------
 # Test and benchmark tooling.
 # ---------------------------------------------------------------------------
 proptest = "1"
