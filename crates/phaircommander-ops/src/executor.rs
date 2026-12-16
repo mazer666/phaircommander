@@ -36,7 +36,7 @@
 //! BOUNDARY: this module works through the [{crate::port::FileSystem}] of the
 //!       operations. It never touches a file system on its own.
 
-use std::path::Path;
+use std::path::{Path, PathBuf};
 
 use crate::copy::{CopyRequest, execute_copy};
 use crate::error::{JobError, OpError};
@@ -128,14 +128,25 @@ pub fn execute(
                 .with_restriction(job.restricted_items.clone());
             let outcome = execute_copy(fs, &request, context)?;
             let mut errors = outcome.errors;
-            if errors.is_empty()
-                && job.restricted_items.is_none()
-                && let Err(error) = remove_entry(fs, source)
-            {
-                errors.push(
-                    JobError::new(source.clone(), error.code(), error.to_string(), false)
-                        .with_arguments(error.message_arguments()),
-                );
+            // WHY: the source of a move goes into the trash, so that the user
+            //       can undo the move. A move that is limited to a selection
+            //       removes the items of the selection and not the whole
+            //       directory — and it removes them at all. A move that
+            //       copied the files and left them where they were was a
+            //       copy that the user did not ask for (FR-20).
+            if errors.is_empty() {
+                let sources: Vec<PathBuf> = match &job.restricted_items {
+                    Some(items) if !items.is_empty() => items.clone(),
+                    _ => vec![source.clone()],
+                };
+                for path in sources {
+                    if let Err(error) = remove_entry(fs, &path) {
+                        errors.push(
+                            JobError::new(path.clone(), error.code(), error.to_string(), false)
+                                .with_arguments(error.message_arguments()),
+                        );
+                    }
+                }
             }
             Ok(JobResult {
                 state: state_of(&errors),

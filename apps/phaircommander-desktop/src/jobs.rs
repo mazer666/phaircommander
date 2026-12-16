@@ -72,6 +72,8 @@ fn summary_of(snapshot: &JobSnapshot) -> JobSummary {
         progress.items_done,
         progress.items_total,
     )
+    .with_bytes(progress.bytes_done, progress.bytes_total)
+    .with_current_item(progress.current_item.clone())
     .with_rate(progress.bytes_per_second)
     .with_eta(progress.eta_seconds);
 

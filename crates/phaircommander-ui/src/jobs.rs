@@ -184,6 +184,21 @@ pub struct JobSummary {
     state: JobState,
     items_done: u64,
     items_total: u64,
+    /// The number of bytes that are done.
+    ///
+    /// WHY: the cue shows the bytes against the total of the bytes, and not
+    ///       only the number of the items. A copy of ten gigabytes of big
+    ///       files and a copy of ten gigabytes of small files have the same
+    ///       number of items and a very different amount of work (FR-22g).
+    bytes_done: u64,
+    /// The number of bytes that have to be done.
+    bytes_total: u64,
+    /// The name of the item the job is working on.
+    ///
+    /// WHY: the user sees which file the job is at. Without the name the job
+    ///       runs into the dark, and a user who wants to know whether the
+    ///       copy is stuck has nothing to look at (FR-22g).
+    current_item: Option<String>,
     rate: Option<u64>,
     eta: Option<u64>,
     error: Option<JobError>,
@@ -204,10 +219,59 @@ impl JobSummary {
             state,
             items_done,
             items_total,
+            bytes_done: 0,
+            bytes_total: 0,
+            current_item: None,
             rate: None,
             eta: None,
             error: None,
         }
+    }
+
+    /// The row with the bytes of the job.
+    ///
+    /// EXAMPLE:
+    /// ```no_run
+    /// use phaircommander_ui::jobs::{JobKind, JobState, JobSummary};
+    ///
+    /// let summary = JobSummary::new(1, JobKind::Copy, JobState::Running, 3, 10)
+    ///     .with_bytes(300, 1_000);
+    /// assert_eq!(summary.bytes_done(), 300);
+    /// ```
+    pub const fn with_bytes(mut self, bytes_done: u64, bytes_total: u64) -> Self {
+        self.bytes_done = bytes_done;
+        self.bytes_total = bytes_total;
+        self
+    }
+
+    /// The row with the name of the item the job is working on.
+    ///
+    /// EXAMPLE:
+    /// ```no_run
+    /// use phaircommander_ui::jobs::{JobKind, JobState, JobSummary};
+    ///
+    /// let summary = JobSummary::new(1, JobKind::Copy, JobState::Running, 3, 10)
+    ///     .with_current_item(Some("sunset.jpg".to_string()));
+    /// assert_eq!(summary.current_item().as_deref(), Some("sunset.jpg"));
+    /// ```
+    pub fn with_current_item(mut self, current_item: Option<String>) -> Self {
+        self.current_item = current_item;
+        self
+    }
+
+    /// The number of bytes that are done.
+    pub const fn bytes_done(&self) -> u64 {
+        self.bytes_done
+    }
+
+    /// The number of bytes that have to be done.
+    pub const fn bytes_total(&self) -> u64 {
+        self.bytes_total
+    }
+
+    /// The name of the item the job is working on.
+    pub fn current_item(&self) -> Option<&str> {
+        self.current_item.as_deref()
     }
 
     /// The row with the failure of the job.

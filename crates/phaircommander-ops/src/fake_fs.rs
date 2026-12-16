@@ -132,6 +132,53 @@ impl FakeFileSystem {
         Ok(())
     }
 
+    /// Writes a file with a time stamp of its own.
+    ///
+    /// WHY: a comparison of two directories decides with three kinds of
+    ///       difference: the content, the size and the time. A test that has
+    ///       to produce the third kind needs a file that carries a time
+    ///       stamp of its own, and the files of the fake all carry the same
+    ///       one (FR-79).
+    ///
+    /// EXAMPLE:
+    /// ```no_run
+    /// use phaircommander_ops::fake_fs::FakeFileSystem;
+    /// use std::path::Path;
+    /// use std::time::{Duration, UNIX_EPOCH};
+    ///
+    /// let fs = FakeFileSystem::new();
+    /// let moment = UNIX_EPOCH + Duration::from_secs(42);
+    /// fs.write_file_at(Path::new("/a.txt"), b"payload", moment)
+    ///     .unwrap_or_default();
+    /// ```
+    pub fn write_file_at(
+        &self,
+        path: &Path,
+        content: &[u8],
+        modified: SystemTime,
+    ) -> Result<(), OpError> {
+        let mut entries = self.lock();
+        if let Some(parent) = path.parent() {
+            entries.insert(
+                parent.to_path_buf(),
+                FakeEntry {
+                    kind: EntryKind::Directory,
+                    content: Vec::new(),
+                    modified: UNIX_EPOCH,
+                },
+            );
+        }
+        entries.insert(
+            path.to_path_buf(),
+            FakeEntry {
+                kind: EntryKind::File,
+                content: content.to_vec(),
+                modified,
+            },
+        );
+        Ok(())
+    }
+
     /// The content of a file.
     ///
     /// EXAMPLE:
