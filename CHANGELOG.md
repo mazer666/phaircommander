@@ -14,6 +14,31 @@ The milestone column follows the roadmap of the binding specification,
 
 ### Added
 
+- **The profile system of the interface** — `crates/phaircommander-config/src/profile.rs` and
+  `crates/phaircommander-config/src/profile/resolve.rs`. A profile is read from a TOML document,
+  it decides about the areas of the surface, about the commands and about single commands, and it
+  can carry an override for one platform. The resolution writes the order of the specification
+  (section 7.3) down as code: the built-in default of the active context, then the profile, then
+  the per-command overrides of that profile, then the per-platform override. A profile is written
+  back as a document, so that it can be shared, and the document carries no path and no
+  credential (FR-142, FR-143, FR-144, FR-145).
+- **Two integration tests of the profile** — `profile_per_platform_and_context` and
+  `profile_round_trip` in `crates/phaircommander-config/tests/`. They close the criteria
+  AC-M2-22 and AC-M2-24.
+- **The metadata view of the viewer** — `crates/phaircommander-viewer/src/metadata.rs`. It reports
+  the size in bytes, the kind of the content, the moment of the last change and the checksum of
+  the file. The checksum is a SHA-256, the value that `sha256sum` and `shasum -a 256` compute for
+  the same file, so that a user can compare it with a value from somewhere else (FR-55).
+- **The test of the metadata view** — `metadata` in `crates/phaircommander-viewer/tests/`. It
+  closes the criterion AC-M1-35 and it compares the checksum of the product with the value that
+  the tool of the system computes for the same content.
+- **Four tests of the localisation** — `a_missing_key_in_german_falls_back_to_the_english_text`,
+  `a_missing_key_in_every_catalogue_answers_with_the_key_itself` and
+  `a_missing_key_never_empties_the_label_and_never_panics` in the crate of the localisation, and
+  `locale_format_follows_the_locale_and_not_the_build_machine` in the crate of the formats. The
+  crate can build a catalogue out of a source now, so that the fallback to English can be proven
+  with a catalogue that really lacks a key. They close the criteria AC-M2b-04 and AC-M2b-05
+  (FR-122, FR-123).
 - **Nine integration tests of the configuration, of the operations and of the surface** —
   `copy_mode_defaults`, `the_security_rules_are_configurable`,
   `the_corporate_profile_enables_every_rule` and `the_three_guarantees_cannot_be_switched_off`
@@ -112,6 +137,9 @@ The milestone column follows the roadmap of the binding specification,
 
 ### Fixed
 
+- **The empty key produced an empty label** — the lookup answered a key that no catalogue knows
+  with the key itself, and the empty key is the empty text. A label that is empty cannot be
+  diagnosed, so the lookup answers the empty key with a question mark now (FR-122).
 - **A move with a selection moved nothing** — the executor removed the source of a move only
   when the job carried no restriction, and every job of the application carries one. The items of
   the selection go into the trash now, and the whole directory when the job is not limited

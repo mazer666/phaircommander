@@ -36,8 +36,8 @@ commit — with the commit hash in the headline.
 
 | What | Number |
 |---|---|
-| Tests | **1636 green, 0 red, 0 skipped** — measured on 16.12.2026 on the Linux machine of the developer |
-| Test binaries | 80 test binaries and 15 doctest collections |
+| Tests | **1663 green, 0 red, 0 skipped** — measured on 17.12.2026 on the Linux machine of the developer |
+| Test binaries | 83 test binaries and 15 doctest collections |
 | Gates that prove themselves | **60 runs of the negative test** — every one of them turns red on a broken state and green again after the repair. Last measured on 15.12.2026 after the new gate of the thresholds of the benchmarks and after the repair of the gate of the copy: **PASS**, 60 of 60. One run of the first attempt failed for a reason of the machine — the disk of the container was full — and not for a reason of the gate; the run was repeated on a disk with room and it was green |
 | The linter | `cargo clippy --workspace --all-targets --locked -- -D warnings` — **no warning** |
 | The formatting | `cargo fmt --all -- --check` — **without a deviation** |
@@ -331,6 +331,42 @@ lies in `/workspace/cargo-home` and has to be copied to the local directory
 `/tmp/cargo-central` — 1.2 GB over the network of the container, and it takes more than four
 minutes. A build without the flag `--offline` fetches what is missing and is the way out of the
 hole.
+
+121. **The profile system did not exist at all, and two criteria said that it arrives in M2.**
+AC-M2-22 (FR-142) and AC-M2-24 (FR-144) read "NOT RUN — the profile resolution arrives in M2;
+`crates/phaircommander-config` has no profile section yet". The crate really had no profile section:
+not one line of Rust, not one struct. The files under `config/profiles/` were there and the gate read
+them, but nothing could load them, resolve them or export them — the two shipped profiles were a
+document that the product could not read. The module `crates/phaircommander-config/src/profile.rs`
+and its resolution `crates/phaircommander-config/src/profile/resolve.rs` exist now, and they write the
+order of the specification (section 7.3) down as code: the built-in default of the active context, then
+the profile, then the per-command overrides of that profile, then the per-platform override. The last
+step wins, so one file can behave differently on a television and on a desktop. The two integration
+tests — `profile_per_platform_and_context` and `profile_round_trip` — are green. A profile with a key
+that the schema does not know is refused, and the exported document carries no path and no credential.
+The surface of the application does not read the profile yet; the switch in the settings arrives with
+the settings surface, and the criteria AC-M2-19 to AC-M2-21 say that.
+The lesson is the one of the two previous rounds: a reason of "NOT RUN" has to name what is missing,
+and here the whole feature was missing.
+122. **The criteria of the localisation blamed a milestone that had already been worked on.**
+AC-M2b-04 (FR-122) and AC-M2b-05 (FR-123) read "NOT RUN — the milestone M2b has not started; the
+test does not exist yet and is part of its work packages". The crate of the localisation carried the
+lookup, the fallback chain and the formats of a locale since it was written, and the gate of the key
+sets stood on three complete catalogues. What was missing was the proof: the shipped catalogues carry
+every key in every language, so the fallback to English cannot be shown with them. The crate can now
+build a catalogue out of a source, and the test `a_missing_key_in_german_falls_back_to_the_english_text`
+uses such a catalogue. The second test found a real defect: the empty key produced an empty text, and
+a label that is empty cannot be diagnosed — the lookup answers it with a question mark now. The reason
+of the two criteria was wrong, and the milestone was further along than the document said.
+123. **The metadata view of the viewer did not exist.** AC-M1-35 (FR-55) read "NOT RUN — the viewer
+knows the size and the time of a file since M1; what is missing is the test that reads the metadata of
+a file of a known size". The viewer knew the size and the time, but it had no metadata at all, and the
+checksum was nowhere: the criterion names a checksum that an independent tool computes for the same
+file, and the product had no checksum to compare it with. The module
+`crates/phaircommander-viewer/src/metadata.rs` was written for it, and the checksum is a SHA-256 — the
+value that `sha256sum` prints on a Linux machine and `shasum -a 256` prints on a macOS machine. The
+test compares the value of the product with the value of the tool for the same content, and the value
+is written down in the test next to the command that produced it.
 
 ## 6. The rules that follow from this milestone
 

@@ -151,8 +151,8 @@ adapts itself to the context. The languages follow in **M2b**.
 | The comparison of directories by content, date and size | `phaircommander-ops` | **fulfilled** |
 | The undo, with the visible limitation | `phaircommander-ops` | **fulfilled** |
 | The check of the archive without unpacking it | `phaircommander-archive` | **fulfilled** — the check computes the checksum of every entry it reads, and the checksum of the archive crate consumes sixteen bytes at a time (2 108 MB/s) |
-| The interface profiles `clean` and `full` are effective, not only described | `config/profiles/` | **fulfilled** |
-| Every action switchable on its own: `visible`, `palette`, `hidden` | `phaircommander-ui` | **fulfilled** |
+| The interface profiles `clean` and `full` are effective, not only described | `crates/phaircommander-config/src/profile.rs`, `config/profiles/` | **fulfilled** — the crate reads a profile, resolves it in the order of the specification (section 7.3) and writes it back; the test `profile_per_platform_and_context` stands on the result |
+| Every action switchable on its own: `visible`, `palette`, `hidden` | `crates/phaircommander-config/src/profile.rs`, `phaircommander-ui` | **fulfilled** — the profile carries the decision for a single command, and the test `profile_round_trip` proves that the decision survives the export and the import |
 | A profile contains nothing but decisions of the surface | `scripts/check-interface-profiles.py` | **fulfilled** |
 | The about dialog names the number of the formats that are really supported | `phaircommander-viewer` | open |
 | The performance goals NFR-01 to NFR-08 are measured | `benches/`, `docs/acceptance/logs/` | open — NFR-01, NFR-02, NFR-03, NFR-06 and NFR-08 stand on a measured number of 15.12.2026; NFR-04, NFR-05 and NFR-07 need a macOS machine with the running application or a search over 100,000 files |
@@ -172,7 +172,7 @@ release that is only half translated is worse than a release in one language.
 | **No hardcoded text in the interface** — every visible word goes through a key | `scripts/check-i18n-hardcoded.py` | fulfilled |
 | English and German are complete, with an **identical set of keys** | `scripts/check-i18n-keys.py` | fulfilled — 158 keys in three languages |
 | The chain of the language lookup: requested → language chain → English → **the key itself** | `phaircommander-i18n`, a test per level | fulfilled |
-| A missing key yields **never** an empty text | Test | fulfilled |
+| A missing key yields **never** an empty text | Test | **fulfilled** — the test `a_missing_key_in_german_falls_back_to_the_english_text` proves the fallback to English with a catalogue that really lacks a key, and the empty key produces a question mark and not an empty text |
 | The language is switchable at run time, without a restart; the interface updates itself at once | Test | **fulfilled** — the actions `app.language.de`, `app.language.en` and `app.language.fr` change it while the program runs, and the choice is written into the configuration file |
 | Numbers, sizes, dates and times follow the system of the language | `phaircommander-i18n`, `icu` | fulfilled |
 | **A third language comes without a change of the code** — only a directory of catalogues | `locales/fr/` | fulfilled |
