@@ -36,8 +36,8 @@ commit — with the commit hash in the headline.
 
 | What | Number |
 |---|---|
-| Tests | **1672 green, 0 red, 0 skipped** — measured on 17.12.2026 on the Linux machine of the developer |
-| Test binaries | 88 test binaries and 15 doctest collections |
+| Tests | **1674 green, 0 red, 0 skipped** — measured on 17.12.2026 on the Linux machine of the developer |
+| Test binaries | 90 test binaries and 15 doctest collections |
 | Gates that prove themselves | **60 runs of the negative test** — every one of them turns red on a broken state and green again after the repair. Last measured on 17.12.2026 on the commit `f8ef4b7`, after the new gate of the thresholds of the benchmarks and after the repair of the gate of the copy: **PASS**, 60 of 60. One run of the first attempt failed for a reason of the machine — the disk of the container was full — and not for a reason of the gate; the run was repeated on a disk with room and it was green |
 | The linter | `cargo clippy --workspace --all-targets --locked -- -D warnings` — **no warning** |
 | The formatting | `cargo fmt --all -- --check` — **without a deviation** |
@@ -399,6 +399,22 @@ that reports rarely, and a test could only measure the rate with a clock in its 
 job carries the two counters now: the reports that the queue passed on and the reports that it
 dropped. The other three tests needed no change in the product: the work of the operations already
 ran on the threads of the queue, and the operation already named its target.
+127. **The action sets of the five contexts were not identical, and the gate allowed it.** AC-M1-43
+(FR-101) stood on "NOT RUN" with the reason that the pointer, the touch and the controller bindings would
+arrive with the interaction contexts in M2 and M8 — the file carried all five contexts since M4. The test
+of the criterion compared the five action sets and found the difference: the action that opens the palette
+existed only in the contexts of the remote control and of the gamepad, because the palette was understood
+as the substitute for the function keys of a device that has none. FR-101 asks that all five contexts reach
+the same actions, and the palette is an action like any other — the user of a desktop may open it too.
+The palette now opens with `F1` on the keyboard and on the pointer, with a swipe upwards with the finger,
+and with the `Menu` key on the remote control and on the gamepad. The gate of the bindings carries no
+exception for the surface actions any more: an action that exists in one context only makes the gate red,
+and the negative run proves it.
+**The second half of the criterion found three shared bindings.** The test that resolves the binding of
+every action in every context found that three bindings are shared by two actions: `F3` (the panel, the
+viewer and the rename dialog), `Shift+F3` (the viewer and the rename dialog) and the **double click**
+(the panel opens the file, the viewer closes itself). The two first are documented since M1; the third was
+not — the reference names it now, and both tests carry the list.
 
 ## 6. The rules that follow from this milestone
 

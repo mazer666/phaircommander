@@ -14,6 +14,15 @@ The milestone column follows the roadmap of the binding specification,
 
 ### Added
 
+- **The action palette in every context** — `config/keymap.toml` binds the action `palette.open` in the keyboard with
+  `F1`, in the pointer with `F1`, in the touch context with the swipe upwards, in the remote control and in the
+  gamepad with the `Menu` key. The five contexts carry the same 52 actions now, and the gate of the bindings
+  holds them to it: an action that exists in one context only makes the gate red (FR-101).
+- **Two tests of the binding table** — `every_context_binds_the_same_actions` in the crate of the bindings and
+  `the_same_action_runs_the_same_command_in_every_context` in the crate of the interface. The first compares the
+  action sets of the five contexts of the shipped catalogue, the second resolves the binding of every action in
+  every context and finds the same command. They close the criterion AC-M1-43.
+
 - **The counters of the reports of the cue** — a job carries the number of the reports that the queue
   passed on and the number of the reports that the queue dropped, and the state of the job carries
   them too. The limit of ten reports per second is now visible instead of being a rule in a comment
