@@ -527,6 +527,21 @@ show "^RESULT" "$SCRATCH/keymap-defaults-positive.log"
 report "the gate is green with the defaults of the repository" 0 "$positive"
 echo
 
+echo "9.5 negative run (an action is bound in one context only):"
+python3 - "$SCRATCH/keymap/config/keymap.toml" <<'PYTHON'
+import sys
+from pathlib import Path
+path = Path(sys.argv[1])
+text = path.read_text(encoding="utf-8")
+text = text.replace('"palette.open" = "swipe-up"\n', "", 1)
+path.write_text(text, encoding="utf-8")
+PYTHON
+python3 "$SCRATCH/keymap/scripts/check-keymap-consistency.py" > "$SCRATCH/keymap-context-negative.log" 2>&1
+negative=$?
+show "DEVIATION|^RESULT|missing in the context" "$SCRATCH/keymap-context-negative.log"
+report "the gate is red when an action is bound in one context only" 1 "$negative"
+echo
+
 # ---------------------------------------------------------------------------
 # Gate 10 — scripts/check-interface-profiles.py
 # ---------------------------------------------------------------------------

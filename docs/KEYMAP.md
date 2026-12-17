@@ -91,7 +91,7 @@ milestone.
 | Close the viewer `viewer.close` | `Ctrl+Shift+W` | `keyboard`, palette | `Cmd+Shift+W` on macOS/iPadOS | The viewer takes the room of the panels below them. The action closes it again and gives the room back. The specification names the function in FR-50 and names no key for it. M1 |
 | Jump to the next conflict `rename.conflict_next` | `F3` | multiple-rename dialog | — | The conflict list of the rename dialog is walked with `F3` / `Shift+F3`. M1 |
 | Jump to the previous conflict `rename.conflict_previous` | `Shift+F3` | multiple-rename dialog | — | The backward variant of the conflict jump. M1 |
-| Open the action palette `palette.open` | `Menu` — on remotes without a Menu key: `Play/Pause` | `dpad`, `controller` | — | On the desktop the palette is the "search for an action" dialog. The application must not depend on a menu key — see the specification, section *Fire TV und Google TV*. M8 |
+| Open the action palette `palette.open` | `F1` — on the finger: `swipe-up`; on the remote control and the gamepad: `Menu` — on remotes without a Menu key: `Play/Pause` | `keyboard`, `pointer`, `touch`, `dpad`, `controller` | — | On the desktop the palette is the "search for an action" dialog. Every context reaches every action of the catalogue — the palette is the way to reach them on a device without function keys, and the key `F1` opens it on the desktop. The application must not depend on a menu key — see the specification, section *Fire TV und Google TV*. M4, M8 |
 
 ### Why `F3` means three different things
 
@@ -101,6 +101,12 @@ The same physical key carries three actions, and that is deliberate:
 - In the **viewer**, `F3` searches forward, `Shift+F3` backward.
 - In the **multiple-rename dialog**, `F3` jumps to the next name conflict, `Shift+F3`
   to the previous one.
+
+The same rule holds for the **double click**: in the panel it opens the marked file, and in
+the viewer it closes the viewer again. The two actions live on different surfaces, and the
+surface with the focus decides. These three bindings - `F3`, `Shift+F3` and `double-click` -
+are the only ones that two actions of one context share, and the test
+`every_context_binds_the_same_actions` names them.
 
 The rule is simple: a key is resolved against the surface that has the focus. That
 keeps the muscle memory of the classic two-pane managers intact while the dialogs

@@ -29,8 +29,9 @@ use phaircommander_testkit::repository_root;
 
 /// The action that opens the action palette.
 ///
-/// WHY: it is not part of the action catalogue — it is a function of the
-/// surface — but it is bound in the dpad and in the controller context.
+/// WHY: it is a function of the surface, and it is bound in every context — the palette takes
+///       the place of the function keys on a device that has none, and a key opens it on the
+///       desktop (FR-101).
 const PALETTE_OPEN: &str = "palette.open";
 
 /// Reads the context tables of the shipped key binding file.
@@ -144,21 +145,25 @@ fn every_action_of_the_keyboard_is_reachable_in_the_dpad_context() {
     let dpad = actions_of(&tables, Context::Dpad);
 
     // assert — every action of the keyboard is in the action palette, and the
-    // palette adds the action that opens it.
+    // palette holds exactly the actions of the keyboard: the action that opens
+    // the palette is bound in every context (FR-101).
     for action in &keyboard {
         assert!(
             dpad.contains(action),
             "the action {action} exists on the keyboard but is not reachable with a remote control"
         );
     }
+    assert!(
+        keyboard.contains(&PALETTE_OPEN.to_string()),
+        "the action that opens the palette should be bound in the keyboard context as well"
+    );
     let extra: Vec<&String> = dpad
         .iter()
         .filter(|action| !keyboard.contains(action))
         .collect();
-    assert_eq!(
-        extra,
-        vec![&PALETTE_OPEN.to_string()],
-        "the dpad context binds actions that are not part of the catalogue"
+    assert!(
+        extra.is_empty(),
+        "the dpad context binds actions that are not part of the catalogue: {extra:?}"
     );
 }
 

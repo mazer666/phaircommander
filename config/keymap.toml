@@ -148,6 +148,8 @@
 "rename.conflict_next" = "F3"
 # Jump to the previous conflict in the multiple rename dialog.
 "rename.conflict_previous" = "Shift+F3"
+# Open the action palette. The key F1 is free in this context.
+"palette.open" = "F1"
 
 # Key binding for the TV remote control (dpad context).
 # The remote control has no F keys, so every action is reached through the
@@ -387,6 +389,8 @@
 "rename.conflict_next" = "F3"
 # Jump to the previous conflict in the multiple rename dialog.
 "rename.conflict_previous" = "Shift+F3"
+# Open the action palette. The key F1 is free in this context.
+"palette.open" = "F1"
 
 # The finger on a touch screen.
 [input.touch]
@@ -507,6 +511,8 @@
 "rename.conflict_next" = "palette:rename.conflict_next"
 # Jump to the previous conflict in the multiple rename dialog.
 "rename.conflict_previous" = "palette:rename.conflict_previous"
+# Open the action palette. A finger swipes upwards to open it.
+"palette.open" = "swipe-up"
 
 # The gamepad and the controller of the virtual reality.
 [input.controller]

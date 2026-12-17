@@ -106,13 +106,14 @@ EXTRA_BINDINGS: dict[str, str] = {
     "app.language.de": "Ctrl+Shift+D",
     "app.language.en": "Ctrl+Shift+E",
     "app.language.fr": "Ctrl+Shift+F",
+    # The action that opens the palette of the actions. Every context reaches
+    # every action of the catalogue (FR-101), and the palette is the way to
+    # reach them on a device without function keys. The keyboard and the
+    # pointer open it with F1, the finger with a swipe upwards, the remote
+    # control and the gamepad with the Menu key.
+    "palette.open": "F1",
     **{f"panel.tab.{number}": f"Ctrl+{number}" for number in range(1, 10)},
 }
-
-# The actions that belong to the surface and not to the catalogue of the
-# operations. The action palette is opened by a key of the remote control and
-# of the controller, but it is not an operation of the file manager.
-SURFACE_ACTIONS = ("palette.open",)
 
 # Deviations that are known, documented in the repository and therefore accepted.
 ACCEPTED_DEVIATIONS: dict[str, str] = {
@@ -127,8 +128,9 @@ ACCEPTED_DEVIATIONS: dict[str, str] = {
 DOCUMENTED_NOTES = (
     "panel.drives is bound to Alt+F1; config/keymap.toml documents Alt+F2 in the comment as the "
     "classic variant for the drive list of the other panel",
-    "the action palette is opened with the Menu key, and with the Play/Pause key on a remote "
-    "control that has no Menu key",
+    "the action palette is opened with F1 on the keyboard and on the pointer, with a swipe "
+    "upwards with the finger, with the Menu key on the remote control and on the controller, and "
+    "with the Play/Pause key on a remote control that has no Menu key",
 )
 
 
@@ -286,7 +288,7 @@ def check_contexts(catalogue: dict[str, str]) -> list[str]:
         bindings = read_context(name)
         operations = set(catalogue)
         missing = sorted(operations - set(bindings))
-        extra = sorted(set(bindings) - operations - set(SURFACE_ACTIONS))
+        extra = sorted(set(bindings) - operations)
         for action_id in missing:
             failures.append(f"{action_id} is missing in the context {name}")
         for action_id in extra:

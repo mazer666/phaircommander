@@ -95,6 +95,7 @@ pub fn default_bindings() -> BTreeMap<Context, BTreeMap<String, String>> {
             "rename.conflict_previous".to_string(),
             "Shift+F3".to_string(),
         );
+        tabelle.insert("palette.open".to_string(), "F1".to_string());
         alle.insert(Context::Keyboard, tabelle);
     }
 
@@ -161,6 +162,7 @@ pub fn default_bindings() -> BTreeMap<Context, BTreeMap<String, String>> {
             "rename.conflict_previous".to_string(),
             "Shift+F3".to_string(),
         );
+        tabelle.insert("palette.open".to_string(), "F1".to_string());
         alle.insert(Context::Pointer, tabelle);
     }
 
@@ -302,6 +304,7 @@ pub fn default_bindings() -> BTreeMap<Context, BTreeMap<String, String>> {
             "rename.conflict_previous".to_string(),
             "palette:rename.conflict_previous".to_string(),
         );
+        tabelle.insert("palette.open".to_string(), "swipe-up".to_string());
         alle.insert(Context::Touch, tabelle);
     }
 
