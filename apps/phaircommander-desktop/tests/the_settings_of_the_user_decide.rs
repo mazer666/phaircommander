@@ -125,3 +125,68 @@ fn the_way_of_the_synchronisation_comes_from_the_user() {
         "the way of the synchronisation should come from the user"
     );
 }
+
+#[test]
+fn the_order_of_the_entries_comes_from_the_user() {
+    // arrange — a configuration in which the user wants the entries of the
+    // file list ordered by the size, from large to small.
+    let mut config = phaircommander_config::Config::default();
+    config.panels.sort = phaircommander_config::SortOrder::Size;
+    config.panels.sort_direction = phaircommander_config::SortDirection::Descending;
+
+    // act — the application is built out of the configuration.
+    let app = phaircommander_desktop::composition::build_application(&config);
+
+    // assert — the order reached the panels of the surface.
+    let expected = phaircommander_ui::Sort::with_direction(
+        phaircommander_ui::SortKey::Size,
+        phaircommander_ui::SortDirection::Descending,
+    );
+    assert_eq!(
+        app.surface()
+            .panel(phaircommander_ui::PanelSide::Left)
+            .sort(),
+        expected,
+        "the order of the entries should come from the user"
+    );
+    assert_eq!(
+        app.surface()
+            .panel(phaircommander_ui::PanelSide::Right)
+            .sort(),
+        expected,
+        "the order of the entries should come from the user"
+    );
+}
+
+#[test]
+fn the_columns_of_the_file_list_come_from_the_user() {
+    // arrange — a configuration in which the user wants two columns only.
+    let mut config = phaircommander_config::Config::default();
+    config.panels.columns = vec![
+        phaircommander_config::ColumnName::Name,
+        phaircommander_config::ColumnName::Size,
+    ];
+
+    // act — the application is built out of the configuration.
+    let app = phaircommander_desktop::composition::build_application(&config);
+
+    // assert — both panels show exactly the two columns, in that order.
+    let expected = vec![
+        phaircommander_ui::Column::Name,
+        phaircommander_ui::Column::Size,
+    ];
+    assert_eq!(
+        app.surface()
+            .panel(phaircommander_ui::PanelSide::Left)
+            .columns(),
+        expected.as_slice(),
+        "the columns of the file list should come from the user"
+    );
+    assert_eq!(
+        app.surface()
+            .panel(phaircommander_ui::PanelSide::Right)
+            .columns(),
+        expected.as_slice(),
+        "the columns of the file list should come from the user"
+    );
+}
