@@ -31,6 +31,9 @@ The milestone column follows the roadmap of the binding specification,
   `each_tab_keeps_its_state` in the crate of the interface and `column_set` in the crate of the
   configuration. They close the criteria AC-M1-04 and AC-M2-02 and carry the automated part of
   AC-M1-03; the manual part of AC-M1-03 needs a machine with a display.
+- **The pipeline of the seventh round** — the run `50401500662` on the commit `fcad57b` ended with
+  **12 of 12 jobs green**: Linux, macOS, Windows, FreeBSD, NetBSD, Android, iOS, the three cross
+  builds, the performance and the night run.
 
 - **The action palette in every context** — `config/keymap.toml` binds the action `palette.open` in the keyboard with
   `F1`, in the pointer with `F1`, in the touch context with the swipe upwards, in the remote control and in the
