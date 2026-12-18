@@ -124,6 +124,7 @@ archives.
 | The determinism invariant of the rename, checked with a property test | `phaircommander-ops` | fulfilled |
 | The property gate for the frame: 10,000 and 100,000 entries | `crates/phaircommander-ui/tests/` | fulfilled |
 | The eighteen common rules of the security check, each with a negative test | `tests/security/` | fulfilled |
+| The column set of the file list and the order of the entries are settings of the user | `config/defaults.toml`, `crates/phaircommander-config`, `crates/phaircommander-ui` | **fulfilled** — the section `[panels]` names the columns, the property and the direction; the tests `column_set` and `sort_order_is_remembered` stand on the criteria AC-M1-03 and AC-M1-04 |
 
 **Open.** The acceptance of M1 exists, but it was measured while the M2 agents worked in parallel
 and therefore says **"not accepted"**. It is rewritten on the quiet tree once M2 is done.
@@ -138,7 +139,7 @@ adapts itself to the context. The languages follow in **M2b**.
 | Point | Evidence | Status |
 |---|---|---|
 | The twelve common rules R-01 to R-22 | all gates | **fulfilled** — 924 tests, 34 gates, all green |
-| The tabs with a state of their own per tab, movable between the panels | `phaircommander-ui` | **fulfilled** |
+| The tabs with a state of their own per tab, movable between the panels | `phaircommander-ui` | **fulfilled** — a tab that is closed comes back with its path, its order, its view, its cursor, its marks and its filter; the action `panel.tab.reopen` opens the one that was closed last, and the test `each_tab_keeps_its_state` stands on the criterion AC-M2-02 |
 | The switch of the arrangement without a restart | `phaircommander-ui` | **fulfilled** |
 | The directory tree per panel, without a recursive read | `phaircommander-ui` | **fulfilled** |
 | The quick view of the marked entry | `phaircommander-ui` | **fulfilled** |

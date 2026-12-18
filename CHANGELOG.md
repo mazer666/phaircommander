@@ -14,6 +14,24 @@ The milestone column follows the roadmap of the binding specification,
 
 ### Added
 
+- **The order of the entries and the columns of the file list** — the section `[panels]` of the
+  configuration file carries three new settings: `sort` (the property the entries are ordered by),
+  `sort_direction` (`ascending` or `descending`) and `columns` (the columns of the list, in the
+  order they are shown). The configuration crate knows them as typed values, so a name that does
+  not exist is refused with the name of the field in the message, and the composition root hands
+  the order and the columns to both panels. The column set was a decision of the user since FR-17
+  and the order of the entries since FR-18, and both had nowhere to be written down.
+- **The tab that was closed comes back** — the panel keeps the tabs that were closed, and the new
+  action `panel.tab.reopen` opens the one that was closed last, with its path, its order, its
+  view, its cursor, its marks and its filter. The binding is `Ctrl+Shift+T` in the keyboard
+  context — the convention of the browser — and the action palette reaches it on the finger, on
+  the remote control and on the gamepad. The catalogue of the actions carries 53 entries now, and
+  all five contexts reach all of them (FR-12).
+- **Three tests of the tabs and of the settings** — `sort_order_is_remembered` and
+  `each_tab_keeps_its_state` in the crate of the interface and `column_set` in the crate of the
+  configuration. They close the criteria AC-M1-04 and AC-M2-02 and carry the automated part of
+  AC-M1-03; the manual part of AC-M1-03 needs a machine with a display.
+
 - **The action palette in every context** — `config/keymap.toml` binds the action `palette.open` in the keyboard with
   `F1`, in the pointer with `F1`, in the touch context with the swipe upwards, in the remote control and in the
   gamepad with the `Menu` key. The five contexts carry the same 52 actions now, and the gate of the bindings

@@ -185,6 +185,35 @@ The choice is written into the configuration file, so that it stays after a rest
 Only the one line that carries the language is changed — the comments in your file
 stay where they are.
 
+### The order of the entries and the columns
+
+Two settings decide how a list of files looks. They stand in the section `[panels]` of the
+configuration file:
+
+| Setting | What it means | Values |
+|---|---|---|
+| `sort` | The property the entries are ordered by | `name`, `extension`, `size`, `modified` |
+| `sort_direction` | The direction of that order | `ascending`, `descending` |
+| `columns` | The columns of the list, in the order they are shown | `name`, `size`, `date`, `type` |
+
+The example orders the entries by size, from large to small, and shows the name and the size
+only:
+
+```toml
+[panels]
+sort = "size"
+sort_direction = "descending"
+columns = ["name", "size"]
+```
+
+A column that you remove from the list disappears from both panes. A name that does not exist
+is refused with the name of the field in the message — the program does not ignore a typo
+quietly.
+
+The order belongs to the tab and not to the pane: you may order one tab by name and the other
+by size, and both keep their order until you change it. A tab that you close and open again
+comes back with the order it had.
+
 ---
 
 ## 8. Deleting a file

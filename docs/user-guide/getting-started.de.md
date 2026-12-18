@@ -189,6 +189,36 @@ Die Wahl wird in die Konfigurationsdatei geschrieben und bleibt damit nach einem
 Neustart erhalten. Geändert wird nur die eine Zeile, die die Sprache trägt — die
 Kommentare in Ihrer Datei bleiben, wo sie sind.
 
+### Die Reihenfolge der Einträge und die Spalten
+
+Zwei Einstellungen bestimmen, wie eine Dateiliste aussieht. Sie stehen im Abschnitt
+`[panels]` der Konfigurationsdatei:
+
+| Einstellung | Bedeutung | Werte |
+|---|---|---|
+| `sort` | Die Eigenschaft, nach der die Einträge sortiert werden | `name`, `extension`, `size`, `modified` |
+| `sort_direction` | Die Richtung dieser Reihenfolge | `ascending`, `descending` |
+| `columns` | Die Spalten der Liste, in der Reihenfolge ihrer Anzeige | `name`, `size`, `date`, `type` |
+
+Das Beispiel sortiert die Einträge nach der Größe, von groß nach klein, und zeigt nur Name
+und Größe:
+
+```toml
+[panels]
+sort = "size"
+sort_direction = "descending"
+columns = ["name", "size"]
+```
+
+Eine Spalte, die Sie aus der Liste nehmen, verschwindet aus beiden Panels. Ein Name, den es
+nicht gibt, wird mit dem Namen des Feldes in der Meldung abgelehnt — das Programm
+ignoriert keinen Tippfehler stillschweigend.
+
+Die Reihenfolge gehört zu dem Reiter und nicht zu dem Panel: Sie können einen Reiter nach
+dem Namen und den anderen nach der Größe sortieren, und beide behalten ihre Reihenfolge, bis
+Sie sie ändern. Ein geschlossener und wieder geöffneter Reiter kommt mit seiner Reihenfolge
+zurück.
+
 ---
 
 ## 8. Eine Datei löschen

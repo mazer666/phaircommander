@@ -1,6 +1,6 @@
 # The state of the project
 
-**Last updated:** 16.12.2026 · **State on GitHub:** see `git log` — the last commit carries the measurement
+**Last updated:** 18.12.2026 · **State on GitHub:** see `git log` — the last commit carries the measurement
 
 This document is the **status board**. It says where the project stands, what is running and what
 comes next. The roadmap says *what* the milestones contain; this document says *how far* they are.
@@ -36,9 +36,9 @@ commit — with the commit hash in the headline.
 
 | What | Number |
 |---|---|
-| Tests | **1674 green, 0 red, 0 skipped** — measured on 17.12.2026 on the Linux machine of the developer |
-| Test binaries | 90 test binaries and 15 doctest collections |
-| Gates that prove themselves | **61 runs of the negative test** — every one of them turns red on a broken state and green again after the repair. Last measured on 17.12.2026 on the commit `84523cb`, after the new negative case of the bindings of the contexts: **PASS**, 61 of 61. One run of the first attempt failed for a reason of the machine — the disk of the container was full — and not for a reason of the gate; the run was repeated on a disk with room and it was green |
+| Tests | **1690 green, 0 red, 0 skipped** — measured on 18.12.2026 on the Linux machine of the developer |
+| Test binaries | 93 test binaries and 15 doctest collections |
+| Gates that prove themselves | **63 runs of the negative test** — every one of them turns red on a broken state and green again after the repair. Last measured on 18.12.2026 on the work of this round, after the two new negative cases of the column set of the configuration file and of the action that opens the closed tab: **PASS**, 63 of 63. One run of the first attempt failed for a reason of the machine — the disk of the container was full — and not for a reason of the gate; the run was repeated on a disk with room and it was green |
 | The linter | `cargo clippy --workspace --all-targets --locked -- -D warnings` — **no warning** |
 | The formatting | `cargo fmt --all -- --check` — **without a deviation** |
 | The licences | `cargo deny check` — advisories, bans, licences, sources: **ok** |
@@ -415,6 +415,27 @@ every action in every context found that three bindings are shared by two action
 viewer and the rename dialog), `Shift+F3` (the viewer and the rename dialog) and the **double click**
 (the panel opens the file, the viewer closes itself). The two first are documented since M1; the third was
 not — the reference names it now, and both tests carry the list.
+
+128. **The order of the entries and the columns of the file list were settings that nobody
+could reach.** FR-17 names the column set as a decision of the user and FR-18 names the order of
+the entries, and both stood on "NOT RUN" with the reason that the configuration crate had no
+section for them. The section did not exist — the file of the settings knew the arrangement of
+the two panels and the behaviour of the right mouse button, and nothing about the way the entries
+of a list are ordered or about the columns that a list shows. A user who wanted the entries by
+size and descending had nowhere to write it down.
+The section exists now: `config/defaults.toml` carries `sort`, `sort_direction` and `columns` in
+the section `[panels]`, the configuration crate knows them as typed values — a name that does not
+exist is refused with the name of the field in the message — and the composition root hands the
+order and the columns to the panels of the surface. The gate of the configuration holds the file
+and the schema to each other, and the settings are read nowhere no more.
+
+**The tab that was closed came back empty.** The panel remembered the tab that was shown, but not
+the tabs that were closed: a tab that was closed left the panel, and opening a new tab began at
+the path of the tab that was shown. The panel keeps the closed tabs now, and the action
+`panel.tab.reopen` opens the one that was closed last — with its path, its order, its view, its
+cursor, its marks and its filter (FR-12). The binding is `Ctrl+Shift+T` in the keyboard context,
+the convention of the browser, and the palette reaches it on the finger, on the remote control and on
+the gamepad.
 
 ## 6. The rules that follow from this milestone
 
