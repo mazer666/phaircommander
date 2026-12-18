@@ -70,11 +70,30 @@ impl Tab {
     /// assert_eq!(tab.path(), std::path::Path::new("/tmp"));
     /// ```
     pub fn new(path: PathBuf) -> Self {
+        Self::new_with_sort(path, Sort::by(crate::listing::SortKey::Name))
+    }
+
+    /// A tab that shows a path and an order.
+    ///
+    /// WHY: the order of a tab is read from the configuration when the tab
+    ///       is opened (FR-18), and the user may change it afterwards. The
+    ///       order therefore belongs to the tab and not to the panel.
+    ///
+    /// EXAMPLE:
+    /// ```no_run
+    /// use phaircommander_ui::listing::{Sort, SortKey};
+    /// use phaircommander_ui::panel::Tab;
+    /// use std::path::PathBuf;
+    ///
+    /// let tab = Tab::new_with_sort(PathBuf::from("/tmp"), Sort::by(SortKey::Size));
+    /// assert_eq!(tab.sort(), Sort::by(SortKey::Size));
+    /// ```
+    pub fn new_with_sort(path: PathBuf, sort: Sort) -> Self {
         Self {
             listing: ListingState::new(path.clone()),
             path,
             archive_view: None,
-            sort: Sort::by(crate::listing::SortKey::Name),
+            sort,
             columns: Column::all().to_vec(),
             view: ViewMode::default(),
             cursor: 0,
@@ -143,6 +162,23 @@ impl Tab {
     /// The way the tab shows its entries.
     pub fn view(&self) -> ViewMode {
         self.view
+    }
+
+    /// Changes the way the tab shows its entries.
+    ///
+    /// WHY: the view belongs to the tab (FR-12), and the user switches it
+    ///       for the tab he is looking at.
+    pub fn set_view(&mut self, view: ViewMode) {
+        self.view = view;
+    }
+
+    /// Changes the columns of the file list of the tab.
+    ///
+    /// WHY: the column set is configurable (FR-17), and the configuration
+    ///       hands it over when the tab is opened. The columns belong to the
+    ///       tab, so that two tabs of one panel may show different columns.
+    pub fn set_columns(&mut self, columns: Vec<Column>) {
+        self.columns = columns;
     }
 
     /// The content of the directory of the tab.

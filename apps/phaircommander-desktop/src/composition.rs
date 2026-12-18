@@ -32,15 +32,16 @@ use crate::preview::ViewerPreviewSource;
 use crate::rename::{FileTemplateStore, OpsRenameEngine};
 use crate::security::SecurityPlan;
 use phaircommander_config::{
-    Config, CopyMode as ConfigCopyMode, RightClickAction as ConfigRightClick,
-    SyncMode as ConfigSyncMode, resolve_security,
+    ColumnName, Config, CopyMode as ConfigCopyMode, RightClickAction as ConfigRightClick,
+    SortDirection as ConfigSortDirection, SortOrder as ConfigSortOrder, SyncMode as ConfigSyncMode,
+    resolve_security,
 };
 use phaircommander_ops::copy::CopyMode as OpsCopyMode;
 use phaircommander_ops::queue::JobQueue;
 use phaircommander_platform::config_directory;
 use phaircommander_ui::{
-    Context, KeymapView, Metrics, Platform, Theme, WorkSurface, WorkSurfaceApp,
-    input::PrimaryModifier, visuals,
+    Context, KeymapView, Metrics, Platform, Sort, SortDirection, SortKey, Theme, WorkSurface,
+    WorkSurfaceApp, input::PrimaryModifier, visuals,
 };
 use phaircommander_viewer::reader::ViewerReader;
 
@@ -61,7 +62,12 @@ use phaircommander_viewer::reader::ViewerReader;
 /// ```
 pub fn build_application(config: &Config) -> WorkSurfaceApp {
     let (links, rechts) = starting_directories(config);
-    let surface = WorkSurface::new(links, rechts);
+    // WHY: the order of the entries and the columns of the file list are
+    //       settings of the user (FR-17, FR-18). The configuration crate
+    //       knows them in the spelling of the file, the interface knows them
+    //       in its own, and this function is the one place that sees both.
+    let mut surface = WorkSurface::new_with_sort(links, rechts, sort_of(config));
+    surface.set_columns(columns_of(config));
 
     let keymap = read_keymap().unwrap_or_default();
     let metrics = Metrics::for_platform(host_platform());
@@ -244,6 +250,45 @@ pub fn starting_directories_in(config: &Config, directory: &Path) -> (PathBuf, P
         //       program goes on.
         Ok(None) | Err(_) => (arbeitsverzeichnis.clone(), arbeitsverzeichnis),
     }
+}
+
+/// The order of the entries of the file list, out of the configuration file.
+///
+/// WHY: the configuration names the property and the direction in the
+///       spelling of the file, and the interface knows them in its own.
+///       The two meet here, in the one place that knows both crates
+///       (FR-18).
+fn sort_of(config: &Config) -> Sort {
+    let key = match config.panels.sort {
+        ConfigSortOrder::Name => SortKey::Name,
+        ConfigSortOrder::Extension => SortKey::Extension,
+        ConfigSortOrder::Size => SortKey::Size,
+        ConfigSortOrder::Modified => SortKey::Modified,
+    };
+    let direction = match config.panels.sort_direction {
+        ConfigSortDirection::Ascending => SortDirection::Ascending,
+        ConfigSortDirection::Descending => SortDirection::Descending,
+    };
+    Sort::with_direction(key, direction)
+}
+
+/// The columns of the file list, out of the configuration file.
+///
+/// WHY: the column set is a setting of the user (FR-17), and the order of
+///       the columns is the order of the list. A column that the
+///       configuration does not name is not shown.
+fn columns_of(config: &Config) -> Vec<phaircommander_ui::Column> {
+    config
+        .panels
+        .columns
+        .iter()
+        .map(|column| match column {
+            ColumnName::Name => phaircommander_ui::Column::Name,
+            ColumnName::Size => phaircommander_ui::Column::Size,
+            ColumnName::Date => phaircommander_ui::Column::Date,
+            ColumnName::Type => phaircommander_ui::Column::Type,
+        })
+        .collect()
 }
 
 /// The way a directory is synchronised, out of the configuration file.

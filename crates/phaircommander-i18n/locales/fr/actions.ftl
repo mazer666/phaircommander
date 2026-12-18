@@ -60,4 +60,5 @@ action-panel-quick-view-toggle = Aperçu rapide
 action-panel-tab-close = Fermer l’onglet
 action-panel-tab-move-to-other = Déplacer vers l’autre panneau
 action-panel-tab-new = Nouvel onglet
+action-panel-tab-reopen = Rouvrir l'onglet fermé
 action-panel-tree-toggle = Arborescence

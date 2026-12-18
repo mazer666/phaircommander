@@ -90,6 +90,8 @@ pub enum TextKey {
     ActionPanelView,
     /// The label of the action `action-panel-tab-new`.
     ActionPanelTabNew,
+    /// The label of the action `action-panel-tab-reopen`.
+    ActionPanelTabReopen,
     /// The label of the action `action-panel-tab-close`.
     ActionPanelTabClose,
     /// The label of the action `action-panel-tab-move-to-other`.
@@ -349,6 +351,7 @@ impl TextKey {
             TextKey::ActionPanelSync => "action-panel-sync",
             TextKey::ActionPanelView => "action-panel-view",
             TextKey::ActionPanelTabNew => "action-panel-tab-new",
+            TextKey::ActionPanelTabReopen => "action-panel-tab-reopen",
             TextKey::ActionPanelTabClose => "action-panel-tab-close",
             TextKey::ActionPanelTabMoveToOther => "action-panel-tab-move-to-other",
             TextKey::ActionPanelLayoutToggle => "action-panel-layout-toggle",
@@ -467,7 +470,7 @@ impl TextKey {
 /// WHY: the list is the contract between the code and the catalogue. The
 /// gate of the workspace compares it with the key sets of the catalogues, so
 /// that a key cannot be used without a translation.
-const KEYS: [TextKey; 138] = [
+const KEYS: [TextKey; 139] = [
     TextKey::ActionAppMenu,
     TextKey::ActionAppLanguageDe,
     TextKey::ActionAppLanguageEn,
@@ -505,6 +508,7 @@ const KEYS: [TextKey; 138] = [
     TextKey::ActionPanelSync,
     TextKey::ActionPanelView,
     TextKey::ActionPanelTabNew,
+    TextKey::ActionPanelTabReopen,
     TextKey::ActionPanelTabClose,
     TextKey::ActionPanelTabMoveToOther,
     TextKey::ActionPanelLayoutToggle,

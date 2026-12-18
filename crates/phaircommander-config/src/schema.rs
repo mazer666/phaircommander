@@ -24,8 +24,9 @@ use std::collections::BTreeMap;
 use serde::{Deserialize, Serialize};
 
 use crate::values::{
-    CopyMode, FileSizeFormat, InputContext, Language, LogLevel, OverwritePolicy, PanelLayout,
-    RightClickAction, SmbEncryption, SmbSigning, SyncMode, Theme,
+    ColumnName, CopyMode, FileSizeFormat, InputContext, Language, LogLevel, OverwritePolicy,
+    PanelLayout, RightClickAction, SmbEncryption, SmbSigning, SortDirection, SortOrder, SyncMode,
+    Theme,
 };
 
 /// The complete configuration of PhairCommander.
@@ -171,7 +172,12 @@ pub struct Copy {
 }
 
 /// The {[panels]} section of the configuration file.
-#[derive(Debug, Clone, PartialEq, Eq, Default, Deserialize, Serialize)]
+///
+/// WHY: the section carries the settings of the two panels themselves. The
+///       default of the struct is the one of the shipped file, and the file
+///       is the only place where these values are written down (FR-17,
+///       FR-18).
+#[derive(Debug, Clone, PartialEq, Eq, Deserialize, Serialize)]
 #[serde(deny_unknown_fields)]
 pub struct Panels {
     /// Whether the two panels stand next to each other or below each other.
@@ -185,6 +191,53 @@ pub struct Panels {
     /// What happens when a file that is to be written already exists.
     #[serde(default)]
     pub overwrite_policy: OverwritePolicy,
+
+    /// The property the entries of the file list are ordered by.
+    ///
+    /// WHY: the order is a setting of the user (FR-18), and every tab of a
+    ///       panel begins with it.
+    #[serde(default)]
+    pub sort: SortOrder,
+
+    /// The direction of that order.
+    #[serde(default)]
+    pub sort_direction: SortDirection,
+
+    /// The columns of the file list, in the order they are shown.
+    ///
+    /// WHY: the column set is a decision of the user (FR-17). A file that
+    ///       names no column shows the four columns of the specification.
+    #[serde(default = "default_columns")]
+    pub columns: Vec<ColumnName>,
+}
+
+impl Default for Panels {
+    /// The settings of the panels that the shipped file carries.
+    ///
+    /// WHY: the file is the contract, and a file that leaves a value out has
+    ///       to behave like the shipped one. The default of the column set
+    ///       is therefore the set of the four columns of the specification
+    ///       and not an empty list — an empty list would show a panel
+    ///       without any column at all.
+    fn default() -> Self {
+        Self {
+            layout: PanelLayout::default(),
+            right_click_action: RightClickAction::default(),
+            overwrite_policy: OverwritePolicy::default(),
+            sort: SortOrder::default(),
+            sort_direction: SortDirection::default(),
+            columns: default_columns(),
+        }
+    }
+}
+
+/// The columns of the file list that the shipped file names.
+///
+/// WHY: the function is the one place that knows the default of the column
+///       set, so that the default of the structure and the default of the
+///       file cannot drift apart.
+fn default_columns() -> Vec<ColumnName> {
+    ColumnName::all().to_vec()
 }
 
 /// The {[keymap]} section of the configuration file.

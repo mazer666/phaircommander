@@ -465,6 +465,26 @@ report "the gate is green on the configuration of the repository" 0 "$positive"
 echo
 
 # ---------------------------------------------------------------------------
+echo "8.4 negative run (a column is removed from the column set of the configuration file):"
+cp "$REPO_ROOT/config/defaults.toml" "$SCRATCH/config-copy/defaults.toml"
+python3 - "$SCRATCH/config-copy/defaults.toml" <<'PYTHON'
+import sys
+from pathlib import Path
+path = Path(sys.argv[1])
+text = path.read_text(encoding="utf-8")
+text = text.replace(
+    'columns = ["name", "size", "date", "type"]',
+    'columns = ["name", "size", "date"]',
+    1,
+)
+path.write_text(text, encoding="utf-8")
+PYTHON
+python3 "$REPO_ROOT/scripts/check-config-schema.py" --config "$SCRATCH/config-copy" > "$SCRATCH/schema-columns.log" 2>&1
+negative=$?
+show "columns|^RESULT" "$SCRATCH/schema-columns.log"
+report "the gate is red when a column is removed from the column set" 1 "$negative"
+echo
+
 # Gate 9 — scripts/check-keymap-consistency.py
 # ---------------------------------------------------------------------------
 echo "=============================================================="
@@ -543,6 +563,26 @@ report "the gate is red when an action is bound in one context only" 1 "$negativ
 echo
 
 # ---------------------------------------------------------------------------
+echo "9.6 negative run (the action that opens the closed tab is missing in the gamepad context):"
+cp "$REPO_ROOT/config/keymap.toml" "$SCRATCH/keymap/config/keymap.toml"
+python3 - "$SCRATCH/keymap/config/keymap.toml" <<'PYTHON'
+import sys
+from pathlib import Path
+path = Path(sys.argv[1])
+lines = path.read_text(encoding="utf-8").splitlines(keepends=True)
+# The last occurrence of the binding belongs to the controller context, and
+# that one is removed — the other contexts keep theirs.
+needle = '"panel.tab.reopen" = "palette:panel.tab.reopen"'
+index = len(lines) - 1 - [line.strip() for line in lines][::-1].index(needle)
+kept = lines[:index] + lines[index + 1 :]
+path.write_text("".join(kept), encoding="utf-8")
+PYTHON
+python3 "$SCRATCH/keymap/scripts/check-keymap-consistency.py" > "$SCRATCH/keymap-reopen-negative.log" 2>&1
+negative=$?
+show "DEVIATION|^RESULT|missing in the context" "$SCRATCH/keymap-reopen-negative.log"
+report "the gate is red when the action that opens the closed tab is missing in a context" 1 "$negative"
+echo
+
 # Gate 10 — scripts/check-interface-profiles.py
 # ---------------------------------------------------------------------------
 echo "=============================================================="

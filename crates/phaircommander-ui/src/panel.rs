@@ -117,6 +117,17 @@ pub enum PanelFocus {
 pub struct PanelState {
     tabs: Vec<Tab>,
     active_tab: usize,
+    /// The tabs that were closed and that can be opened again.
+    ///
+    /// WHY: a tab holds its own path, its own order, its own view, its own
+    ///       cursor, its own marks and its own filter (FR-12). A tab that is
+    ///       closed and opened again has to come back with that state — and
+    ///       the state is nowhere else.
+    closed_tabs: Vec<Tab>,
+    /// The order that a new tab gets from the configuration (FR-18).
+    default_sort: Sort,
+    /// The columns that a new tab gets from the configuration (FR-17).
+    default_columns: Vec<Column>,
     tree: DirectoryTree,
     tree_visible: bool,
     tree_touched: bool,
@@ -127,15 +138,46 @@ pub struct PanelState {
 impl PanelState {
     /// A panel with one tab that shows a path.
     pub fn new(path: PathBuf) -> Self {
+        Self::new_with_sort(path, Sort::by(crate::listing::SortKey::Name))
+    }
+
+    /// A panel with one tab that shows a path and an order.
+    ///
+    /// WHY: the order of the entries is read from the configuration when the
+    ///       program starts (FR-18), and every tab of the panel begins with
+    ///       it.
+    pub fn new_with_sort(path: PathBuf, sort: Sort) -> Self {
+        let mut tab = Tab::new_with_sort(path, sort);
+        tab.set_columns(Column::all().to_vec());
         Self {
-            tabs: vec![Tab::new(path)],
+            tabs: vec![tab],
             active_tab: 0,
+            closed_tabs: Vec::new(),
+            default_sort: sort,
+            default_columns: Column::all().to_vec(),
             tree: DirectoryTree::new(),
             tree_visible: false,
             tree_touched: false,
             focus: PanelFocus::List,
             fallback_tab: Tab::new(PathBuf::new()),
         }
+    }
+
+    /// Changes the columns of the file list of the panel.
+    ///
+    /// WHY: the column set is configurable (FR-17). The columns belong to the
+    ///       tab, so the setting reaches every tab of the panel and every
+    ///       tab that is opened later.
+    pub fn set_columns(&mut self, columns: Vec<Column>) {
+        self.default_columns = columns.clone();
+        for tab in &mut self.tabs {
+            tab.set_columns(columns.clone());
+        }
+    }
+
+    /// The order that a new tab of the panel gets.
+    pub fn default_sort(&self) -> Sort {
+        self.default_sort
     }
 
     /// The tabs of the panel.
@@ -209,7 +251,9 @@ impl PanelState {
     /// another directory types it into the path field afterwards.
     pub fn new_tab(&mut self) {
         let path = self.active_tab().path().to_path_buf();
-        self.tabs.push(Tab::new(path));
+        let mut tab = Tab::new_with_sort(path, self.default_sort);
+        tab.set_columns(self.default_columns.clone());
+        self.tabs.push(tab);
         self.active_tab = self.tabs.len() - 1;
         self.reconcile_cursor();
     }
@@ -232,12 +276,47 @@ impl PanelState {
         if self.tabs.len() <= 1 || index >= self.tabs.len() {
             return false;
         }
-        self.tabs.remove(index);
+        let tab = self.tabs.remove(index);
+        // WHY: the closed tab keeps its state, so that it can be opened
+        //       again with the path, the order and the view it had (FR-12).
+        self.closed_tabs.push(tab);
         if self.active_tab >= self.tabs.len() {
             self.active_tab = self.tabs.len() - 1;
         }
         self.reconcile_cursor();
         true
+    }
+
+    /// Opens the tab that was closed last and shows it.
+    ///
+    /// WHY: the state of a tab belongs to the tab (FR-12). A tab that is
+    ///       closed and opened again comes back with its path, its order,
+    ///       its view, its cursor, its marks and its filter — and not with
+    ///       the state of another tab.
+    ///
+    /// EXAMPLE:
+    /// ```no_run
+    /// use phaircommander_ui::panel::PanelState;
+    /// use std::path::PathBuf;
+    ///
+    /// let mut panel = PanelState::new(PathBuf::from("/tmp"));
+    /// panel.new_tab();
+    /// assert!(panel.close_tab());
+    /// assert_eq!(panel.closed_tab_count(), 1);
+    /// ```
+    pub fn reopen_closed_tab(&mut self) -> bool {
+        let Some(tab) = self.closed_tabs.pop() else {
+            return false;
+        };
+        self.tabs.push(tab);
+        self.active_tab = self.tabs.len() - 1;
+        self.reconcile_cursor();
+        true
+    }
+
+    /// The number of the tabs that were closed and can be opened again.
+    pub fn closed_tab_count(&self) -> usize {
+        self.closed_tabs.len()
     }
 
     /// Takes the tab with the given number out of the panel.
@@ -334,6 +413,15 @@ impl PanelState {
     /// The way the panel shows its entries.
     pub fn view(&self) -> ViewMode {
         self.active_tab().view()
+    }
+
+    /// Changes the way the panel shows its entries.
+    ///
+    /// WHY: the view belongs to the tab and not to the panel (FR-12), and the
+    ///       change reaches the tab that is shown — the other tabs keep their
+    ///       own view.
+    pub fn set_view(&mut self, view: ViewMode) {
+        self.active_tab_mut().set_view(view);
     }
 
     /// The content of the directory of the tab that is shown.

@@ -28,7 +28,8 @@ use std::path::{Path, PathBuf};
 
 use crate::jobs::JobSummary;
 use crate::layout::{LayoutProfile, PanelArrangement};
-use crate::panel::{PanelSide, PanelState};
+use crate::listing::Sort;
+use crate::panel::{Column, PanelSide, PanelState};
 use crate::preview::QuickView;
 
 /// The message of the status line.
@@ -92,9 +93,17 @@ pub struct WorkSurface {
 impl WorkSurface {
     /// The work surface with two panels.
     pub fn new(left: PathBuf, right: PathBuf) -> Self {
+        Self::new_with_sort(left, right, Sort::by(crate::listing::SortKey::Name))
+    }
+
+    /// The work surface with two panels that begin with the given order.
+    ///
+    /// WHY: the order of the entries is read from the configuration when the
+    ///       program starts (FR-18), and both panels begin with it.
+    pub fn new_with_sort(left: PathBuf, right: PathBuf, sort: Sort) -> Self {
         Self {
-            left: PanelState::new(left),
-            right: PanelState::new(right),
+            left: PanelState::new_with_sort(left, sort),
+            right: PanelState::new_with_sort(right, sort),
             active: PanelSide::Left,
             arrangement: PanelArrangement::default(),
             overlay: None,
@@ -107,6 +116,16 @@ impl WorkSurface {
             undo: crate::undo::UndoAvailability::Unavailable,
             right_click: crate::visibility::RightClickAction::default(),
         }
+    }
+
+    /// Changes the columns of the file list of both panels.
+    ///
+    /// WHY: the column set is a setting of the user (FR-17), and it holds
+    ///       for the whole surface: both panels show the same columns, and
+    ///       every tab that is opened later shows them as well.
+    pub fn set_columns(&mut self, columns: Vec<Column>) {
+        self.left.set_columns(columns.clone());
+        self.right.set_columns(columns);
     }
 
     /// The side of the panel that has the focus.

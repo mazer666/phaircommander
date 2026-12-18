@@ -360,6 +360,112 @@ impl SyncMode {
     }
 }
 
+/// The property the entries of a file list are ordered by.
+///
+/// WHY: the order of the entries is a setting of the user (FR-18), and the
+///       file names the property in a fixed spelling. An enum turns a typo
+///       into a message at the moment the file is read instead of into a
+///       setting that silently does nothing.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Default, Deserialize, Serialize)]
+#[serde(rename_all = "lowercase")]
+pub enum SortOrder {
+    /// The name of the entry.
+    #[default]
+    Name,
+
+    /// The extension of the name.
+    Extension,
+
+    /// The size of the entry.
+    Size,
+
+    /// The time of the last change.
+    Modified,
+}
+
+impl SortOrder {
+    /// The spelling of this value in the configuration file.
+    pub const fn as_str(&self) -> &'static str {
+        match self {
+            Self::Name => "name",
+            Self::Extension => "extension",
+            Self::Size => "size",
+            Self::Modified => "modified",
+        }
+    }
+}
+
+/// The direction in which the entries of a file list are ordered.
+///
+/// WHY: the direction is a setting of the user as well, and it belongs to
+///       the order and not to the panel: two tabs of one panel may be ordered
+///       in opposite directions (FR-18).
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Default, Deserialize, Serialize)]
+#[serde(rename_all = "lowercase")]
+pub enum SortDirection {
+    /// From small to large.
+    #[default]
+    Ascending,
+
+    /// From large to small.
+    Descending,
+}
+
+impl SortDirection {
+    /// The spelling of this value in the configuration file.
+    pub const fn as_str(&self) -> &'static str {
+        match self {
+            Self::Ascending => "ascending",
+            Self::Descending => "descending",
+        }
+    }
+}
+
+/// A column of the file list of a panel.
+///
+/// WHY: the column set is a decision of the user (FR-17). The names live
+///       here, in the crate that owns the configuration file, because the file
+///       names the columns in this spelling and the interface knows the
+///       columns in its own. The two meet in the composition root, which is
+///       the only place that may see both crates at the same time.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash, Deserialize, Serialize)]
+#[serde(rename_all = "lowercase")]
+pub enum ColumnName {
+    /// The name of the entry.
+    Name,
+
+    /// The size of the entry.
+    Size,
+
+    /// The time of the last change.
+    Date,
+
+    /// The type of the entry.
+    Type,
+}
+
+impl ColumnName {
+    /// Every column, in the order the specification names them.
+    pub const fn all() -> [ColumnName; 4] {
+        [
+            ColumnName::Name,
+            ColumnName::Size,
+            ColumnName::Date,
+            ColumnName::Type,
+        ]
+    }
+
+    /// The spelling of the column in the configuration file.
+    pub const fn as_str(&self) -> &'static str {
+        match self {
+            Self::Name => "name",
+            Self::Size => "size",
+            Self::Date => "date",
+            Self::Type => "type",
+        }
+    }
+}
+
 #[cfg(test)]
 // WHY: a test may fail loudly when its arrangement is wrong. The rule
 // that forbids a panic applies to the production code, and it is enforced
@@ -381,6 +487,8 @@ mod tests {
         assert_eq!(InputContext::default(), InputContext::Auto);
         assert_eq!(SmbSigning::default(), SmbSigning::Prefer);
         assert_eq!(SmbEncryption::default(), SmbEncryption::Prefer);
+        assert_eq!(SortOrder::default(), SortOrder::Name);
+        assert_eq!(SortDirection::default(), SortDirection::Ascending);
     }
 
     #[test]
@@ -389,7 +497,7 @@ mod tests {
         // Two values of the same setting with the same spelling would make
         // one of them unreachable. The spellings of two different settings
         // may be equal — they live in different sections of the file.
-        let groups: [&[&str]; 10] = [
+        let groups: [&[&str]; 13] = [
             &[
                 Language::De.as_str(),
                 Language::En.as_str(),
@@ -438,6 +546,22 @@ mod tests {
             &[
                 SmbEncryption::Require.as_str(),
                 SmbEncryption::Prefer.as_str(),
+            ],
+            &[
+                SortOrder::Name.as_str(),
+                SortOrder::Extension.as_str(),
+                SortOrder::Size.as_str(),
+                SortOrder::Modified.as_str(),
+            ],
+            &[
+                SortDirection::Ascending.as_str(),
+                SortDirection::Descending.as_str(),
+            ],
+            &[
+                ColumnName::Name.as_str(),
+                ColumnName::Size.as_str(),
+                ColumnName::Date.as_str(),
+                ColumnName::Type.as_str(),
             ],
         ];
 

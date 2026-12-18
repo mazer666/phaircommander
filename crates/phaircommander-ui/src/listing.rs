@@ -159,6 +159,38 @@ pub enum SortKey {
     Modified,
 }
 
+impl SortKey {
+    /// The spelling of the property in the configuration file.
+    ///
+    /// WHY: the order is a setting of the user (FR-18), and the file names
+    ///       the property in a fixed spelling. The interface knows the
+    ///       spelling, so that a name that nobody understands is refused at
+    ///       the moment the file is read and not silently ignored later.
+    pub const fn config_name(&self) -> &'static str {
+        match self {
+            Self::Name => "name",
+            Self::Extension => "extension",
+            Self::Size => "size",
+            Self::Modified => "modified",
+        }
+    }
+
+    /// The property with the given spelling in the configuration file.
+    ///
+    /// WHY: a file that names a property that does not exist has to be
+    ///       refused, and not silently ignored.
+    pub fn from_config_name(name: &str) -> Option<SortKey> {
+        [
+            SortKey::Name,
+            SortKey::Extension,
+            SortKey::Size,
+            SortKey::Modified,
+        ]
+        .into_iter()
+        .find(|key| key.config_name() == name)
+    }
+}
+
 /// The direction of an order.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash, Default)]
 pub enum SortDirection {
@@ -168,6 +200,26 @@ pub enum SortDirection {
 
     /// From large to small.
     Descending,
+}
+
+impl SortDirection {
+    /// The spelling of the direction in the configuration file.
+    ///
+    /// WHY: the direction is a setting of the user as well (FR-18), and it
+    ///       is written in the same spelling in the file as the property.
+    pub const fn config_name(&self) -> &'static str {
+        match self {
+            Self::Ascending => "ascending",
+            Self::Descending => "descending",
+        }
+    }
+
+    /// The direction with the given spelling in the configuration file.
+    pub fn from_config_name(name: &str) -> Option<SortDirection> {
+        [SortDirection::Ascending, SortDirection::Descending]
+            .into_iter()
+            .find(|direction| direction.config_name() == name)
+    }
 }
 
 /// The order in which the entries of a listing are shown.

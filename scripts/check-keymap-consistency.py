@@ -89,6 +89,11 @@ EXTRA_BINDINGS: dict[str, str] = {
     # in FR-11 to FR-15 and in FR-106 and names no key for them.
     "panel.tab.new": "Ctrl+T",
     "panel.tab.close": "Ctrl+W",
+    # The action that opens the tab that was closed last. The
+    # specification names the function of the tabs in FR-12 and names
+    # no key for it; the browser convention of Ctrl+Shift+T is the
+    # completion that the catalogue documents.
+    "panel.tab.reopen": "Ctrl+Shift+T",
     "panel.tab.move_to_other": "Ctrl+Shift+M",
     "panel.layout.toggle": "Ctrl+Shift+L",
     "panel.tree.toggle": "Ctrl+B",

@@ -60,6 +60,11 @@ EXPECTED_VALUES = {
     "panels|layout": "horizontal",
     "panels|right_click_action": "context_menu",
     "panels|overwrite_policy": "ask",
+    # The order of the file list and the columns of the panels are
+    # settings of the user as well (FR-17, FR-18).
+    "panels|sort": "name",
+    "panels|sort_direction": "ascending",
+    "panels|columns": ["name", "size", "date", "type"],
     "copy|mode": "verified",
     "copy|sync_mode": "sync-preview",
     "viewer|max_file_size": 10485760,

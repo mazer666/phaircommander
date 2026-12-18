@@ -44,6 +44,7 @@ action-panel-tab-9 = Tab 9
 action-panel-tab-close = Close the tab
 action-panel-tab-move-to-other = Move the tab to the other panel
 action-panel-tab-new = New tab
+action-panel-tab-reopen = Open the closed tab again
 action-panel-tree-toggle = Directory tree
 action-panel-right-click = The right mouse button
 action-panel-undo = Undo

@@ -161,6 +161,9 @@ impl WorkSurfaceApp {
             "panel.next_tab" => self.surface.active_mut().next_tab(),
             "panel.prev_tab" => self.surface.active_mut().previous_tab(),
             "panel.tab.new" => self.surface.active_mut().new_tab(),
+            "panel.tab.reopen" => {
+                self.surface.active_mut().reopen_closed_tab();
+            }
             "panel.tab.close" => {
                 self.surface.active_mut().close_tab();
             }

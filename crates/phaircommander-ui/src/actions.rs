@@ -135,7 +135,7 @@ impl Action {
 /// {docs/KEYMAP.md}. The gate of the integration tests compares the three
 /// descriptions, so that a new command cannot appear in the code without
 /// appearing in the documentation.
-const ACTIONS: [Action; 52] = [
+const ACTIONS: [Action; 53] = [
     Action {
         id: "panel.rename",
         category: ActionCategory::File,
@@ -307,6 +307,11 @@ const ACTIONS: [Action; 52] = [
         label: TextKey::ActionPanelTabNew,
     },
     Action {
+        id: "panel.tab.reopen",
+        category: ActionCategory::Navigate,
+        label: TextKey::ActionPanelTabReopen,
+    },
+    Action {
         id: "panel.tab.close",
         category: ActionCategory::Navigate,
         label: TextKey::ActionPanelTabClose,
@@ -443,6 +448,7 @@ const MENU_GROUPS: [MenuGroup; 4] = [
             "panel.swap",
             "panel.open_in_other",
             "panel.tab.new",
+            "panel.tab.reopen",
             "panel.tab.close",
             "panel.tab.move_to_other",
         ],
@@ -566,7 +572,7 @@ mod tests {
         let identifiers: Vec<&str> = Action::all().iter().map(|action| action.id()).collect();
 
         // assert
-        assert_eq!(identifiers.len(), 52);
+        assert_eq!(identifiers.len(), 53);
         assert!(identifiers.contains(&"palette.open"));
         assert!(identifiers.contains(&"viewer.close"));
         assert!(identifiers.contains(&"panel.sync"));
@@ -581,6 +587,7 @@ mod tests {
         assert!(identifiers.contains(&"panel.tab.new"));
         assert!(identifiers.contains(&"panel.open"));
         assert!(identifiers.contains(&"panel.tab.close"));
+        assert!(identifiers.contains(&"panel.tab.reopen"));
         assert!(identifiers.contains(&"panel.tab.move_to_other"));
         assert!(identifiers.contains(&"panel.layout.toggle"));
         assert!(identifiers.contains(&"panel.tree.toggle"));

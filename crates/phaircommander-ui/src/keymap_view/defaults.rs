@@ -96,6 +96,7 @@ pub fn default_bindings() -> BTreeMap<Context, BTreeMap<String, String>> {
             "Shift+F3".to_string(),
         );
         tabelle.insert("palette.open".to_string(), "F1".to_string());
+        tabelle.insert("panel.tab.reopen".to_string(), "Ctrl+Shift+T".to_string());
         alle.insert(Context::Keyboard, tabelle);
     }
 
@@ -163,6 +164,7 @@ pub fn default_bindings() -> BTreeMap<Context, BTreeMap<String, String>> {
             "Shift+F3".to_string(),
         );
         tabelle.insert("palette.open".to_string(), "F1".to_string());
+        tabelle.insert("panel.tab.reopen".to_string(), "Ctrl+Shift+T".to_string());
         alle.insert(Context::Pointer, tabelle);
     }
 
@@ -305,6 +307,10 @@ pub fn default_bindings() -> BTreeMap<Context, BTreeMap<String, String>> {
             "palette:rename.conflict_previous".to_string(),
         );
         tabelle.insert("palette.open".to_string(), "swipe-up".to_string());
+        tabelle.insert(
+            "panel.tab.reopen".to_string(),
+            "palette:panel.tab.reopen".to_string(),
+        );
         alle.insert(Context::Touch, tabelle);
     }
 
@@ -456,6 +462,10 @@ pub fn default_bindings() -> BTreeMap<Context, BTreeMap<String, String>> {
             "palette:rename.conflict_previous".to_string(),
         );
         tabelle.insert("palette.open".to_string(), "Menu".to_string());
+        tabelle.insert(
+            "panel.tab.reopen".to_string(),
+            "palette:panel.tab.reopen".to_string(),
+        );
         alle.insert(Context::Dpad, tabelle);
     }
 
@@ -604,6 +614,10 @@ pub fn default_bindings() -> BTreeMap<Context, BTreeMap<String, String>> {
             "palette:rename.conflict_previous".to_string(),
         );
         tabelle.insert("palette.open".to_string(), "Menu".to_string());
+        tabelle.insert(
+            "panel.tab.reopen".to_string(),
+            "palette:panel.tab.reopen".to_string(),
+        );
         alle.insert(Context::Controller, tabelle);
     }
     alle

@@ -84,6 +84,11 @@ DERIVED_BINDINGS = {
     # below are the completion of the classic set.
     "panel.tab.new": "Ctrl+T",
     "panel.tab.close": "Ctrl+W",
+    # The action that opens the tab that was closed last. The
+    # specification names the function of the tabs in FR-12 and names
+    # no key for it; the convention of the browser is the completion
+    # that the catalogue documents.
+    "panel.tab.reopen": "Ctrl+Shift+T",
     "panel.tab.move_to_other": "Ctrl+Shift+M",
     "panel.layout.toggle": "Ctrl+Shift+L",
     "panel.tree.toggle": "Ctrl+B",

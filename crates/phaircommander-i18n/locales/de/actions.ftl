@@ -43,6 +43,7 @@ action-panel-tab-9 = Reiter 9
 action-panel-tab-close = Reiter schließen
 action-panel-tab-move-to-other = Reiter in das andere Panel verschieben
 action-panel-tab-new = Neuer Reiter
+action-panel-tab-reopen = Geschlossenen Reiter wieder öffnen
 action-panel-tree-toggle = Verzeichnisbaum
 action-panel-right-click = Die rechte Maustaste
 action-panel-undo = Rückgängig

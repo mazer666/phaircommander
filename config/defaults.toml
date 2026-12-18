@@ -68,6 +68,18 @@ right_click_action = "context_menu"
 # "always" or "keep_both".
 # Overwriting is never the default — the user decides.
 overwrite_policy = "ask"
+# The property the entries of the file list are ordered by: "name",
+# "extension", "size" or "modified".
+# Every tab of a panel begins with this order, and the user may change the
+# order of a tab afterwards — the order then belongs to that tab alone.
+sort = "name"
+# The direction of that order: "ascending" (from small to large) or
+# "descending" (from large to small).
+sort_direction = "ascending"
+# The columns of the file list, in the order they are shown: "name",
+# "size", "date" and "type".
+# A column that is removed here disappears from both panels.
+columns = ["name", "size", "date", "type"]
 
 # Overrides for single actions of the key binding catalogue.
 # The catalogue itself is `keymap.toml`; this section only replaces individual

@@ -53,6 +53,7 @@ pub use session::{
     SESSION_FILE_NAME, SessionError, SessionState, load_session_state, write_session_state,
 };
 pub use values::{
-    CopyMode, FileSizeFormat, InputContext, Language, LogLevel, OverwritePolicy, PanelLayout,
-    RightClickAction, SmbEncryption, SmbSigning, SyncMode, Theme,
+    ColumnName, CopyMode, FileSizeFormat, InputContext, Language, LogLevel, OverwritePolicy,
+    PanelLayout, RightClickAction, SmbEncryption, SmbSigning, SortDirection, SortOrder, SyncMode,
+    Theme,
 };
