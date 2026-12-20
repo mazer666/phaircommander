@@ -59,7 +59,11 @@ criterion = { workspace = true }
 # damage exactly this byte. The adapter of the project writes the archive
 # with a compression, and the damage of the file would fall into the
 # compressed stream and not into the content.
-zip = { workspace = true }
+# The feature aes-crypto is what the ZIP format needs to write an archive
+# with a password. Only the test of the acceptance needs it: it proves that
+# the reader refuses an archive that carries a password, instead of handing
+# out something that is not the content of the entry.
+zip = { workspace = true, features = ["aes-crypto"] }
 
 [[bench]]
 name = "checksum_throughput"
