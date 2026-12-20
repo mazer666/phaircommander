@@ -1,0 +1,26 @@
+$ the negative proofs of the tests of the running program
+# measured on 20.12.2026 on the Linux machine of the developer
+# every proof breaks the program on purpose, shows the test going red,
+# puts the program back and shows the test going green again.
+
+# --- proof 1: the program opens a socket ---
+the program should open no socket while it starts, but it had: ["/proc/net/tcp: 0100007F:8173"]
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.06s
+
+# --- proof 2: the program asks for rights after the line ready ---
+the program should not ask for sudo, but it said:
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.06s
+
+# --- proof 3: the program asks for rights before the line ready ---
+the program should not ask for pkexec, but it said:
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.06s
+
+# --- proof 4: the program writes outside its directory ---
+the file /tmp/phaircommander-writes-17119-1797797350661786221/temporary/phaircommander-outside.txt lies outside the directory of the configuration /tmp/phaircommander-writes-17119-1797797350661786221/configuration/phaircommander
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.07s
+
+# --- the repair: the program as it is ---
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.06s
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.06s
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.06s
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.08s
