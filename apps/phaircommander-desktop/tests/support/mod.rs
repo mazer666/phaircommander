@@ -82,6 +82,13 @@ pub struct Running {
 
     /// The file of the settings that the test has written itself.
     own_file: PathBuf,
+
+    /// The moment at which the process was started.
+    ///
+    /// WHY: the measurement of the start-up time begins when the process
+    ///       begins and not when the test begins — the directory of the test
+    ///       is not part of the program.
+    spawned_at: std::time::Instant,
 }
 
 impl Running {
@@ -140,6 +147,7 @@ impl Running {
             .stdout(Stdio::piped())
             .stderr(Stdio::piped());
 
+        let spawned_at = std::time::Instant::now();
         let mut child = command
             .spawn()
             .unwrap_or_else(|error| panic!("the program should be started: {error}"));
@@ -179,12 +187,18 @@ impl Running {
             lines: Vec::new(),
             root,
             own_file,
+            spawned_at,
         }
     }
 
     /// The number of the process of the program.
     pub fn pid(&self) -> u32 {
         self.child.id()
+    }
+
+    /// The time that has passed since the process was started.
+    pub fn elapsed_since_the_spawn(&self) -> std::time::Duration {
+        self.spawned_at.elapsed()
     }
 
     /// Waits until the program announces its surface.
@@ -367,6 +381,66 @@ pub fn network_sockets_of(_pid: u32) -> Vec<String> {
 /// Whether the sockets of a process can be observed on this platform.
 pub const fn sockets_are_observable() -> bool {
     cfg!(target_os = "linux")
+}
+
+/// The resident memory of a process, in kilobytes.
+///
+/// WHY: the criterion of the memory asks for the resident memory of the
+///       program in the idle state. The system of the platform knows it:
+///       Linux in the file of the state of the process, macOS in the
+///       process list, Windows in the list of the tasks.
+#[cfg(target_os = "linux")]
+pub fn resident_memory_of(pid: u32) -> Option<u64> {
+    let text = std::fs::read_to_string(format!("/proc/{pid}/status")).ok()?;
+    for line in text.lines() {
+        if let Some(rest) = line.strip_prefix("VmRSS:") {
+            let first = rest.split_whitespace().next()?;
+            return first.parse().ok();
+        }
+    }
+    None
+}
+
+/// The resident memory of a process, in kilobytes.
+///
+/// WHY: macOS names the resident memory of a process in kilobytes in the
+///       process list of the system.
+#[cfg(target_os = "macos")]
+pub fn resident_memory_of(pid: u32) -> Option<u64> {
+    let output = std::process::Command::new("ps")
+        .args(["-o", "rss=", "-p", &pid.to_string()])
+        .output()
+        .ok()?;
+    let text = String::from_utf8(output.stdout).ok()?;
+    text.trim().parse().ok()
+}
+
+/// The resident memory of a process, in kilobytes.
+///
+/// WHY: the list of the tasks of Windows names the memory of a task in
+///       kilobytes.
+#[cfg(target_os = "windows")]
+pub fn resident_memory_of(pid: u32) -> Option<u64> {
+    let output = std::process::Command::new("tasklist")
+        .args(["/FI", &format!("PID eq {pid}"), "/FO", "CSV", "/NH"])
+        .output()
+        .ok()?;
+    let text = String::from_utf8(output.stdout).ok()?;
+    let line = text.lines().next()?;
+    let fields: Vec<&str> = line.split('"').collect();
+    // Der Speicher steht in der fuenften Spalte der Zeile.
+    let memory = fields.get(8)?.trim().replace(',', "");
+    memory.parse().ok()
+}
+
+/// The resident memory of a process, in kilobytes.
+///
+/// WHY: the system of this platform cannot be asked for the memory of a
+///       process without a program of its own. The measurement is not
+///       possible here, and the test says so instead of guessing.
+#[cfg(not(any(target_os = "linux", target_os = "macos", target_os = "windows")))]
+pub fn resident_memory_of(_pid: u32) -> Option<u64> {
+    None
 }
 
 /// The sources of the desktop build, read as text.
