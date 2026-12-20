@@ -14,6 +14,23 @@ The milestone column follows the roadmap of the binding specification,
 
 ### Added
 
+- **The gate that the viewer writes nothing** — `scripts/check-viewer-read-only.py` reads every source file of
+  the crate of the viewer and names every write path. The test modules are left alone, because the tests of the
+  crate write their own files. The gate stands in the collection of the consistency gates and therefore runs in
+  every job of the matrix, and its negative case proves that it turns red on a write path (FR-59, AC-M1-36).
+- **The gate that the defaults of the keys are not stale** — the generator `scripts/generate-keymap-defaults.py`
+  could prove that already with `--check`, and no gate used the flag. The check stands now beside the other gates
+  of the consistency, and the negative run breaks the generated file to prove that the gate has teeth.
+- **The time of the start-up and the memory in the idle state are measured** — the tests `the_start_is_fast` and
+  `the_memory_in_the_idle_state_is_small` in the application measure the running program: the five warm runs of the
+  start need less than 110 ms on the machine of the developer, and the resident memory in the idle state is
+  32 256 kB. The measurement with the window on a macOS machine stays open (NFR-04, NFR-05, AC-M2-29, AC-M2-30).
+- **The archives that the crate writes are proven** — the test `archives_can_be_created` writes an archive in
+  every format that the crate can write, reads it again and compares the entries and their content. It writes a
+  ZIP file with a password as well, and proves that the reader refuses it instead of handing out something that is
+  not the content of the entry. The reading of an encrypted archive with the password is not implemented yet
+  (FR-68, AC-M1-40).
+
 - **The program that can be watched without a screen** — the desktop build starts in its headless run
   (`--headless`): it builds the same surface as the window, draws one frame without a display server, announces
   itself with the line `ready` and waits for the end of the input. The window and the headless run are the same

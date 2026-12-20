@@ -2,9 +2,9 @@
 PhairCommander — negative test of the QA gates
 ==============================================================
 repository : /workspace/phaircommander
-scratch    : /tmp/phaircommander-gate-test-WMeUOv
+scratch    : /tmp/phaircommander-gate-test-6mBY4o
 cargo home : /tmp/cargo-central
-target dir : /tmp/phaircommander-gate-test-WMeUOv/target
+target dir : /tmp/phaircommander-gate-test-6mBY4o/target
 
 ==============================================================
 Gate 1 — telemetry: scripts/check-no-telemetry.sh
@@ -135,7 +135,7 @@ RESULT: FAIL — 4 of 10 checks failed
   RESULT: PASS — the gate is effective
 
 7.2 negative run (an action is bound to two keys in the same context):
-keymap    : /tmp/phaircommander-gate-test-WMeUOv/keymap-conflict.toml
+keymap    : /tmp/phaircommander-gate-test-6mBY4o/keymap-conflict.toml
 RESULT: FAIL — 2 of 10 checks failed
   expected exit code 1, got 1 — the gate is red when a key is bound to two actions
   RESULT: PASS — the gate is effective
@@ -162,6 +162,10 @@ RESULT: PASS — 7 of 7 checks passed
   expected exit code 0, got 0 — the gate is green on the configuration of the repository
   RESULT: PASS — the gate is effective
 
+8.4 negative run (a column is removed from the column set of the configuration file):
+  expected exit code 1, got 1 — the gate is red when a column is removed from the column set
+  RESULT: PASS — the gate is effective
+
 ==============================================================
 Gate 9 — keymap consistency: scripts/check-keymap-consistency.py
 ==============================================================
@@ -179,7 +183,7 @@ RESULT: PASS — specification, catalogue and reference agree.
 
 9.3 negative run (the defaults of the code do not match the file):
   keyboard / pointer / touch / dpad / controller : DEVIATION
-  - the defaults of the code do not match the file: FEHLER: /tmp/phaircommander-gate-test-WMeUOv/keymap/crates/phaircommander-ui/src/keymap_view/defaults.rs ist nicht auf dem Stand der Konfigurationsdatei. Bitte scripts/generate-keymap-defaults.py laufen lassen.
+  - the defaults of the code do not match the file: FEHLER: /tmp/phaircommander-gate-test-6mBY4o/keymap/crates/phaircommander-ui/src/keymap_view/defaults.rs ist nicht auf dem Stand der Konfigurationsdatei. Bitte scripts/generate-keymap-defaults.py laufen lassen.
 RESULT: FAIL — the three descriptions do not agree.
   expected exit code 1, got 1 — the gate is red when the defaults of the code do not match the file
   RESULT: PASS — the gate is effective
@@ -189,11 +193,25 @@ RESULT: PASS — specification, catalogue and reference agree.
   expected exit code 0, got 0 — the gate is green with the defaults of the repository
   RESULT: PASS — the gate is effective
 
+9.5 negative run (an action is bound in one context only):
+  keyboard / pointer / touch / dpad / controller : DEVIATION
+  - palette.open is missing in the context input.touch
+RESULT: FAIL — the three descriptions do not agree.
+  expected exit code 1, got 1 — the gate is red when an action is bound in one context only
+  RESULT: PASS — the gate is effective
+
+9.6 negative run (the action that opens the closed tab is missing in the gamepad context):
+  keyboard / pointer / touch / dpad / controller : DEVIATION
+  - panel.tab.reopen is missing in the context input.controller
+RESULT: FAIL — the three descriptions do not agree.
+  expected exit code 1, got 1 — the gate is red when the action that opens the closed tab is missing in a context
+  RESULT: PASS — the gate is effective
+
 ==============================================================
 Gate 10 — interface profiles: scripts/check-interface-profiles.py
 ==============================================================
 10.1 negative run (the clean profile shows the toolbar):
-ValueError: '/tmp/phaircommander-gate-test-WMeUOv/profiles-copy/clean.toml' is not in the subpath of '/run/csi/mount-root/nas/eab0d61a99b6696edb3d2aff87b585e8/phaircommander' OR one path is relative and the other is absolute.
+ValueError: '/tmp/phaircommander-gate-test-6mBY4o/profiles-copy/clean.toml' is not in the subpath of '/run/csi/mount-root/nas/eab0d61a99b6696edb3d2aff87b585e8/phaircommander' OR one path is relative and the other is absolute.
   expected exit code 1, got 1 — the gate is red when a profile does not hold the values of its name
   RESULT: PASS — the gate is effective
 
@@ -206,7 +224,7 @@ RESULT: PASS — 4 of 4 checks passed
 Gate 11 — formatting: cargo fmt --all --check
 ==============================================================
 11.1 negative run (one source file is not formatted):
-Diff in /tmp/phaircommander-gate-test-WMeUOv/repo/crates/phaircommander-core/src/checksum.rs:430:
+Diff in /tmp/phaircommander-gate-test-6mBY4o/repo/crates/phaircommander-core/src/checksum.rs:430:
   expected exit code 1, got 1 — the gate is red on a source file that is not formatted
   RESULT: PASS — the gate is effective
 
@@ -272,14 +290,14 @@ Gate 15 — advisories: cargo audit
 Gate 16 — localisation: scripts/check-i18n-keys.py
 ==============================================================
 16.1 negative run (a key is missing in the French catalogue):
-            fr: 166 keys
+            fr: 167 keys
 DIFF  fr: the key 'panel-column-name' is missing
 RESULT: FAIL — 1 of 3 locales differ
   expected exit code nonzero, got 1 — the gate is red on a missing translation
   RESULT: PASS — the gate is effective
 
 16.2 positive run (the catalogues are complete again):
-RESULT: PASS — 3 locales hold the same 167 keys
+RESULT: PASS — 3 locales hold the same 168 keys
   expected exit code 0, got 0 — the gate is green again
   RESULT: PASS — the gate is effective
 
@@ -440,5 +458,32 @@ RESULT: PASS — every benchmark holds a threshold and checks the measurement.
   RESULT: PASS — the gate is effective
 
 ==============================================================
+Gate 27 — the viewer writes nothing: scripts/check-viewer-read-only.py
+==============================================================
+27.1 negative run (the viewer writes a file):
+  BEFUND: crates/phaircommander-viewer/src/reader.rs:112  std::fs::write("/tmp/phaircommander-viewer-gate-test.txt", b"x").ok();
+RESULT: FAIL — the viewer writes something.
+  expected exit code 1, got 1 — the gate is red when the viewer writes a file
+  RESULT: PASS — the gate is effective
+
+27.2 positive run (the viewer writes nothing again):
+RESULT: PASS — the viewer reads and writes nothing.
+  expected exit code 0, got 0 — the gate is green again
+  RESULT: PASS — the gate is effective
+
+==============================================================
+Gate 28 — the defaults of the keys: scripts/generate-keymap-defaults.py --check
+==============================================================
+28.1 negative run (the defaults of the code differ from the configuration):
+FEHLER: /tmp/phaircommander-gate-test-6mBY4o/repo/crates/phaircommander-ui/src/keymap_view/defaults.rs ist nicht auf dem Stand der Konfigurationsdatei. Bitte scripts/generate-keymap-defaults.py laufen lassen.
+  expected exit code 1, got 1 — the gate is red when the defaults of the code differ from the file of the settings
+  RESULT: PASS — the gate is effective
+
+28.2 positive run (the defaults match the configuration again):
+OK    die Vorgaben des Codes passen zur Konfigurationsdatei
+  expected exit code 0, got 0 — the gate is green again
+  RESULT: PASS — the gate is effective
+
+==============================================================
 RESULT: PASS — every gate turned red on a broken state and green again.
-Gates proved: 60
+Gates proved: 67

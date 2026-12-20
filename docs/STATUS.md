@@ -38,14 +38,14 @@ commit — with the commit hash in the headline.
 
 | What | Number |
 |---|---|
-| Tests | **1708 green, 0 red, 0 skipped** — measured on 20.12.2026 on the Linux machine of the developer |
-| Test binaries | 100 test binaries and 15 doctest collections |
-| Gates that prove themselves | **63 runs of the negative test** — every one of them turns red on a broken state and green again after the repair. Last measured on 18.12.2026 on the work of this round, after the two new negative cases of the column set of the configuration file and of the action that opens the closed tab: **PASS**, 63 of 63. One run of the first attempt failed for a reason of the machine — the disk of the container was full — and not for a reason of the gate; the run was repeated on a disk with room and it was green |
+| Tests | **1712 green, 0 red, 0 skipped** — measured on 20.12.2026 on the Linux machine of the developer |
+| Test binaries | 103 test binaries and 15 doctest collections |
+| Gates that prove themselves | **67 runs of the negative test** — every one of them turns red on a broken state and green again after the repair. Last measured on 20.12.2026 on the work of this round, after the four new negative cases of the gate that the viewer writes nothing and of the gate that the defaults of the keys are not stale: **PASS**, 67 of 67 (the log stands in `docs/acceptance/logs/check-gates-negative.log`). |
 | The three new tests of the running program | **three negative proofs, all red on a broken state and green again after the repair** (20.12.2026) — the program opens a socket: the test `the_start_opens_no_socket` goes red and names the socket of the process; the program prints a request for rights: the test `the_process_never_asks_for_elevation` goes red; the program writes a file into the temporary directory: the test `every_write_is_inside_the_configuration_directory` goes red and names the file |
 | The linter | `cargo clippy --workspace --all-targets --locked -- -D warnings` — **no warning** |
 | The formatting | `cargo fmt --all -- --check` — **without a deviation** |
 | The licences | `cargo deny check` — advisories, bans, licences, sources: **ok** |
-| The consistency gates | **19 in the collection** of `scripts/check-consistency.sh`, all green — and they run in **every** job of the matrix, not only in the one that checks the quality |
+| The consistency gates | **21 in the collection** of `scripts/check-consistency.sh`, all green — and they run in **every** job of the matrix, not only in the one that checks the quality |
 | The benchmarks of the project | **8 benchmarks**, every one of them with a threshold that it checks the measurement against — and two of them prove that the threshold has teeth by measuring the old algorithm in the same run |
 | The pipeline | **12 of 12 jobs green** on the commit `e63f287` (20.12.2026) — Linux, macOS, Windows, FreeBSD, **NetBSD**, Android, iOS, the three cross builds, the performance and the night run. The four new tests of the running program ran in the jobs of Linux, of macOS and of Windows and were green on all three; the test of the writes says on Windows what it can see and what it cannot, because the known folders of the system decide the place of the configuration there. The run of the commit `6eb1b97` before it was cancelled by GitHub — the commit with the proofs of this round came after it. Before that: **12 of 12 jobs green** on the commit `fcad57b` (18.12.2026) — Linux, macOS, Windows, FreeBSD, **NetBSD**, Android, iOS, the three cross builds, the performance and the night run. The run before it ended with 11 of 12 jobs: the job of macOS was cancelled by GitHub, which had no runner for it. Before that: **12 of 12 jobs green** on the commit `84523cb` (17.12.2026) — Linux, macOS, Windows, FreeBSD, **NetBSD**, Android, iOS, the three cross builds, the performance and the night run. The performance job measured the factor of the copy at **1.000** and the defective copy that moves the volume of the file three times at **0.333**; the checksum of the core reached **2.11 GB/s** and the checksum of the archive **2.10 GB/s**, while the plain algorithms stayed at 480 MB/s and 235 MB/s — the gate of the copy and the two gates of the checksum hold on the machine of the runner. The run before it ended with 11 of 12 jobs: the night run failed on a test of the queue that raced with the worker, and the race was repaired (the finding 125). The run before that one was interrupted once: GitHub cancelled the jobs of Windows and of the night run with the reason "a higher priority waiting request for CI-refs/heads/main exists"; both jobs were run again and were green. Every job of the pipeline builds with the lock of the versions, and the lock file of the workspace was not changed by the build. The runs between the 15th and the 16th of December ended with 11 of 12 jobs and with the job of macOS cancelled — GitHub had no runner for it ("The job was not acquired by Runner of type hosted even after multiple attempts"), and not one step of the job ran; GitHub writes the reason itself: "Due to capacity constraints, jobs targeting macOS arm64 runners may experience longer queue times." |
 | The language catalogues | 3 languages, 158 keys, the same set of keys |
@@ -495,6 +495,23 @@ browsing of the application. The test therefore lives in the application, and th
 command that runs it. It lists the three entries of a ZIP file, takes one entry out of it with its content
 and proves that the bytes of the archive on the disk are the same before and after the browsing.
 
+131. **The row of the criterion AC-M1-36 broke the table of the acceptance.** The command of the search in that
+row carried the alternation `fn write\|fn save\|File::create\|fs::write` with its vertical bars inside the cell
+of the table. A vertical bar ends a cell in Markdown, so the row showed more columns than the table has, and
+every tool that reads the table read the criterion with two columns more than it has. The row does not carry a
+search any more: the search is a gate now, and the row names the gate.
+
+132. **Two agreements of the repository had no gate.** The consistency gates compare the files of the repository
+with each other, and two comparisons were missing. The first: the defaults of the keys in the code are generated
+from the file of the settings, and nothing compared the generated file with the source of the generation — the
+file could be stale, and nobody would have noticed until a binding did not work. The generator could prove that
+already (`--check`), but no gate used the flag. The second: the viewer reads and nothing else (FR-59), and
+nothing searched the crate of the viewer for a write path. The gate `scripts/check-viewer-read-only.py` reads
+every source file of the crate and names every write path — and it leaves the test modules alone, because the
+tests of the crate write their own files. Both gates stand in the collection of the consistency gates, both run
+in every job of the matrix, and both have their negative case: the negative run breaks the generated file and
+puts a write path into the viewer, and both gates turn red.
+
 ## 6. The rules that follow from this milestone
 
 These rules came out of the errors. They stand here, because the next time they are just as easy to
@@ -520,7 +537,6 @@ break:
 | 2 | The benchmarks of NFR-02, NFR-03, NFR-06, NFR-08 and NFR-09a | They were measured on the machine of the developer on 15.12.2026 and the criteria stand in `docs/ACCEPTANCE-CRITERIA.md`. What is missing is the number of the machine of the CI, which is a quieter one than the shared volume of the developer |
 | 3 | The third language as a product promise | The French catalogue exists and is complete, and it proves that a new language needs no change of the code. What is missing is the decision of the owner, whether the French version is shipped and maintained. |
 | 4 | The layout of the finger in M4 | The interface of the telephone stacks the panels, the rows are 44 points high, the dialogs come as a sheet from the bottom, and there is no hover |
-| 5 | The defaults of the bindings in the CI | `scripts/generate-keymap-defaults.py --check` belongs beside the other gates, so that the file of the defaults does not become stale |
 | 6 | The milestone M3 — Windows, Linux, BSD | The first milestone that runs on another platform. First the questions of the portability: the separator of the paths, the long paths under Windows, the key binding per platform and the matrix of the CI |
 
 ## 8. The questions that need a decision
