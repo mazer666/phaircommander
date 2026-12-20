@@ -1,6 +1,6 @@
 # The state of the project
 
-**Last updated:** 18.12.2026 · **State on GitHub:** see `git log` — the last commit carries the measurement
+**Last updated:** 20.12.2026 · **State on GitHub:** see `git log` — the last commit carries the measurement
 
 This document is the **status board**. It says where the project stands, what is running and what
 comes next. The roadmap says *what* the milestones contain; this document says *how far* they are.
@@ -30,15 +30,18 @@ commit — with the commit hash in the headline.
 | **The milestone M2b** | The catalogues are in sync, the gate against hardcoded texts stands, the error messages are translated, the sizes and the dates follow the language, and the language changes while the program runs: the actions `app.language.de`, `app.language.en` and `app.language.fr` write the choice into the configuration file and the interface follows in the next frame. Open: the third language as a product promise and the text files of the stores |
 | **The milestone M3** | Accepted with two open points — the manual protocol on real Windows and BSD machines, and the release signing |
 | **The milestone M4** | The seam of the input is drawn. Keyboard, pointer, finger, remote control and gamepad bind to the same actions. Open: the layout of the finger, the sheet dialogs, the Android build |
+| **The running program** | The program can be watched without a screen: the argument `--headless` builds the same surface as the window, draws one frame without a display server, announces itself with the line `ready` and waits for the end of the input. Four tests look at the running process — the sockets it opens, the user it runs under, the words with which it asks for something and the files it writes. |
+| **The rules of the security section** | The switches of the file of the settings reach the subsystems: a rule whose switch is off is not executed at all — the copy compares no checksum, a symbolic link stays a link, the viewer reads only on demand and the listing reads the directory again before it is shown. The test of the operations proves the effect, the test of the application proves the way there. |
 | **The chain from the key to the file** | The commands of the surface became the jobs of the waiting room. The copy, the move, the deletion and the rename now reach the file system of the host. Open: the run on a machine with a screen, which the sandbox does not have |
 
 ## 3. The measured state
 
 | What | Number |
 |---|---|
-| Tests | **1690 green, 0 red, 0 skipped** — measured on 18.12.2026 on the Linux machine of the developer |
-| Test binaries | 93 test binaries and 15 doctest collections |
+| Tests | **1708 green, 0 red, 0 skipped** — measured on 20.12.2026 on the Linux machine of the developer |
+| Test binaries | 100 test binaries and 15 doctest collections |
 | Gates that prove themselves | **63 runs of the negative test** — every one of them turns red on a broken state and green again after the repair. Last measured on 18.12.2026 on the work of this round, after the two new negative cases of the column set of the configuration file and of the action that opens the closed tab: **PASS**, 63 of 63. One run of the first attempt failed for a reason of the machine — the disk of the container was full — and not for a reason of the gate; the run was repeated on a disk with room and it was green |
+| The three new tests of the running program | **three negative proofs, all red on a broken state and green again after the repair** (20.12.2026) — the program opens a socket: the test `the_start_opens_no_socket` goes red and names the socket of the process; the program prints a request for rights: the test `the_process_never_asks_for_elevation` goes red; the program writes a file into the temporary directory: the test `every_write_is_inside_the_configuration_directory` goes red and names the file |
 | The linter | `cargo clippy --workspace --all-targets --locked -- -D warnings` — **no warning** |
 | The formatting | `cargo fmt --all -- --check` — **without a deviation** |
 | The licences | `cargo deny check` — advisories, bans, licences, sources: **ok** |
@@ -436,6 +439,61 @@ the path of the tab that was shown. The panel keeps the closed tabs now, and the
 cursor, its marks and its filter (FR-12). The binding is `Ctrl+Shift+T` in the keyboard context,
 the convention of the browser, and the palette reaches it on the finger, on the remote control and on
 the gamepad.
+
+129. **The program could not be watched at all.** Four acceptance criteria of the milestones M0 and M2 look
+at the running program: the number of the sockets of the start-up (AC-M0-02, AC-M2-41), the request for
+administrator rights (AC-M2-39) and the places the program writes (AC-M2-40). All four stood on "NOT RUN"
+with the reason that the window needs a display server — and the machine that runs the tests has none. The
+program could therefore not be observed at all, and a program that nobody can observe cannot be proven to
+be harmless.
+The program has a headless run now. The argument `--headless` builds the same surface as the window, draws
+one frame without a display server, announces itself with the line `ready` and waits for the end of the
+input. It is the same program — the same composition root, the same configuration, the same rules — and
+nothing that exists only for the picture. Four tests look at the running process: the sockets it opens
+(counted on Linux through `/proc`, proven from the sources on every platform), the user it runs under (the
+number of `/proc/<pid>/status` on Linux, the owner of the file that it wrote on the other systems), the
+words with which it asks for something, and the files it writes (every directory that may be written into
+is redirected into a directory of the test, and the test prints every path it has seen).
+**Two things stay open, and they are named as such.** A write outside of the redirected directories cannot
+be observed, because a test cannot watch the whole machine; and on Windows the directory of the
+configuration cannot be redirected at all, because the known folders of the system decide the place. The
+criterion AC-M2-40 therefore stands on PARTIAL and not on PASS, and the test says on that platform what it
+can see and what it cannot.
+
+**The first version of the test of the elevation was wrong, and the program said so.** The test looked for
+the word "administrator" in the output of the program and went red — on the description of the rule "no
+elevation: the application never asks for administrator rights". Those words belong to the rule and are no
+request; a request looks like a command of the system that asks for more rights than the user has. The
+test looks for the words of a request now, and the texts of the rules stay as they are.
+
+**The test of the elevation looked at too little.** The first version read the output of the program
+only up to the line `ready`, because that line is what the test waits for. A request that the program
+sends later — after it has announced itself — was invisible: the negative proof of the test (the program
+prints a request for rights) stayed green. The test reads the whole output now, the negative proof is
+red, and the proof is part of the description of this round.
+
+130. **The first frame without a window stopped the program.** egui hands the deltas of the textures to the
+caller, and a delta that is dropped without being applied stops the program ("Dropped TexturesDelta with 1
+unapplied deltas"). The window never noticed it, because eframe owns the window and applies them there; the
+headless run has no window and nobody applied them. The headless run clears the deltas now — the textures
+belong to a window that is not there.
+
+**The rules of section 9.7 were carried by the code, but nobody had proven that a switched-off rule stays
+switched off.** AC-M2-44 stood on "NOT RUN" with the reason that the tests did not exist. The rules were
+there: the copy has a policy with the two switches of the checksum and of the symbolic link, the viewer has
+the rule of the reading on demand, and the listing has the rule of the reading before it is shown. What was
+missing was the proof that a switch in the state `false` means that the rule is not executed at all. Two
+tests carry it now. The test of the operations proves the effect — with the switch of the checksum off the
+copy compares no checksum, with the switch of the symbolic link off the link stays a link — and the test of
+the application proves the way there: the switches of the file of the settings reach the copy, the viewer
+and the listing.
+
+**The browsing of an archive had no test, and the test could not stand in the crate of the viewer.** The
+criterion AC-M1-34 named `cargo test -p phaircommander-viewer --test archive_browsing` — but no crate below
+`crates/` may depend on a sibling (ADR-0001), and the test needs the crate of the archives as well as the
+browsing of the application. The test therefore lives in the application, and the criterion names the
+command that runs it. It lists the three entries of a ZIP file, takes one entry out of it with its content
+and proves that the bytes of the archive on the disk are the same before and after the browsing.
 
 ## 6. The rules that follow from this milestone
 

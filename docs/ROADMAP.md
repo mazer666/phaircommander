@@ -98,6 +98,7 @@ specification as the binding basis for everything that follows.
 | The configuration file with the defaults, the key bindings, the rename templates | `config/` | fulfilled |
 | The threat model with the residual risk and the naming of the TOCTOU gap | `docs/security/THREAT_MODEL.md` | fulfilled |
 | The negative tests for the zip slip, the symlink escape, the SUID/SGID bits and the decompression bomb | `tests/security/` | fulfilled |
+| The program can be observed without a screen: the start-up opens no socket, asks for no rights and writes only into its own directory | `apps/phaircommander-desktop/src/headless.rs`, `apps/phaircommander-desktop/tests/` | fulfilled — the argument `--headless` builds the same surface as the window, draws one frame without a display server and waits; the tests `process_start`, `the_start_opens_no_socket`, `the_process_never_asks_for_elevation` and `every_write_is_inside_the_configuration_directory` look at the running process |
 | The acceptance with the evidence under `docs/acceptance/logs/` | `docs/acceptance/M0-ACCEPTANCE.md` | fulfilled |
 
 **Result.** 129 tests green, no test skipped, the conditions of the acceptance closed.
@@ -155,6 +156,8 @@ adapts itself to the context. The languages follow in **M2b**.
 | The interface profiles `clean` and `full` are effective, not only described | `crates/phaircommander-config/src/profile.rs`, `config/profiles/` | **fulfilled** — the crate reads a profile, resolves it in the order of the specification (section 7.3) and writes it back; the test `profile_per_platform_and_context` stands on the result |
 | Every action switchable on its own: `visible`, `palette`, `hidden` | `crates/phaircommander-config/src/profile.rs`, `phaircommander-ui` | **fulfilled** — the profile carries the decision for a single command, and the test `profile_round_trip` proves that the decision survives the export and the import |
 | A profile contains nothing but decisions of the surface | `scripts/check-interface-profiles.py` | **fulfilled** |
+| The rules of section 9.7 are switched off as the user says: a rule whose switch is off is not executed at all | `crates/phaircommander-ops/tests/a_switched_off_rule_is_never_executed.rs`, `apps/phaircommander-desktop/tests/the_switches_of_the_user_reach_the_copy.rs` | **fulfilled** — the test of the operations proves the effect (the copy compares no checksum, the link stays a link), the test of the application proves the way there (the switches of the file of the settings reach the copy, the viewer and the listing) |
+| The browsing of an archive lists the entries, takes one entry out and leaves the archive on the disk as it was | `apps/phaircommander-desktop/tests/archive_browsing.rs` | **fulfilled** — the test lists the three entries of a ZIP file, takes one entry out with its content and compares the bytes of the archive before and after the browsing |
 | The about dialog names the number of the formats that are really supported | `phaircommander-viewer` | open |
 | The performance goals NFR-01 to NFR-08 are measured | `benches/`, `docs/acceptance/logs/` | open — NFR-01, NFR-02, NFR-03, NFR-06 and NFR-08 stand on a measured number of 15.12.2026; NFR-04, NFR-05 and NFR-07 need a macOS machine with the running application or a search over 100,000 files |
 

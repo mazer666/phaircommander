@@ -14,6 +14,26 @@ The milestone column follows the roadmap of the binding specification,
 
 ### Added
 
+- **The program that can be watched without a screen** — the desktop build starts in its headless run
+  (`--headless`): it builds the same surface as the window, draws one frame without a display server, announces
+  itself with the line `ready` and waits for the end of the input. The window and the headless run are the same
+  program — the same composition root, the same configuration, the same rules (AC-M0-02, AC-M2-39, AC-M2-40,
+  AC-M2-41).
+- **Four tests of the running program** — `process_start`, `the_start_opens_no_socket`,
+  `the_process_never_asks_for_elevation` and `every_write_is_inside_the_configuration_directory` in the
+  application. They look at the running process: the sockets it opens, the user it runs under, the words with
+  which it asks for something and the files it writes. The test of the sockets counts them on Linux through
+  `/proc` and proves from the sources on every platform that the program knows no socket at all.
+- **The rules of the security section are proven to be switched off** — the test
+  `a_switched_off_rule_is_never_executed` in the crate of the operations proves that a rule whose switch is off
+  is not executed at all: the copy compares no checksum, and a symbolic link stays a link. The test
+  `the_switches_of_the_user_reach_the_copy` in the application proves the second half — that the switches of the
+  file of the settings reach the copy, the viewer and the listing (AC-M2-44).
+- **The browsing of an archive is proven** — the test `archive_browsing` in the application lists the three
+  entries of a ZIP file, takes one entry out of it and proves that the archive on the disk stayed the way it was
+  (AC-M1-34). The test lives in the application and not in the crate of the viewer, because no crate below
+  `crates/` may depend on a sibling.
+
 - **The order of the entries and the columns of the file list** — the section `[panels]` of the
   configuration file carries three new settings: `sort` (the property the entries are ordered by),
   `sort_direction` (`ascending` or `descending`) and `columns` (the columns of the list, in the
