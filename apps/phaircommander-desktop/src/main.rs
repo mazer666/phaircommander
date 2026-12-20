@@ -24,7 +24,7 @@ use phaircommander_platform::config_directory;
 ///       Zusammenstellung, damit er genau einmal existiert.
 const CONFIGURATION_FILE_NAME: &str = "config.toml";
 
-fn main() -> eframe::Result<()> {
+fn main() -> Result<(), Box<dyn std::error::Error>> {
     let (config, notices) = read_configuration();
     report_notices(&notices);
 
@@ -33,6 +33,15 @@ fn main() -> eframe::Result<()> {
 
     let plan = SecurityPlan::from_effective(&rules);
     report_plan(&plan);
+
+    // WHY: the headless run has no window, and the window needs a display
+    //       server. A machine that runs the tests has no screen, so the
+    //       program can be observed only without a window (AC-M0-02,
+    //       AC-M2-39, AC-M2-40, AC-M2-41).
+    if phaircommander_desktop::headless::wants_headless(&std::env::args().collect::<Vec<_>>()) {
+        return phaircommander_desktop::headless::run(&config)
+            .map_err(|error| Box::new(std::io::Error::other(error)) as Box<dyn std::error::Error>);
+    }
 
     // WHY: the display server is printed, because it decides the path of the
     //       window. On Linux the application uses Wayland when the machine
@@ -62,7 +71,9 @@ fn main() -> eframe::Result<()> {
             creation.egui_ctx.set_visuals(theme_visuals(true));
             Ok(Box::new(build_desktop_app(&config)))
         }),
-    )
+    )?;
+
+    Ok(())
 }
 
 /// Builds the application of the desktop build.

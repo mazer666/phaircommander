@@ -394,6 +394,13 @@ impl eframe::App for DesktopApp {
     }
 
     fn ui(&mut self, ui: &mut egui::Ui, _frame: &mut eframe::Frame) {
+        self.draw(ui);
+    }
+}
+
+impl DesktopApp {
+    /// Draws the shell of the interface into the given area.
+    pub fn draw(&mut self, ui: &mut egui::Ui) {
         // WHY: the choice of the user comes first. It is the language the
         //       user has asked for, and the file may still name the old one
         //       until the writing is done.

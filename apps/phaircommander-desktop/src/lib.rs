@@ -30,6 +30,7 @@ pub mod composition;
 pub mod desktop;
 pub mod execute;
 pub mod filesystem;
+pub mod headless;
 pub mod jobs;
 pub mod language;
 pub mod linux;
