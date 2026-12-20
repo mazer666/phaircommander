@@ -46,6 +46,8 @@ GATES=(
     "scripts/check-module-headers.py"
     "scripts/check-architecture-diagram.py"
     "scripts/check-benchmark-thresholds.py"
+    "scripts/check-viewer-read-only.py"
+    "scripts/generate-keymap-defaults.py --check"
 )
 
 fehler=0
@@ -57,16 +59,21 @@ if ! command -v python3 > /dev/null 2>&1; then
     PYTHON=python
 fi
 
-for gate in "${GATES[@]}"; do
+for eintrag in "${GATES[@]}"; do
+    # WHY: ein Gate kann Argumente brauchen — der Generator der Vorgaben
+    #       braucht --check, sonst schreibt er die Datei statt sie zu
+    #       pruefen. Der Name der Datei bleibt der erste Teil des Eintrags.
+    read -r -a teile <<< "$eintrag"
+    gate="${teile[0]}"
     if [ ! -f "$gate" ]; then
         echo "FEHLER: $gate fehlt"
         fehler=$((fehler + 1))
         continue
     fi
-    if output=$("$PYTHON" "$gate" 2>&1); then
-        echo "PASS  $gate"
+    if output=$("$PYTHON" "${teile[@]}" 2>&1); then
+        echo "PASS  $eintrag"
     else
-        echo "FEHLER: $gate"
+        echo "FEHLER: $eintrag"
         echo "$output" | tail -n 12 | sed 's/^/        /'
         fehler=$((fehler + 1))
     fi

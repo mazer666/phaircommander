@@ -1173,6 +1173,72 @@ positive=$?
 show "^RESULT" "$SCRATCH/benchmarks-positive.log"
 report "the gate is green again" 0 "$positive"
 echo
+# ---------------------------------------------------------------------------
+# Gate 27 — scripts/check-viewer-read-only.py
+# ---------------------------------------------------------------------------
+echo "=============================================================="
+echo "Gate 27 — the viewer writes nothing: scripts/check-viewer-read-only.py"
+echo "=============================================================="
+cp "$COPY/crates/phaircommander-viewer/src/reader.rs" "$SCRATCH/reader.rs"
+python3 - "$COPY/crates/phaircommander-viewer/src/reader.rs" <<'PYTHON'
+import sys, pathlib
+path = pathlib.Path(sys.argv[1])
+text = path.read_text(encoding="utf-8")
+alt = """    pub fn policy(&self) -> &ReadPolicy {
+        &self.policy
+    }"""
+neu = """    pub fn policy(&self) -> &ReadPolicy {
+        // Das Gate muss rot werden, wenn der Viewer etwas schreibt.
+        std::fs::write("/tmp/phaircommander-viewer-gate-test.txt", b"x").ok();
+        &self.policy
+    }"""
+assert alt in text, "the function of the policy was not found"
+path.write_text(text.replace(alt, neu, 1), encoding="utf-8")
+PYTHON
+echo "27.1 negative run (the viewer writes a file):"
+(cd "$COPY" && python3 scripts/check-viewer-read-only.py) > "$SCRATCH/viewer-read-only-negative.log" 2>&1
+negative=$?
+show "BEFUND|RESULT" "$SCRATCH/viewer-read-only-negative.log"
+report "the gate is red when the viewer writes a file" 1 "$negative"
+echo
+cp "$SCRATCH/reader.rs" "$COPY/crates/phaircommander-viewer/src/reader.rs"
+echo "27.2 positive run (the viewer writes nothing again):"
+(cd "$COPY" && python3 scripts/check-viewer-read-only.py) > "$SCRATCH/viewer-read-only-positive.log" 2>&1
+positive=$?
+show "^RESULT" "$SCRATCH/viewer-read-only-positive.log"
+report "the gate is green again" 0 "$positive"
+echo
+
+# ---------------------------------------------------------------------------
+# Gate 28 — scripts/generate-keymap-defaults.py --check
+# ---------------------------------------------------------------------------
+echo "=============================================================="
+echo "Gate 28 — the defaults of the keys: scripts/generate-keymap-defaults.py --check"
+echo "=============================================================="
+cp "$COPY/crates/phaircommander-ui/src/keymap_view/defaults.rs" "$SCRATCH/defaults.rs"
+python3 - "$COPY/crates/phaircommander-ui/src/keymap_view/defaults.rs" <<'PYTHON'
+import sys, pathlib
+path = pathlib.Path(sys.argv[1])
+text = path.read_text(encoding="utf-8")
+alt = '"panel.tab.reopen".to_string(), "Ctrl+Shift+T".to_string()'
+neu = '"panel.tab.reopen".to_string(), "Ctrl+Shift+U".to_string()'
+assert alt in text, "the binding of the action was not found"
+path.write_text(text.replace(alt, neu, 1), encoding="utf-8")
+PYTHON
+echo "28.1 negative run (the defaults of the code differ from the configuration):"
+(cd "$COPY" && python3 scripts/generate-keymap-defaults.py --check) > "$SCRATCH/keymap-defaults-negative.log" 2>&1
+negative=$?
+show "FEHLER|OK" "$SCRATCH/keymap-defaults-negative.log"
+report "the gate is red when the defaults of the code differ from the file of the settings" 1 "$negative"
+echo
+cp "$SCRATCH/defaults.rs" "$COPY/crates/phaircommander-ui/src/keymap_view/defaults.rs"
+echo "28.2 positive run (the defaults match the configuration again):"
+(cd "$COPY" && python3 scripts/generate-keymap-defaults.py --check) > "$SCRATCH/keymap-defaults-positive.log" 2>&1
+positive=$?
+show "OK|RESULT" "$SCRATCH/keymap-defaults-positive.log"
+report "the gate is green again" 0 "$positive"
+echo
+
 echo "=============================================================="
 if [ "$failures" -eq 0 ]; then
   echo "RESULT: PASS — every gate turned red on a broken state and green again."
