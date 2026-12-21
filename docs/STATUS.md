@@ -1,6 +1,6 @@
 # The state of the project
 
-**Last updated:** 20.12.2026 · **State on GitHub:** see `git log` — the last commit carries the measurement
+**Last updated:** 21.12.2026 · **State on GitHub:** see `git log` — the last commit carries the measurement
 
 This document is the **status board**. It says where the project stands, what is running and what
 comes next. The roadmap says *what* the milestones contain; this document says *how far* they are.
@@ -32,15 +32,16 @@ commit — with the commit hash in the headline.
 | **The milestone M4** | The seam of the input is drawn. Keyboard, pointer, finger, remote control and gamepad bind to the same actions. Open: the layout of the finger, the sheet dialogs, the Android build |
 | **The running program** | The program can be watched without a screen: the argument `--headless` builds the same surface as the window, draws one frame without a display server, announces itself with the line `ready` and waits for the end of the input. Four tests look at the running process — the sockets it opens, the user it runs under, the words with which it asks for something and the files it writes. |
 | **The rules of the security section** | The switches of the file of the settings reach the subsystems: a rule whose switch is off is not executed at all — the copy compares no checksum, a symbolic link stays a link, the viewer reads only on demand and the listing reads the directory again before it is shown. The test of the operations proves the effect, the test of the application proves the way there. |
+| **The about dialog** | The dialog names the version of the program and the five kinds of file that the program opens — text, hex, image, the content of an archive and the metadata — with the formats of every kind in parentheses. The names come from the enumerations of the viewer crate and of the archive crate, so the dialog cannot name a format that does not work. Open: the count in the running window, because the environment of the round has no display. |
 | **The chain from the key to the file** | The commands of the surface became the jobs of the waiting room. The copy, the move, the deletion and the rename now reach the file system of the host. Open: the run on a machine with a screen, which the sandbox does not have |
 
 ## 3. The measured state
 
 | What | Number |
 |---|---|
-| Tests | **1712 green, 0 red, 0 skipped** — measured on 20.12.2026 on the Linux machine of the developer |
-| Test binaries | 103 test binaries and 15 doctest collections |
-| Gates that prove themselves | **67 runs of the negative test** — every one of them turns red on a broken state and green again after the repair. Last measured on 20.12.2026 on the work of this round, after the four new negative cases of the gate that the viewer writes nothing and of the gate that the defaults of the keys are not stale: **PASS**, 67 of 67 (the log stands in `docs/acceptance/logs/check-gates-negative.log`). |
+| Tests | **1752 green, 0 red, 0 skipped** — measured on 21.12.2026 on the Linux machine of the developer |
+| Test binaries | 105 test binaries and 15 doctest collections |
+| Gates that prove themselves | **67 runs of the negative test** — every one of them turns red on a broken state and green again after the repair. Last measured on 21.12.2026 on the work of this round: **PASS**, 67 of 67 (the log stands in `docs/acceptance/logs/check-gates-negative.log`). |
 | The three new tests of the running program | **three negative proofs, all red on a broken state and green again after the repair** (20.12.2026) — the program opens a socket: the test `the_start_opens_no_socket` goes red and names the socket of the process; the program prints a request for rights: the test `the_process_never_asks_for_elevation` goes red; the program writes a file into the temporary directory: the test `every_write_is_inside_the_configuration_directory` goes red and names the file |
 | The linter | `cargo clippy --workspace --all-targets --locked -- -D warnings` — **no warning** |
 | The formatting | `cargo fmt --all -- --check` — **without a deviation** |
@@ -48,7 +49,7 @@ commit — with the commit hash in the headline.
 | The consistency gates | **21 in the collection** of `scripts/check-consistency.sh`, all green — and they run in **every** job of the matrix, not only in the one that checks the quality |
 | The benchmarks of the project | **8 benchmarks**, every one of them with a threshold that it checks the measurement against — and two of them prove that the threshold has teeth by measuring the old algorithm in the same run |
 | The pipeline | **12 of 12 jobs green** on the commit `1351fad` (20.12.2026) — Linux, macOS, Windows, FreeBSD, **NetBSD**, Android, iOS, the three cross builds, the performance and the night run. The tests of the start-up and of the memory ran in the jobs of macOS and of Windows and were green on both. The run of the commit `f4de130` before it was green as well. Before that: **12 of 12 jobs green** on the commit `e63f287` (20.12.2026) — Linux, macOS, Windows, FreeBSD, **NetBSD**, Android, iOS, the three cross builds, the performance and the night run. The four new tests of the running program ran in the jobs of Linux, of macOS and of Windows and were green on all three; the test of the writes says on Windows what it can see and what it cannot, because the known folders of the system decide the place of the configuration there. The run of the commit `6eb1b97` before it was cancelled by GitHub — the commit with the proofs of this round came after it. Before that: **12 of 12 jobs green** on the commit `fcad57b` (18.12.2026) — Linux, macOS, Windows, FreeBSD, **NetBSD**, Android, iOS, the three cross builds, the performance and the night run. The run before it ended with 11 of 12 jobs: the job of macOS was cancelled by GitHub, which had no runner for it. Before that: **12 of 12 jobs green** on the commit `84523cb` (17.12.2026) — Linux, macOS, Windows, FreeBSD, **NetBSD**, Android, iOS, the three cross builds, the performance and the night run. The performance job measured the factor of the copy at **1.000** and the defective copy that moves the volume of the file three times at **0.333**; the checksum of the core reached **2.11 GB/s** and the checksum of the archive **2.10 GB/s**, while the plain algorithms stayed at 480 MB/s and 235 MB/s — the gate of the copy and the two gates of the checksum hold on the machine of the runner. The run before it ended with 11 of 12 jobs: the night run failed on a test of the queue that raced with the worker, and the race was repaired (the finding 125). The run before that one was interrupted once: GitHub cancelled the jobs of Windows and of the night run with the reason "a higher priority waiting request for CI-refs/heads/main exists"; both jobs were run again and were green. Every job of the pipeline builds with the lock of the versions, and the lock file of the workspace was not changed by the build. The runs between the 15th and the 16th of December ended with 11 of 12 jobs and with the job of macOS cancelled — GitHub had no runner for it ("The job was not acquired by Runner of type hosted even after multiple attempts"), and not one step of the job ran; GitHub writes the reason itself: "Due to capacity constraints, jobs targeting macOS arm64 runners may experience longer queue times." |
-| The language catalogues | 3 languages, 158 keys, the same set of keys |
+| The language catalogues | 3 languages, 174 keys, the same set of keys |
 
 ## 4. The decisions of the owner
 
@@ -495,11 +496,7 @@ browsing of the application. The test therefore lives in the application, and th
 command that runs it. It lists the three entries of a ZIP file, takes one entry out of it with its content
 and proves that the bytes of the archive on the disk are the same before and after the browsing.
 
-131. **The row of the criterion AC-M1-36 broke the table of the acceptance.** The command of the search in that
-row carried the alternation `fn write\|fn save\|File::create\|fs::write` with its vertical bars inside the cell
-of the table. A vertical bar ends a cell in Markdown, so the row showed more columns than the table has, and
-every tool that reads the table read the criterion with two columns more than it has. The row does not carry a
-search any more: the search is a gate now, and the row names the gate.
+131. **The row of the criterion AC-M1-36 broke the table of the acceptance — this claim was wrong and is corrected here.** The claim of the ninth round was that the vertical bars of the search command ended the cell of the table and that every tool that reads the table read the criterion with two columns more than it has. The measurement of 21.12.2026 shows the opposite: the bars of the command were escaped, and the gate `scripts/check-acceptance-ids.py` splits the cells on the pattern that a bar counts only when no backslash stands in front of it. An escaped bar therefore stays inside the cell, and the row was never broken. The own text of the finding named the escaped bars and contradicted itself. The row has been rewritten in the meantime and names the gate instead of the command, so that the criterion is read today as it is.
 
 132. **Two agreements of the repository had no gate.** The consistency gates compare the files of the repository
 with each other, and two comparisons were missing. The first: the defaults of the keys in the code are generated
@@ -511,6 +508,23 @@ every source file of the crate and names every write path — and it leaves the 
 tests of the crate write their own files. Both gates stand in the collection of the consistency gates, both run
 in every job of the matrix, and both have their negative case: the negative run breaks the generated file and
 puts a write path into the viewer, and both gates turn red.
+
+133. **The about dialog of FR-60 did not exist.** The criterion AC-M2-15 stood on "NOT RUN" with the reason that
+the dialog of the about does not exist, and the reason was true: the catalogue of the actions held no command that
+opens such a dialog, and the interface crate held no module for it. The dialog exists since 21.12.2026 — the
+action `app.about` opens it, and the lists of the formats come from the enumerations of the viewer crate and of
+the archive crate instead of from a list that was written by hand. The test `the_about_dialog_names_the_formats`
+proves that the dialog names every format of the enumerations and nothing else. What the test cannot replace is
+the count in the running window, because the environment of this round has no display: the criterion AC-M2-15
+therefore stands on a measured half and not on a pass.
+
+134. **The tree of the dependencies carried a copyleft crate, although the specification excludes every copyleft
+dependency.** Section 9.6 of the specification and NFR-18 forbid a copyleft dependency, and the configuration of
+the licences allowed the licence MPL-2.0 on purpose — the crate `option-ext` came with `dirs` and carries that
+licence. The contradiction was resolved in the direction of the specification: the exception was withdrawn and the
+dependency was removed. The crate of the platform computes the directories of the system itself now
+(`platform/phaircommander-platform/src/directories.rs`), so that the tree holds no crate with the licence
+MPL-2.0 and `cargo deny check` is green with that licence forbidden.
 
 ## 6. The rules that follow from this milestone
 

@@ -14,6 +14,12 @@ The milestone column follows the roadmap of the binding specification,
 
 ### Added
 
+- **The about dialog of the application** — the new action `app.about` opens a window that names the version of
+  the program and the formats that it really opens. The lists come from the enumerations of the viewer crate and
+  of the archive crate and not from a list that was written by hand, so the dialog cannot name a format that the
+  application cannot open. The binding is `Ctrl+Shift+A` in the keyboard context, and the action palette reaches
+  the dialog in the four other contexts. The test `the_about_dialog_names_the_formats` proves that the dialog
+  names every format of the enumerations and nothing else (FR-60, AC-M2-15).
 - **The gate that the viewer writes nothing** — `scripts/check-viewer-read-only.py` reads every source file of
   the crate of the viewer and names every write path. The test modules are left alone, because the tests of the
   crate write their own files. The gate stands in the collection of the consistency gates and therefore runs in
@@ -333,6 +339,13 @@ The milestone column follows the roadmap of the binding specification,
 - **The architecture document describes the workspace — and a gate proves it.** NFR-17c asks that every crate of the workspace appears in a diagram of `docs/ARCHITECTURE.md` and that every relation of the manifests appears in a diagram. The script that compares the two did not exist, and the criterion of the acceptance said so. It exists now: `scripts/check-architecture-diagram.py` holds the document to three rules. The document needed work with it: the mobile bridge and the package of the integration tests stood in no diagram, and the module table of the modules named no relation at all — it carries a column "May use" now, and it names every relation that the manifests declare. The gate stands in the collection of the consistency gates.
 
 ### Changed
+
+- **The tree of the dependencies holds no copyleft crate** — the configuration of the licences allowed the
+  licence MPL-2.0 on purpose, because the crate `dirs` came with the crate `option-ext`. Section 9.6 of the
+  specification excludes every copyleft dependency, and the contradiction was resolved in the direction of the
+  specification: the exception was withdrawn and the dependency was removed. The crate of the platform computes
+  the directories of the system itself now, so that `cargo deny check` is green with the licence forbidden
+  (NFR-18, AC-M0-10).
 
 - **The project is called PhairCommander from now on.** The owner renamed the project, and
   the name stands in the names of the crates, in the names of the directories, in the names of

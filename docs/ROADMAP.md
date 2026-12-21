@@ -1,6 +1,6 @@
 # PhairCommander — Roadmap
 
-**Status:** Living document · **Owner:** Product Manager · **Last updated:** 27.10.2026
+**Status:** Living document · **Owner:** Product Manager · **Last updated:** 21.12.2026
 **Binding basis:** [`REQUIREMENTS.md`](REQUIREMENTS.md) version 2.0
 
 This document is the **roadmap and the tracking** of the project. It says which milestone comes
@@ -160,7 +160,7 @@ adapts itself to the context. The languages follow in **M2b**.
 | The rules of section 9.7 are switched off as the user says: a rule whose switch is off is not executed at all | `crates/phaircommander-ops/tests/a_switched_off_rule_is_never_executed.rs`, `apps/phaircommander-desktop/tests/the_switches_of_the_user_reach_the_copy.rs` | **fulfilled** — the test of the operations proves the effect (the copy compares no checksum, the link stays a link), the test of the application proves the way there (the switches of the file of the settings reach the copy, the viewer and the listing) |
 | The browsing of an archive lists the entries, takes one entry out and leaves the archive on the disk as it was | `apps/phaircommander-desktop/tests/archive_browsing.rs` | **fulfilled** — the test lists the three entries of a ZIP file, takes one entry out with its content and compares the bytes of the archive before and after the browsing |
 | The time of the start-up and the memory in the idle state are measured | `apps/phaircommander-desktop/tests/the_start_is_fast.rs`, `apps/phaircommander-desktop/tests/the_memory_in_the_idle_state_is_small.rs` | **fulfilled** — the five warm runs of the start need less than 110 ms on the machine of the developer, the limit is 800 ms, and the resident memory in the idle state is 32 256 kB, the limit is 120 MB. The measurement of the window on a macOS machine stays open |
-| The about dialog names the number of the formats that are really supported | `phaircommander-viewer` | open |
+| The about dialog names the number of the formats that are really supported | `crates/phaircommander-ui/src/about.rs`, `apps/phaircommander-desktop/src/about.rs` | **in work** — the dialog exists, and the names of the formats come from the enumerations of the viewer crate and of the archive crate and not from a list that was written by hand. The test `the_about_dialog_names_the_formats` proves that the dialog names every format of the enumerations and nothing else. The count in the running window needs a machine with a display |
 | The performance goals NFR-01 to NFR-08 are measured | `benches/`, `docs/acceptance/logs/` | open — NFR-01, NFR-02, NFR-03, NFR-06 and NFR-08 stand on a measured number of 15.12.2026; NFR-04, NFR-05 and NFR-07 need a macOS machine with the running application or a search over 100,000 files |
 
 ## M2b — Internationalisation
@@ -416,7 +416,8 @@ Therefore the following holds:
 ### The version in everyday life
 
 The applications show their version in the about dialog: application, version, commit and build
-platform. The configuration file carries its own `schema_version` — that is the version of the
+platform. The dialog of today names the application, the version and the formats that the program really opens;
+the commit and the build platform come with the pipeline of the release. The configuration file carries its own `schema_version` — that is the version of the
 **format** of the file, not the version of the application. The two are kept apart, because they
 change at different times.
 
