@@ -111,7 +111,7 @@ pub fn config_directory() -> Result<PathBuf, Error> {
     if is_portable() {
         return portable_config_directory();
     }
-    let base = dirs::config_dir().ok_or(Error::NoConfigDirectory)?;
+    let base = super::directories::config_base()?;
     let name = match super::host_platform() {
         super::Platform::MacOs | super::Platform::Ios | super::Platform::Windows => {
             "PhairCommander"

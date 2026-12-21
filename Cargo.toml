@@ -169,7 +169,6 @@ rustix = "1"
 # the system, and only the trait of the flags names that type.
 bitflags = "2"
 camino = "1"
-dirs = "7"
 # The trash of the operating system. The deletion of a file goes into the
 # trash of the system and not into a folder of our own (FR-27).
 trash = "5.2"

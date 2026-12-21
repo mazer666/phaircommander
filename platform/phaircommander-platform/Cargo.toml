@@ -19,7 +19,6 @@ publish = false
 
 [dependencies]
 phaircommander-core = { path = "../../crates/phaircommander-core" }
-dirs = { workspace = true }
 # The trash of the operating system (FR-27).
 trash = { workspace = true }
 

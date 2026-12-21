@@ -17,8 +17,12 @@
 # have to keep a list of exceptions that grows with every dependency. The
 # dependency tree stays free of copyleft, and the project carries its own
 # licence. The same argument rules out Slint in GPL mode and mupdf (AGPL).
-# MPL-2.0 stays allowed because it is a weak, file-level copyleft: it obliges
-# only the files that come from the dependency itself, not the combined work.
+# MPL-2.0 is NOT allowed: it is a copyleft, and section 9.6 of the
+# specification excludes every copyleft dependency. The file-level copyleft
+# was the reason for the exception of the 21st of December 2026, and it was
+# withdrawn: no crate of the tree carries it, and a dependency that wants it
+# has to be argued for in front of the specification, not in front of this
+# list.
 
 [licenses]
 allow = [
@@ -30,7 +34,6 @@ allow = [
     "ISC",
     "Unicode-3.0",
     "Zlib",
-    "MPL-2.0",
     # The following four licences entered the tree with the archive adapters of
     # M1 — the compressors of the TAR container, the reader of the 7z
     # container and the font handling of the interface. All four are

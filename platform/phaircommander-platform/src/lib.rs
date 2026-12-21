@@ -20,10 +20,12 @@
 //! println!("{}", host_platform().name());
 //! ```
 
+pub mod directories;
 pub mod host;
 pub mod portable;
 pub mod trash;
 
+pub use directories::{config_base, home_directory};
 pub use host::{Platform, host_platform, primary_modifier};
 pub use portable::{
     PORTABLE_CONFIG_DIRECTORY_NAME, PORTABLE_MARKER_FILE_NAME, config_directory,
