@@ -24,6 +24,7 @@ use std::collections::BTreeMap;
 use std::path::{Path, PathBuf};
 use std::sync::Arc;
 
+use crate::about::HostAboutFacts;
 use crate::desktop::DesktopApp;
 use crate::filesystem::HostFileSystem;
 use crate::jobs::QueueJobSource;
@@ -121,6 +122,12 @@ pub fn build_application(config: &Config) -> WorkSurfaceApp {
             HostFileSystem::new(),
         ))))
         .with_template_store(Box::new(FileTemplateStore::new(template_store_path())))
+        // WHY: the about dialog names the formats that the application
+        //       really opens (FR-60). The names live in the viewer crate
+        //       and in the archive crate, and this crate is the only one
+        //       that sees both of them — the facts therefore come from
+        //       here and not from the interface crate.
+        .with_about_facts(Box::new(HostAboutFacts::new()))
 }
 
 /// The colours of the application.

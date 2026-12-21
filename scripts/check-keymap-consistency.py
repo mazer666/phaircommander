@@ -111,6 +111,9 @@ EXTRA_BINDINGS: dict[str, str] = {
     "app.language.de": "Ctrl+Shift+D",
     "app.language.en": "Ctrl+Shift+E",
     "app.language.fr": "Ctrl+Shift+F",
+    # The action that opens the about dialog. The specification names the
+    # function in FR-60 and names no key for it.
+    "app.about": "Ctrl+Shift+A",
     # The action that opens the palette of the actions. Every context reaches
     # every action of the catalogue (FR-101), and the palette is the way to
     # reach them on a device without function keys. The keyboard and the

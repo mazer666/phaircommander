@@ -199,6 +199,14 @@ impl WorkSurfaceApp {
                 });
             }
             "app.quit" => self.commands.push(Command::Quit),
+            "app.about" => {
+                // WHY: the about dialog names the formats that the
+                //       application really opens (FR-60). The names come
+                //       from the enumerations of the crates that open the
+                //       files, so that the dialog cannot name a format
+                //       that the application cannot open.
+                self.open_about_dialog();
+            }
             // WHY: the language of the interface is a setting of the
             //       program. The surface names the language, and the shell
             //       writes it into the configuration file (FR-124).

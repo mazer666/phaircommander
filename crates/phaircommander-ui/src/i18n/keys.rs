@@ -26,6 +26,8 @@ pub enum TextKey {
     ActionAppLanguageFr,
     /// The label of the action `action-app-quit`.
     ActionAppQuit,
+    /// The label of the action `action-app-about`.
+    ActionAppAbout,
     /// The label of the action `action-palette-open`.
     ActionPaletteOpen,
     /// The label of the action `action-panel-copy`.
@@ -301,6 +303,16 @@ pub enum TextKey {
     RenameConflictMissingSource,
     /// The reason why a template could not be stored.
     RenameTemplateStoreFailed,
+    /// The title of the about dialog.
+    AboutTitle,
+    /// The sentence that describes the program in the about dialog.
+    AboutDescription,
+    /// The label of the version in the about dialog.
+    AboutVersion,
+    /// The number of the formats that the application opens.
+    AboutFormatCount,
+    /// The label of the button that closes the about dialog.
+    AboutClose,
 }
 
 impl TextKey {
@@ -319,6 +331,7 @@ impl TextKey {
             TextKey::ActionAppLanguageEn => "action-app-language-en",
             TextKey::ActionAppLanguageFr => "action-app-language-fr",
             TextKey::ActionAppQuit => "action-app-quit",
+            TextKey::ActionAppAbout => "action-app-about",
             TextKey::ActionPaletteOpen => "action-palette-open",
             TextKey::ActionPanelCopy => "action-panel-copy",
             TextKey::ActionPanelDelete => "action-panel-delete",
@@ -456,6 +469,11 @@ impl TextKey {
             TextKey::RenameConflictDuplicateTarget => "rename-conflict-duplicate-target",
             TextKey::RenameConflictMissingSource => "rename-conflict-missing-source",
             TextKey::RenameTemplateStoreFailed => "rename-template-store-failed",
+            TextKey::AboutTitle => "about-title",
+            TextKey::AboutDescription => "about-description",
+            TextKey::AboutVersion => "about-version",
+            TextKey::AboutFormatCount => "about-format-count",
+            TextKey::AboutClose => "about-close",
         }
     }
 
@@ -470,12 +488,13 @@ impl TextKey {
 /// WHY: the list is the contract between the code and the catalogue. The
 /// gate of the workspace compares it with the key sets of the catalogues, so
 /// that a key cannot be used without a translation.
-const KEYS: [TextKey; 139] = [
+const KEYS: [TextKey; 145] = [
     TextKey::ActionAppMenu,
     TextKey::ActionAppLanguageDe,
     TextKey::ActionAppLanguageEn,
     TextKey::ActionAppLanguageFr,
     TextKey::ActionAppQuit,
+    TextKey::ActionAppAbout,
     TextKey::ActionPaletteOpen,
     TextKey::ActionPanelCopy,
     TextKey::ActionPanelDelete,
@@ -610,4 +629,9 @@ const KEYS: [TextKey; 139] = [
     TextKey::RenameConflictDuplicateTarget,
     TextKey::RenameConflictMissingSource,
     TextKey::RenameTemplateStoreFailed,
+    TextKey::AboutTitle,
+    TextKey::AboutDescription,
+    TextKey::AboutVersion,
+    TextKey::AboutFormatCount,
+    TextKey::AboutClose,
 ];

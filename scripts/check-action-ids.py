@@ -114,6 +114,10 @@ DERIVED_BINDINGS = {
     "app.language.de": "Ctrl+Shift+D",
     "app.language.en": "Ctrl+Shift+E",
     "app.language.fr": "Ctrl+Shift+F",
+    # The action that opens the about dialog. The specification names the
+    # function in FR-60 and names no key for it; the completion of the
+    # classic set is the binding that the catalogue documents.
+    "app.about": "Ctrl+Shift+A",
 }
 
 # The action IDs that are not part of the catalogue but of the surface.

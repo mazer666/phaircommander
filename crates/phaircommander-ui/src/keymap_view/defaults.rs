@@ -48,6 +48,7 @@ pub fn default_bindings() -> BTreeMap<Context, BTreeMap<String, String>> {
         tabelle.insert("panel.delete".to_string(), "F8".to_string());
         tabelle.insert("app.menu".to_string(), "F9".to_string());
         tabelle.insert("app.quit".to_string(), "F10".to_string());
+        tabelle.insert("app.about".to_string(), "Ctrl+Shift+A".to_string());
         tabelle.insert("app.language.de".to_string(), "Ctrl+Shift+D".to_string());
         tabelle.insert("app.language.en".to_string(), "Ctrl+Shift+E".to_string());
         tabelle.insert("app.language.fr".to_string(), "Ctrl+Shift+F".to_string());
@@ -116,6 +117,7 @@ pub fn default_bindings() -> BTreeMap<Context, BTreeMap<String, String>> {
         tabelle.insert("panel.delete".to_string(), "F8".to_string());
         tabelle.insert("app.menu".to_string(), "F9".to_string());
         tabelle.insert("app.quit".to_string(), "F10".to_string());
+        tabelle.insert("app.about".to_string(), "Ctrl+Shift+A".to_string());
         tabelle.insert("app.language.de".to_string(), "Ctrl+Shift+D".to_string());
         tabelle.insert("app.language.en".to_string(), "Ctrl+Shift+E".to_string());
         tabelle.insert("app.language.fr".to_string(), "Ctrl+Shift+F".to_string());
@@ -196,6 +198,7 @@ pub fn default_bindings() -> BTreeMap<Context, BTreeMap<String, String>> {
         );
         tabelle.insert("app.menu".to_string(), "palette:app.menu".to_string());
         tabelle.insert("app.quit".to_string(), "palette:app.quit".to_string());
+        tabelle.insert("app.about".to_string(), "palette:app.about".to_string());
         tabelle.insert(
             "app.language.de".to_string(),
             "palette:app.language.de".to_string(),
@@ -342,6 +345,7 @@ pub fn default_bindings() -> BTreeMap<Context, BTreeMap<String, String>> {
         );
         tabelle.insert("app.menu".to_string(), "palette:app.menu".to_string());
         tabelle.insert("app.quit".to_string(), "palette:app.quit".to_string());
+        tabelle.insert("app.about".to_string(), "palette:app.about".to_string());
         tabelle.insert(
             "app.language.de".to_string(),
             "palette:app.language.de".to_string(),
@@ -497,6 +501,7 @@ pub fn default_bindings() -> BTreeMap<Context, BTreeMap<String, String>> {
         );
         tabelle.insert("app.menu".to_string(), "palette:app.menu".to_string());
         tabelle.insert("app.quit".to_string(), "palette:app.quit".to_string());
+        tabelle.insert("app.about".to_string(), "palette:app.about".to_string());
         tabelle.insert(
             "app.language.de".to_string(),
             "palette:app.language.de".to_string(),

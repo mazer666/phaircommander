@@ -65,6 +65,10 @@
 "app.menu" = "F9"
 # Quit the application.
 "app.quit" = "F10"
+# Open the about dialog. The dialog names the formats that the application
+# really opens (FR-60); the specification names no key for it, and
+# Ctrl+Shift+A is the completion that the catalogue documents.
+"app.about" = "Ctrl+Shift+A"
 # Change the language of the interface to German.
 # WHY: the setting belongs in the file of the settings, and the file is
 #       changed in the one line that carries it — the comments of the
@@ -186,6 +190,9 @@
 "app.menu" = "palette:app.menu"
 # Quit the application.
 "app.quit" = "palette:app.quit"
+# Open the about dialog. The dialog names the formats that the application
+# really opens (FR-60).
+"app.about" = "palette:app.about"
 # Change the language of the interface to German.
 "app.language.de" = "palette:app.language.de"
 # Change the language of the interface to English.
@@ -310,6 +317,10 @@
 "app.menu" = "F9"
 # Quit the application.
 "app.quit" = "F10"
+# Open the about dialog. The dialog names the formats that the application
+# really opens (FR-60); the specification names no key for it, and
+# Ctrl+Shift+A is the completion that the catalogue documents.
+"app.about" = "Ctrl+Shift+A"
 # Change the language of the interface to German.
 # WHY: the setting belongs in the file of the settings, and the file is
 #       changed in the one line that carries it — the comments of the
@@ -437,6 +448,9 @@
 "app.menu" = "palette:app.menu"
 # Quit the application.
 "app.quit" = "palette:app.quit"
+# Open the about dialog. The dialog names the formats that the application
+# really opens (FR-60).
+"app.about" = "palette:app.about"
 # Change the language of the interface to German.
 "app.language.de" = "palette:app.language.de"
 # Change the language of the interface to English.
@@ -550,6 +564,9 @@
 "app.menu" = "palette:app.menu"
 # Quit the application.
 "app.quit" = "palette:app.quit"
+# Open the about dialog. The dialog names the formats that the application
+# really opens (FR-60).
+"app.about" = "palette:app.about"
 # Change the language of the interface to German.
 "app.language.de" = "palette:app.language.de"
 # Change the language of the interface to English.

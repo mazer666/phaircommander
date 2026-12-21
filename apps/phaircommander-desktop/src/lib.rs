@@ -24,6 +24,7 @@
 //! assert!(plan.copy_policy().verifies_checksums());
 //! ```
 
+pub mod about;
 pub mod archive;
 pub mod catalogue;
 pub mod composition;

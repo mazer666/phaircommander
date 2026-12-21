@@ -135,7 +135,7 @@ impl Action {
 /// {docs/KEYMAP.md}. The gate of the integration tests compares the three
 /// descriptions, so that a new command cannot appear in the code without
 /// appearing in the documentation.
-const ACTIONS: [Action; 53] = [
+const ACTIONS: [Action; 54] = [
     Action {
         id: "panel.rename",
         category: ActionCategory::File,
@@ -200,6 +200,14 @@ const ACTIONS: [Action; 53] = [
         id: "app.quit",
         category: ActionCategory::Application,
         label: TextKey::ActionAppQuit,
+    },
+    // WHY: the about dialog names the formats that the application really
+    //       opens (FR-60). It is a command of the application and not of a
+    //       panel, so it belongs to the group of the application.
+    Action {
+        id: "app.about",
+        category: ActionCategory::Application,
+        label: TextKey::ActionAppAbout,
     },
     // WHY: the language of the interface is a setting like every other, and
     //       the user writes it down in the configuration file. A program that
@@ -471,6 +479,7 @@ const MENU_GROUPS: [MenuGroup; 4] = [
             "app.language.en",
             "app.language.fr",
             "app.quit",
+            "app.about",
         ],
     },
 ];
@@ -572,7 +581,7 @@ mod tests {
         let identifiers: Vec<&str> = Action::all().iter().map(|action| action.id()).collect();
 
         // assert
-        assert_eq!(identifiers.len(), 53);
+        assert_eq!(identifiers.len(), 54);
         assert!(identifiers.contains(&"palette.open"));
         assert!(identifiers.contains(&"viewer.close"));
         assert!(identifiers.contains(&"panel.sync"));
@@ -581,6 +590,7 @@ mod tests {
         assert!(identifiers.contains(&"app.language.de"));
         assert!(identifiers.contains(&"app.language.en"));
         assert!(identifiers.contains(&"app.language.fr"));
+        assert!(identifiers.contains(&"app.about"));
         assert!(identifiers.contains(&"panel.tab.9"));
         assert!(identifiers.contains(&"rename.conflict_previous"));
         assert!(identifiers.contains(&"panel.filter"));

@@ -43,6 +43,44 @@ pub enum ContainerFormat {
     SevenZ,
 }
 
+impl ContainerFormat {
+    /// Every container format that the crate supports, in a stable order.
+    ///
+    /// WHY: the about dialog of the application names the formats that the
+    ///       application really opens (FR-60). The list comes from the
+    ///       enumeration, so it cannot name a format that does not exist.
+    ///
+    /// EXAMPLE:
+    /// ```no_run
+    /// use phaircommander_archive::formats::ContainerFormat;
+    ///
+    /// assert_eq!(ContainerFormat::all().len(), 3);
+    /// ```
+    pub const fn all() -> [ContainerFormat; 3] {
+        [
+            ContainerFormat::Zip,
+            ContainerFormat::Tar,
+            ContainerFormat::SevenZ,
+        ]
+    }
+
+    /// The name of the format, as the user knows it.
+    ///
+    /// EXAMPLE:
+    /// ```no_run
+    /// use phaircommander_archive::formats::ContainerFormat;
+    ///
+    /// assert_eq!(ContainerFormat::Zip.name(), "ZIP");
+    /// ```
+    pub const fn name(&self) -> &'static str {
+        match self {
+            ContainerFormat::Zip => "ZIP",
+            ContainerFormat::Tar => "TAR",
+            ContainerFormat::SevenZ => "7z",
+        }
+    }
+}
+
 /// The compression that a TAR container uses.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum TarCompression {
@@ -60,6 +98,49 @@ pub enum TarCompression {
 
     /// Zstd.
     Zstd,
+}
+
+impl TarCompression {
+    /// Every compression that a TAR container may use, in a stable order.
+    ///
+    /// WHY: the TAR adapter reads five ways of packing, and the about
+    ///       dialog names them (FR-60). The list comes from the
+    ///       enumeration, so it cannot name a compression that the adapter
+    ///       does not read.
+    ///
+    /// EXAMPLE:
+    /// ```no_run
+    /// use phaircommander_archive::formats::TarCompression;
+    ///
+    /// assert_eq!(TarCompression::all().len(), 5);
+    /// ```
+    pub const fn all() -> [TarCompression; 5] {
+        [
+            TarCompression::None,
+            TarCompression::Gzip,
+            TarCompression::BZip2,
+            TarCompression::Xz,
+            TarCompression::Zstd,
+        ]
+    }
+
+    /// The name of the compression, as the user knows it.
+    ///
+    /// EXAMPLE:
+    /// ```no_run
+    /// use phaircommander_archive::formats::TarCompression;
+    ///
+    /// assert_eq!(TarCompression::Gzip.name(), "GZip");
+    /// ```
+    pub const fn name(&self) -> &'static str {
+        match self {
+            TarCompression::None => "uncompressed",
+            TarCompression::Gzip => "GZip",
+            TarCompression::BZip2 => "BZip2",
+            TarCompression::Xz => "XZ",
+            TarCompression::Zstd => "Zstd",
+        }
+    }
 }
 
 /// The decision of the visitor about the entry it has just seen.
@@ -312,6 +393,43 @@ pub fn open_archive(path: &Path) -> Result<Box<dyn ArchiveReader>, ArchiveError>
         }
         ContainerFormat::SevenZ => Ok(Box::new(sevenz::SevenZArchiveReader::open(path)?)),
     }
+}
+
+/// The container formats of the crate, as the about dialog names them.
+///
+/// WHY: FR-60 asks the about dialog to name exactly the formats that the
+///       application opens. The list comes from the enumerations of the
+///       crate, so a format that the crate does not support cannot appear
+///       in it and a format that the crate supports cannot be forgotten.
+///
+/// EXAMPLE:
+/// ```no_run
+/// use phaircommander_archive::formats::container_formats;
+///
+/// assert_eq!(container_formats().len(), 3);
+/// ```
+pub fn container_formats() -> Vec<String> {
+    ContainerFormat::all()
+        .iter()
+        .map(|format| {
+            let detail = match format {
+                // WHY: a TAR container may be packed in five ways. A dialog
+                //       that names only the word "TAR" would hide what the
+                //       adapter really opens.
+                ContainerFormat::Tar => TarCompression::all()
+                    .iter()
+                    .map(|compression| compression.name())
+                    .collect::<Vec<&str>>()
+                    .join(", "),
+                _ => String::new(),
+            };
+            if detail.is_empty() {
+                format.name().to_string()
+            } else {
+                format!("{} ({detail})", format.name())
+            }
+        })
+        .collect()
 }
 
 #[cfg(test)]

@@ -49,7 +49,19 @@ pub enum ImageFormat {
 }
 
 impl ImageFormat {
-    /// Every format, in a stable order.
+    /// Every format of the pictures, in a stable order.
+    ///
+    /// WHY: the list is the one place that knows every format, and the
+    ///       about dialog names the formats that the viewer really opens
+    ///       (FR-60). A format that is added to the enumeration and not to
+    ///       the list would be a format that the dialog does not name.
+    ///
+    /// EXAMPLE:
+    /// ```no_run
+    /// use phaircommander_viewer::image::ImageFormat;
+    ///
+    /// assert_eq!(ImageFormat::all().len(), 6);
+    /// ```
     pub const fn all() -> [ImageFormat; 6] {
         [
             ImageFormat::Png,
@@ -62,6 +74,18 @@ impl ImageFormat {
     }
 
     /// The name of the format, as it is shown to the user.
+    ///
+    /// WHY: the name is the one that the user reads — in the about dialog
+    ///       and in the line of the file list. It is written in one place,
+    ///       so that the dialog and the list cannot name a format
+    ///       differently.
+    ///
+    /// EXAMPLE:
+    /// ```no_run
+    /// use phaircommander_viewer::image::ImageFormat;
+    ///
+    /// assert_eq!(ImageFormat::Png.name(), "PNG");
+    /// ```
     pub const fn name(&self) -> &'static str {
         match self {
             Self::Png => "PNG",

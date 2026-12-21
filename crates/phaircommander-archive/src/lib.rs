@@ -51,6 +51,7 @@ pub use extract::{
 };
 pub use formats::{
     ArchiveReader, ArchiveWriter, ContainerFormat, EntryVisitor, TarCompression, VisitDecision,
+    container_formats,
 };
 pub use integrity::{IntegrityEntry, IntegrityReport, IntegrityState, verify_archive};
 pub use limits::{

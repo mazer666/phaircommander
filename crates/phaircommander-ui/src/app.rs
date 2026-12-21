@@ -41,6 +41,7 @@
 //! assert!(app.commands().is_empty());
 //! ```
 
+mod about;
 mod dispatch;
 mod input;
 mod language;
@@ -48,6 +49,7 @@ mod rename;
 
 use std::path::PathBuf;
 
+use crate::about::{AboutDialog, AboutFacts};
 use crate::actions::Action;
 use crate::commands::{Command, Request};
 use crate::context::Context;
@@ -99,6 +101,18 @@ pub struct WorkSurfaceApp {
     rename_engine: Option<Box<dyn RenameEngine>>,
     /// The store of the named templates.
     template_store: Option<Box<dyn TemplateStore>>,
+    /// The dialog of the about, if it is open.
+    ///
+    /// WHY: the dialog names the formats that the application really opens
+    ///       (FR-60). It is a window above the surface and not a window of
+    ///       the system, so that it looks like the rest of the program.
+    about: Option<AboutDialog>,
+    /// The facts that the about dialog shows.
+    ///
+    /// WHY: the names of the formats live in the crates that open the
+    ///       files, and the interface crate may not depend on a sibling
+    ///       crate. The composition root hands the facts over.
+    about_facts: Option<Box<dyn AboutFacts>>,
     /// The context of the last frame.
     ///
     /// WHY: a change of the language of the interface has to reach the screen
@@ -158,6 +172,8 @@ impl WorkSurfaceApp {
             rename: None,
             rename_engine: None,
             template_store: None,
+            about: None,
+            about_facts: None,
             egui_context: None,
             pointer: PointerTranslator::new(),
             language_choice: None,
@@ -654,6 +670,10 @@ impl WorkSurfaceApp {
         // WHY: the dialog is drawn above the surface. It reads the state of
         //       the rename and never changes it.
         self.draw_rename_dialog(ui);
+        // WHY: the about dialog is drawn above the surface as well. It
+        //       names the formats that the application really opens
+        //       (FR-60).
+        self.draw_about_dialog(ui);
     }
 
     /// The colours of the work surface.

@@ -24,6 +24,7 @@
 //! assert!(visuals.dark_mode);
 //! ```
 
+pub mod about;
 pub mod actions;
 pub mod app;
 pub mod commands;
@@ -47,6 +48,7 @@ pub mod theme;
 pub mod undo;
 pub mod visibility;
 
+pub use about::{AboutDialog, AboutFacts};
 pub use actions::{Action, ActionCategory, MenuGroup};
 pub use app::WorkSurfaceApp;
 pub use commands::{Command, Request};
